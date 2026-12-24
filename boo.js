@@ -439,6 +439,7 @@
       else if (Math.random() < 0.05) { face('happy'); setTimeout(function () { if (st === 'watching') face('read'); }, 650); }
     }
   }
+  var cleanBusy = false;
   function poke() {
     if (locked || held) return;
     if (justDragged) { justDragged = false; return; }
@@ -453,6 +454,12 @@
         clearTimeout(tapTimer); tapTimes = [];
         run(function (w) { return scareSeq(w, 'drop'); });
         return;
+      }
+      if (tapTimes.length === 1 && (season === 'spring' || season === 'autumn' || season === 'winter') && !cleanBusy && window.Weather && Weather.pile) {
+        // one tap on Boo = clean up now (broom for leaves and petals, snow blower for snow); a quick 3rd tap still gives the BOO! scare
+        var amount = Weather.pile();
+        if (amount < .06) { face('happy'); say(season === 'winter' ? 'No snow to clear yet!' : 'Nothing to sweep yet!', 1600); }
+        else run(async function (w) { cleanBusy = true; try { await cleanSeq(w); await roamSeq(w); } finally { cleanBusy = false; } });
       }
       if (tapTimes.length >= 3) {                       // wait a moment: more taps may be coming for the bigger one
         clearTimeout(tapTimer);

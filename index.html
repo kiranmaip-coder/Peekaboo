@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Peekaboo</title>
   <link rel="icon" href="icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#7fb08a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Peekaboo">
+  <link rel="apple-touch-icon" href="pwa/icon-192.png">
   <link rel="stylesheet" href="cast.css">
   <link rel="stylesheet" href="boo.css">
   <link rel="stylesheet" href="crazy.css">
@@ -331,5 +337,11 @@
   <script src="app.js"></script>
   <script src="share.js"></script>
   <script src="tooldrawer.js"></script>
+<script>
+  // Lets the website be installed as an app. Not used inside the desktop app (it loads from a file).
+  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+  }
+</script>
 </body>
 </html>
