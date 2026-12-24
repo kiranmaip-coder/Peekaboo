@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crazy mascots: Gloop, Cubo and Zap</title>
+<link rel="stylesheet" href="crazy.css">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; background: radial-gradient(1200px 600px at 20% -10%, #f2ebff 0, transparent 60%), radial-gradient(900px 500px at 100% 0, #e4fbe9 0, transparent 55%), #faf8ff; color: #2a2a3a; }
+  header { text-align: center; padding: 28px 16px 8px; }
+  h1 { margin: 0; font-size: 2rem; letter-spacing: -.5px; }
+  header p { margin: 6px auto 0; max-width: 640px; color: #5c5c78; }
+  .ctl { max-width: 980px; margin: 16px auto 0; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+  .ctl textarea { flex: 1 1 320px; min-height: 64px; border: 2px solid #cfc8f3; border-radius: 14px; padding: 10px 14px; font-family: inherit; font-weight: 600; font-size: 15px; line-height: 1.4; resize: vertical; background: #fff; }
+  .ctl textarea:focus { outline: none; border-color: #7a6bf0; box-shadow: 0 0 0 4px #7a6bf033; }
+  button { font-family: inherit; font-weight: 800; font-size: 14px; line-height: 1; border: 2px solid #2a2a3a; background: #fff; color: #2a2a3a; border-radius: 12px; padding: 10px 14px; cursor: pointer; box-shadow: 0 3px 0 #2a2a3a; transition: transform .08s, box-shadow .08s; }
+  button:hover { background: #fff7d6; }
+  button:active { transform: translateY(2px); box-shadow: 0 1px 0 #2a2a3a; }
+  button.big { background: #ff7a8a; color: #fff; }
+  button.big:hover { background: #ff6076; }
+  .row { max-width: 1180px; margin: 22px auto 40px; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 20px; }
+  .card { background: #fff; border: 2px solid #e4def9; border-radius: 22px; padding: 16px 16px 14px; box-shadow: 0 10px 30px #5a4bd01a; }
+  .card h2 { margin: 0; font-size: 1.35rem; display: flex; align-items: center; gap: 8px; }
+  .card h2 small { font-weight: 700; font-size: .72rem; padding: 2px 8px; border-radius: 99px; background: #eee9ff; color: #5a4bd0; }
+  .card p { margin: 4px 0 8px; font-size: .88rem; color: #5c5c78; min-height: 3.6em; }
+  .stage { position: relative; height: 250px; border-radius: 16px; background: linear-gradient(#f6f3ff, #ece6ff); border: 2px dashed #d6ccff; overflow: visible; }
+  .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38px; border-radius: 0 0 14px 14px; background: linear-gradient(#e2daff, #d3c9fb); }
+  .paper { position: absolute; right: 14px; top: 12px; width: 78px; padding: 7px 8px; background: #ffe066; border: 2px solid #d9a400; border-radius: 6px; font-family: inherit; font-weight: 800; font-size: 10px; line-height: 1.3; color: #7a5a00; transform: rotate(4deg); box-shadow: 0 3px 0 #d9a40055; }
+  .paper i { display: block; height: 3px; background: #c98f00aa; border-radius: 2px; margin-top: 4px; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .acts button { padding: 8px 11px; font-size: 13px; }
+  .hint { text-align: center; color: #7a7a96; font-size: .85rem; padding-bottom: 28px; }
+  .cz { z-index: 5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meet the crazy crew</h1>
+  <p>Type in the box and watch all three react. Poke them. Press the red button to delete a note and see how each one throws it into the bin.</p>
+</header>
+<div class="ctl">
+  <textarea id="typeBox" placeholder="Type anything here, the mascots are watching..."></textarea>
+  <button class="big" id="delAll" type="button">Delete note, throw it in the bin</button>
+</div>
+<div class="row" id="row"></div>
+<div class="hint">Move your mouse around: their eyes, faces and bodies turn to look at you. Click a mascot to poke it.</div>
+<script src="crazy.js"></script>
+<script>
+(function () {
+  var row = document.getElementById('row'), pets = [];
+  var LABEL = { gloop: ['Jelly slime', { split: 'Split in two', pancake: 'Pancake', bubble: 'Bubble ride', nap: 'Nap' }], cubo: ['Real 3D cube', { tumble: 'Roll about', spin3d: 'Spin + dizzy', disco: 'Disco', nap: 'Nap' }], zap: ['Electric puffball', { puff: 'Static hair', top: 'Spinning top', zoom: 'Zoom', nap: 'Nap' }] };
+  CrazyPets.list.forEach(function (m) {
+    var card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<h2>' + m.name + ' <small>' + LABEL[m.id][0] + '</small></h2><p>' + m.about + '</p><div class="stage"><div class="paper">My note<i></i><i></i><i style="width:60%"></i></div></div><div class="acts"></div>';
+    row.appendChild(card);
+    var stage = card.querySelector('.stage'), paper = card.querySelector('.paper'), acts = card.querySelector('.acts');
+    var pet = CrazyPets.create(m.id, { host: stage, roam: false, noteFrom: paper, bounds: function () { return { l: 0, r: stage.clientWidth, t: 0, b: stage.clientHeight - 8 }; } });
+    pet.start(true); pets.push(pet);
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'big'; d.textContent = 'Bin a note'; d.addEventListener('click', function () { pet.play('del'); }); acts.appendChild(d);
+    Object.keys(LABEL[m.id][1]).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.textContent = LABEL[m.id][1][k]; b.addEventListener('click', function () { pet.play(k); }); acts.appendChild(b); });
+  });
+  document.getElementById('delAll').addEventListener('click', function () { pets.forEach(function (p) { p.play('del'); }); });
+  window.__pets = pets;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo sign-in designs (preview only)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="cast.css">
+<style>
+  :root { --bg:#e1e9dd; --surface:#fbfdfa; --ink:#1f2b23; --muted:#55665a; --accent:#3f6a4c; --on:#fff; --soft:#cfe0cf; --chip:#e3ebe0; --hover:#d6e2d2; --sh:38,51,42; --ph:#7a8a7e; --line:rgba(31,43,35,.14);
+    --page: radial-gradient(900px 520px at 8% -10%, #d3e5cb 0%, transparent 60%), radial-gradient(700px 480px at 100% 110%, #ebdfc4 0%, transparent 55%), #e1e9dd; }
+  [data-mode="dark"] { --bg:#151a17; --surface:#1e2521; --ink:#e4eae3; --muted:#9aa89d; --accent:#7fb08c; --on:#10261a; --soft:#2a3a2f; --chip:#27302a; --hover:#2c3830; --sh:0,0,0; --ph:#7d8c80; --line:rgba(228,234,227,.16);
+    --page: radial-gradient(900px 520px at 5% -10%, #1f2d24 0%, transparent 60%), radial-gradient(700px 480px at 100% 110%, #232019 0%, transparent 55%), #151a17; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 20px 60px; font-family: system-ui, "Segoe UI", sans-serif; background: #f1f1ee; color: #222; }
+  [data-mode="dark"] body, body.dk { background: #0e0f0e; color: #ddd; }
+  header { max-width: 1000px; margin: 0 auto 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; font-weight: 600; }
+  header p { margin: 2px 0 0; font-size: 13px; color: #777; }
+  .tog { display: flex; gap: 6px; }
+  .tog button { font: inherit; font-size: 13px; padding: 7px 14px; border-radius: 999px; border: 1px solid #bbb; background: transparent; color: inherit; cursor: pointer; }
+  .tog button.on { background: #3f6a4c; color: #fff; border-color: #3f6a4c; }
+  .design { max-width: 1000px; margin: 0 auto 34px; }
+  .design h2 { font-size: 15px; font-weight: 600; margin: 0 0 3px; }
+  .design > p { margin: 0 0 10px; font-size: 13px; color: #777; line-height: 1.5; }
+  .frame { position: relative; height: 560px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--page); color: var(--ink); display: grid; place-items: center; }
+
+  .field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .field::placeholder { color: var(--ph); }
+  .field:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .go { width: 100%; padding: 12px 16px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on); font: inherit; font-weight: 600; font-size: 15px; cursor: pointer; transition: transform .15s, filter .15s; }
+  .go:hover { transform: translateY(-1px); filter: brightness(1.08); }
+  .stack { display: grid; gap: 11px; width: 100%; }
+  .stack h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; font-size: 1.55rem; text-align: center; }
+  .stack small { color: var(--muted); text-align: center; font-size: 13px; }
+  .card { background: var(--surface); border-radius: 26px; padding: 30px 32px 26px; width: 360px; box-shadow: 0 2px 4px rgba(var(--sh),.06), 0 22px 50px rgba(var(--sh),.16); position: relative; }
+  .boo { position: relative; width: 110px; height: 124px; }
+
+  /* A: same room */
+  .a .boo { position: absolute; left: 50%; top: -92px; margin-left: -55px; }
+  .a .card { margin-top: 70px; animation: pop .7s cubic-bezier(.2,.9,.3,1.15) both; }
+  .a .dots { position: absolute; inset: 0; background-image: radial-gradient(circle, color-mix(in srgb, var(--ink) 12%, transparent) 1.2px, transparent 1.5px); background-size: 26px 26px; }
+  @keyframes pop { from { opacity: 0; transform: translateY(22px) scale(.95); } }
+
+  /* B: locked app, blurred behind */
+  .b .app { position: absolute; inset: 0; display: grid; grid-template-columns: 230px 1fr; gap: 14px; padding: 16px; filter: blur(5px) saturate(.9); transform: scale(1.03); }
+  .b .side { display: grid; gap: 10px; align-content: start; }
+  .b .note { border-radius: 16px; padding: 12px 14px; background: var(--surface); border-left: 6px solid var(--c); height: 74px; box-shadow: 0 6px 16px rgba(var(--sh),.08); font-size: 13px; }
+  .b .note i { display: block; height: 7px; border-radius: 4px; background: var(--line); margin-top: 8px; width: 80%; }
+  .b .sheet { background: var(--surface); border-radius: 20px; box-shadow: 0 18px 40px rgba(var(--sh),.1); padding: 26px; }
+  .b .sheet i { display: block; height: 10px; border-radius: 5px; background: var(--line); margin: 14px 0; }
+  .b .veil { position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 55%, transparent); }
+  .b .card { width: 350px; background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(14px); border: 1px solid var(--line); animation: pop .7s both; margin-top: 52px; }
+  .b .boo { position: absolute; right: 26px; top: -84px; animation: peekup 5s ease-in-out infinite; }
+  @keyframes peekup { 0%, 100% { transform: translateY(30px); } 18%, 70% { transform: translateY(0); } }
+  .b .lockpill { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); font-size: 12px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 5px 12px; border-radius: 999px; }
+
+  /* C: split */
+  .c .split { display: grid; grid-template-columns: 1fr 1fr; width: 100%; height: 100%; }
+  .c .left { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 28%, var(--bg)), var(--soft)); display: grid; place-items: center; align-content: center; gap: 8px; position: relative; overflow: hidden; text-align: center; padding: 30px; }
+  .c .left .boo { width: 190px; height: 214px; }
+  .c .left h3 { margin: 6px 0 0; font-family: Georgia, serif; font-weight: 400; font-size: 1.7rem; }
+  .c .left p { margin: 0; color: var(--muted); font-size: 14px; max-width: 250px; }
+  .c .left .bub { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--surface) 55%, transparent); animation: float 9s ease-in-out infinite; }
+  @keyframes float { 50% { transform: translateY(-18px); } }
+  .c .right { display: grid; place-items: center; background: var(--surface); }
+  .c .right .stack { width: 310px; }
+  .c .right h3 { text-align: left; }
+  .c .right small { text-align: left; }
+
+  /* D: sticky note */
+  .d { background: var(--page); }
+  .d .paper { position: absolute; inset: 0; background-image: linear-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px); background-size: 100% 32px; background-position: 0 14px; }
+  .d .sticky { position: absolute; width: 120px; height: 120px; padding: 12px; font-family: "Segoe Print", "Comic Sans MS", cursive; font-size: 13px; color: #3a3320; box-shadow: 0 10px 20px rgba(var(--sh),.16); animation: sway 6s ease-in-out infinite; }
+  @keyframes sway { 50% { transform: rotate(var(--r2)) translateY(-6px); } }
+  .d .note-card { width: 360px; padding: 34px 32px 26px; background: #fff3a8; color: #2e2a12; border-radius: 6px 6px 40px 6px; box-shadow: 0 3px 0 rgba(0,0,0,.05), 0 26px 44px rgba(var(--sh),.24); transform: rotate(-1.6deg); position: relative; animation: pop .7s both; margin-top: 46px; }
+  [data-mode="dark"] .d .note-card { background: #4b4420; color: #fff1a6; }
+  .d .note-card::before { content: ""; position: absolute; top: -13px; left: 50%; width: 88px; height: 26px; margin-left: -44px; background: rgba(255,255,255,.55); transform: rotate(2deg); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+  .d .note-card .field { background: rgba(255,255,255,.7); border-color: rgba(60,50,10,.25); color: #2e2a12; }
+  [data-mode="dark"] .d .note-card .field { background: rgba(0,0,0,.25); color: #fff1a6; border-color: rgba(255,241,166,.3); }
+  .d .note-card small { color: inherit; opacity: .75; }
+  .d .note-card .go { background: #2e2a12; color: #fff3a8; }
+  [data-mode="dark"] .d .note-card .go { background: #fff1a6; color: #3a3315; }
+  .d .boo { position: absolute; right: -34px; bottom: -40px; width: 96px; height: 108px; transform: rotate(6deg); }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Peekaboo sign-in: four directions</h1><p>Preview only. Nothing in the app has been changed. Boo is the real default mascot with his own animations.</p></div>
+  <div class="tog"><button class="on" data-m="light">Light mode</button><button data-m="dark">Dark mode</button></div>
+</header>
+
+<section class="design a"><h2>A. Same room</h2>
+<p>The login is the app's own matcha backdrop with a notebook dot grid. One clean card, Boo sits on top and plays his scenes. Closest to the inside screen.</p>
+<div class="frame"><div class="dots"></div><div class="card"><div class="boo cast is-boo" id="bA"></div>
+<div class="stack"><h3>Sign in to Peekaboo</h3><small>Boo kept your notes safe.</small><input class="field" placeholder="Username" value="metester1"><input class="field" type="password" placeholder="Password"><button class="go">Sign in</button><small>Forgot your password? Ask an Admin.</small></div></div></div></section>
+
+<section class="design b"><h2>B. Locked app</h2>
+<p>You see the real app behind a frosted veil, so signing in feels like unlocking the screen you already know. Boo pops up from behind the card now and then.</p>
+<div class="frame"><div class="app"><div class="side">
+<div class="note" style="--c:#ffe14d">Groceries<i></i></div><div class="note" style="--c:#7be0b0">Project ideas<i></i></div><div class="note" style="--c:#c9a8ff">Reading list<i></i></div><div class="note" style="--c:#ff8a7a">Trip plan<i></i></div></div>
+<div class="sheet"><i style="width:40%;height:16px"></i><i></i><i style="width:90%"></i><i style="width:70%"></i><i style="width:85%"></i></div></div><div class="veil"></div>
+<div class="lockpill">Locked</div>
+<div class="card"><div class="boo cast is-boo" id="bB"></div>
+<div class="stack"><h3>Welcome back</h3><small>Sign in to open your notes.</small><input class="field" placeholder="Username" value="metester1"><input class="field" type="password" placeholder="Password"><button class="go">Sign in</button></div></div></div></section>
+
+<section class="design c"><h2>C. Boo's corner</h2>
+<p>Split screen. Big Boo plays his scenes on the left in the theme's soft green, the form sits on a plain surface on the right. The most showy for the mascot.</p>
+<div class="frame"><div class="split"><div class="left"><i class="bub" style="width:90px;height:90px;left:8%;top:10%"></i><i class="bub" style="width:50px;height:50px;right:12%;top:22%;animation-delay:-3s"></i><i class="bub" style="width:70px;height:70px;left:18%;bottom:8%;animation-delay:-5s"></i>
+<div class="boo cast is-boo" id="bC"></div><h3>Peekaboo!</h3><p>Your notes are right where you left them.</p></div>
+<div class="right"><div class="stack"><h3>Sign in</h3><small>Enter your username and password.</small><input class="field" placeholder="Username" value="metester1"><input class="field" type="password" placeholder="Password"><button class="go">Sign in</button><small>Forgot your password? Ask an Admin.</small></div></div></div></div></section>
+
+<section class="design d"><h2>D. Sticky note</h2>
+<p>The note-taking spirit: the sign-in is a sticky note on ruled paper, with a few notes drifting around. Boo peeks over the corner. Playful and on-theme for a notes app.</p>
+<div class="frame"><div class="paper"></div>
+<div class="sticky" style="left:9%;top:12%;background:#7be0b0;--r2:-3deg;transform:rotate(-6deg)">buy oat milk</div>
+<div class="sticky" style="right:8%;top:10%;background:#c9a8ff;--r2:6deg;transform:rotate(5deg);animation-delay:-2s">call mum</div>
+<div class="sticky" style="left:12%;bottom:9%;background:#7cc4ff;--r2:4deg;transform:rotate(3deg);animation-delay:-4s">ideas!</div>
+<div class="sticky" style="right:11%;bottom:8%;background:#ff8a7a;--r2:-5deg;transform:rotate(-4deg);animation-delay:-1s">study</div>
+<div class="note-card"><div class="boo cast is-boo" id="bD"></div>
+<div class="stack"><h3>Sign in</h3><small>Boo kept your notes safe.</small><input class="field" placeholder="Username" value="metester1"><input class="field" type="password" placeholder="Password"><button class="go">Sign in</button></div></div></div></section>
+
+<script src="cast.js"></script>
+<script>
+  ['bA','bB','bC','bD'].forEach(function (id) { var e = document.getElementById(id); e.innerHTML = Cast.build.boo() + Cast.fx('boo'); });
+  var SC = ['bboo', 'bwish', 'bthink', 'bdoze', 'bboo'];
+  function play(el, n) { SC.forEach(function (s) { el.classList.remove('do-' + s); }); void el.offsetWidth; el.classList.add('do-' + n); setTimeout(function () { el.classList.remove('do-' + n); }, 4400); }
+  var i = 0;
+  function tick() { document.querySelectorAll('.cast.is-boo').forEach(function (e, k) { play(e, SC[(i + k) % SC.length]); }); i++; }
+  tick(); setInterval(tick, 5200);
+  document.querySelectorAll('input[type=password]').forEach(function (p) {
+    p.addEventListener('focus', function () { var c = p.closest('.frame').querySelector('.cast.is-boo'); play(c, 'bboo'); c.classList.add('is-hot'); });
+    p.addEventListener('blur', function () { p.closest('.frame').querySelector('.cast.is-boo').classList.remove('is-hot'); });
+  });
+  document.querySelectorAll('.tog button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.documentElement.setAttribute('data-mode', b.dataset.m); document.body.classList.toggle('dk', b.dataset.m === 'dark');
+      document.querySelectorAll('.tog button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo toolbar: icon ideas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: "Figtree"; font-weight: 400; src: url("fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 600; src: url("fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 700; src: url("fonts/figtree-latin-700-normal.woff2") format("woff2"); }
+
+  [data-t="matcha"] { --bg:#e1e9dd; --surface:#fbfdfa; --ink:#1f2b23; --muted:#55665a; --accent:#3f6a4c; --soft:#b7d3b9; --chip:#e3ebe0; --line:#cfdccb; }
+  [data-t="night"]  { --bg:#151a17; --surface:#1e2521; --ink:#e4eae3; --muted:#9aa89d; --accent:#8fc79d; --soft:#35503c; --chip:#2a342d; --line:#2f3b33; }
+  [data-t="sticky"] { --bg:#fff0b0; --surface:#fffdf6; --ink:#121212; --muted:#4a4a44; --accent:#121212; --soft:#ffe14d; --chip:#f6efd2; --line:#e6d98a; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Figtree", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 22px 80px; transition: background .25s; }
+  header { max-width: 1180px; margin: 0 auto 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: end; justify-content: space-between; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.3px; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; max-width: 640px; }
+  .themes { display: flex; gap: 6px; background: var(--surface); padding: 5px; border-radius: 999px; }
+  .themes button { border: 0; background: transparent; color: var(--muted); font: 600 13px Figtree, sans-serif; padding: 7px 14px; border-radius: 999px; cursor: pointer; }
+  .themes button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+  main { max-width: 1180px; margin: 0 auto; display: grid; gap: 18px; }
+  h2.sec { margin: 22px 0 -4px; font-size: 13px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .card { background: var(--surface); border-radius: 26px; padding: 18px 20px 20px; box-shadow: 0 6px 22px rgba(0,0,0,.07); border: 1px solid var(--line); }
+  .card .head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .num { font-weight: 700; font-size: 12px; background: var(--ink); color: var(--surface); border-radius: 999px; padding: 3px 10px; }
+  .card h3 { margin: 0; font-size: 19px; }
+  .card p { margin: 2px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45; max-width: 820px; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+  .tags span { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; background: var(--chip); color: var(--muted); font-weight: 600; }
+  .strip { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; padding: 16px 18px; border-radius: 22px; background: var(--bg); }
+  .sep { width: 1px; height: 26px; background: var(--line); margin: 0 5px; }
+  .b { border: 0; padding: 0; cursor: pointer; position: relative; transition: transform .18s ease, box-shadow .18s ease, background .18s; color: inherit; font-family: inherit; }
+  .b svg { display: block; overflow: visible; }
+  .b:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* ---------- 0 current ---------- */
+  .s0 .b { width: 40px; height: 40px; border-radius: 50%; background: #e1e6f3; display: grid; place-items: center; }
+  .s0 .b svg { width: 18px; height: 18px; }
+  .s0 .ln { fill: none; stroke: #0f2547; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .s0 .ac { display: none; }
+  .s0 .b:hover { background: #d3daee; }
+  .s0 .b[data-k=pin] { background: #fbe9c1; } .s0 .b[data-k=del] { background: #f6d5d8; }
+
+  /* ---------- 1 doodle marker ---------- */
+  .s1 .b { width: 46px; height: 46px; background: transparent; border-radius: 14px; display: grid; place-items: center; }
+  .s1 .b svg { width: 31px; height: 31px; filter: url(#wob); }
+  .s1 .ln { fill: none; stroke: var(--ink); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .s1 .ac { fill: #ffe14d; stroke: none; transform: translate(1.1px, .9px); opacity: .95; }
+  [data-t="night"] .s1 .ac { fill: #c9a92b; opacity: .8; }
+  .s1 .b:hover { transform: rotate(-7deg) scale(1.14); }
+  .s1 .b:hover .ac { fill: #ff9fc4; }
+  .s1 .b.on { background: color-mix(in srgb, #ffe14d 45%, transparent); }
+
+  /* ---------- 2 duotone ---------- */
+  .s2 .b { width: 44px; height: 44px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--line); }
+  .s2 .b svg { width: 24px; height: 24px; }
+  .s2 .ln { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .s2 .ac { fill: var(--soft); stroke: none; transform: translate(1.5px, 1.5px); }
+  .s2 .b:hover { background: var(--chip); transform: translateY(-3px); box-shadow: 0 0 0 1.5px var(--accent), 0 6px 12px rgba(0,0,0,.12); }
+  .s2 .b.on { background: var(--accent); } .s2 .b.on .ln { stroke: var(--surface); } .s2 .b.on .ac { fill: color-mix(in srgb, var(--surface) 30%, transparent); }
+
+  /* ---------- 3 sticker ---------- */
+  .s3 .b, .lay .b { width: 46px; height: 46px; border-radius: 50%; background: var(--gc); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 4px 8px rgba(0,0,0,.2); display: grid; place-items: center; }
+  .s3 .b svg, .lay .b svg { width: 22px; height: 22px; }
+  .s3 .ln, .lay .ln { fill: none; stroke: #2b2433; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .s3 .ac, .lay .ac { fill: rgba(255,255,255,.75); stroke: none; }
+  .s3 .b:nth-of-type(odd) { transform: rotate(-5deg); } .s3 .b:nth-of-type(even) { transform: rotate(4deg); }
+  .s3 .b:hover { transform: rotate(0) scale(1.18) translateY(-2px); box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 9px 14px rgba(0,0,0,.25); }
+  .b.on { filter: saturate(1.25) brightness(.96); }
+
+  /* ---------- 4 tiny boos ---------- */
+  .s4 .b { width: 50px; height: 56px; background: none; }
+  .s4 .b svg.g { width: 50px; height: 56px; }
+  .s4 .body { fill: var(--gc); stroke: #2b2433; stroke-width: 1.6; stroke-linejoin: round; }
+  .s4 .ln { fill: none; stroke: #2b2433; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .s4 .ac { display: none; }
+  .s4 .eye { fill: #2b2433; transform-box: fill-box; transform-origin: center; animation: blink 4.2s infinite; }
+  .s4 .blush { fill: #ff9db8; opacity: .8; }
+  @keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+  .s4 .b:nth-of-type(3n) .eye { animation-delay: .8s; } .s4 .b:nth-of-type(3n+1) .eye { animation-delay: 1.9s; }
+  .s4 .b:hover { transform: translateY(-6px); } .s4 .b:hover .eye { animation: none; transform: scale(1.35); }
+  .s4 .b:active { transform: translateY(0) scaleY(.92); }
+
+  /* ---------- 5 pip notes ---------- */
+  .s5 .b { width: 50px; height: 54px; background: none; }
+  .s5 .b svg.g { width: 50px; height: 54px; }
+  .s5 .body { fill: var(--gc); stroke: #2b2433; stroke-width: 1.6; stroke-linejoin: round; }
+  .s5 .fold { fill: rgba(0,0,0,.18); stroke: #2b2433; stroke-width: 1.4; stroke-linejoin: round; }
+  .s5 .foot { fill: #2b2433; }
+  .s5 .ln { fill: none; stroke: #2b2433; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+  .s5 .ac { display: none; }
+  .s5 .eye { fill: #2b2433; } .s5 .blush { fill: #ff8aa8; opacity: .75; }
+  .s5 .b:nth-of-type(odd) { transform: rotate(-3deg); } .s5 .b:nth-of-type(even) { transform: rotate(2.5deg); }
+  .s5 .b:hover { transform: rotate(0) translateY(-5px) scale(1.1); }
+
+  /* ---------- 6 neo-pop ---------- */
+  .s6 .b { width: 44px; height: 44px; border-radius: 13px; background: var(--gc); border: 2.5px solid #121212; box-shadow: 3px 3px 0 #121212; display: grid; place-items: center; }
+  .s6 .b svg { width: 23px; height: 23px; }
+  .s6 .ln { fill: none; stroke: #121212; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  .s6 .ac { fill: #fff; stroke: none; }
+  .s6 .b:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 #121212; }
+  .s6 .b:active, .s6 .b.on { transform: translate(3px, 3px); box-shadow: 0 0 0 #121212; }
+
+  /* ---------- 7 stationery ---------- */
+  .s7 .b { width: 50px; height: 50px; background: transparent; border-radius: 16px; display: grid; place-items: center; }
+  .s7 .b svg { width: 34px; height: 34px; stroke: #2b2433; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; filter: drop-shadow(0 2px 0 rgba(0,0,0,.12)); }
+  [data-t="night"] .s7 .b svg { filter: drop-shadow(0 0 1px rgba(255,255,255,.5)); }
+  .s7 .b:hover { background: var(--chip); }
+  .s7 .b:hover svg { transform: translateY(-2px) rotate(-8deg) scale(1.1); }
+  .s7 .b.on { background: color-mix(in srgb, var(--soft) 80%, transparent); }
+
+  /* ---------- layout demos (sticker icons) ---------- */
+  .lay .strip { gap: 10px; padding-top: 44px; }
+  .tipb:hover { z-index: 5; }
+  .tipb::after { content: attr(data-l); position: absolute; left: 50%; bottom: calc(100% + 14px); transform: translate(-50%, 6px) scale(.9); white-space: nowrap; background: #2b2433; color: #fff; font: 600 12px Figtree, sans-serif; padding: 5px 11px; border-radius: 12px; opacity: 0; pointer-events: none; transition: .18s; }
+  .tipb::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 3px); width: 18px; height: 12px; margin-left: -9px; border-radius: 9px 9px 0 0; background: radial-gradient(circle at 5px 6px, #2b2433 1.4px, transparent 1.7px), radial-gradient(circle at 13px 6px, #2b2433 1.4px, transparent 1.7px), #d9ccff; opacity: 0; transform: translateY(8px); transition: .2s; pointer-events: none; }
+  .tipb:hover::after { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  .tipb:hover::before { opacity: 1; transform: translateY(0); }
+  .cap { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .cap small { font-size: 10.5px; font-weight: 600; color: var(--muted); max-width: 56px; text-align: center; line-height: 1.1; }
+  .grp { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 10px; border-radius: 20px; background: color-mix(in srgb, var(--gc) 38%, var(--surface)); }
+  .grp > em { font-style: normal; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; font-weight: 700; color: color-mix(in srgb, var(--ink) 75%, transparent); padding-left: 4px; }
+  .grp > div { display: flex; gap: 8px; }
+  .grp .b { width: 40px; height: 40px; } .grp .b svg { width: 20px; height: 20px; }
+  .xp { display: inline-flex; align-items: center; height: 44px; border-radius: 999px; background: var(--gc); padding: 0 11px; gap: 0; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.1), 0 3px 6px rgba(0,0,0,.15); cursor: pointer; font: 600 13px Figtree, sans-serif; color: #2b2433; }
+  .xp svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #2b2433; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .xp .ac { fill: rgba(255,255,255,.75); stroke: none; }
+  .xp span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .28s ease, margin .28s; }
+  .xp:hover span, .xp:focus-visible span { max-width: 110px; margin-left: 7px; margin-right: 3px; }
+
+  .hint { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+  .foot { text-align: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
+</style>
+</head>
+<body data-t="matcha">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="1.7"/></filter></svg>
+
+<header>
+  <div>
+    <h1>Toolbar icon ideas for Peekaboo</h1>
+    <p class="sub">Eight icon personalities, then five ways to label them. Every row is the real toolbar (15 buttons, same order as today). Hover to feel them, click to toggle. Switch the theme to see how each one adapts.</p>
+  </div>
+  <div class="themes" role="group" aria-label="Preview theme">
+    <button type="button" data-th="matcha" aria-pressed="true">Matcha</button>
+    <button type="button" data-th="night" aria-pressed="false">Night</button>
+    <button type="button" data-th="sticky" aria-pressed="false">Sticky</button>
+  </div>
+</header>
+
+<main id="main"></main>
+<p class="foot">Tell me the option number (or mix: e.g. "icons from 7, colours from 3, labels from L1") and I will wire it into the app.</p>
+
+<script>
+/* ---------- the 15 buttons, in toolbar order ---------- */
+var GC = { text: '#ffe28a', links: '#bfe0ff', create: '#ffc9dc', magic: '#d9ccff', note: '#bfe8c9', pin: '#ffd27a', del: '#ffb8b0' };
+var I = [
+  { k:'font',  t:'Font',        g:'text',   hint:'Choose a font for this note',
+    ln:'<path d="M3 18L8 6l5 12M5 14h6"/><circle cx="17.2" cy="15.2" r="2.6"/><path d="M19.8 12.6V18"/>', ac:'<circle cx="17.2" cy="15.2" r="2.8"/>' },
+  { k:'points',t:'Points',      g:'text',   hint:'Bullets, numbers or a checklist',
+    ln:'<circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/><path d="M9 6h11M9 12h11M9 18h7"/>', ac:'<circle cx="4.5" cy="6" r="2.2"/><circle cx="4.5" cy="12" r="2.2"/><circle cx="4.5" cy="18" r="2.2"/>' },
+  { k:'link',  t:'Link',        g:'links',  hint:'Add a web link',
+    ln:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>', ac:'<circle cx="12" cy="12" r="3.4"/>' },
+  { k:'nlink', t:'Note link',   g:'links',  hint:'Link to another note [[ ]]',
+    ln:'<path d="M9 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h3M15 4h3a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-3M9 12h6"/>', ac:'<rect x="9" y="9.5" width="6" height="5" rx="2.5"/>' },
+  { k:'mic',   t:'Dictate',     g:'create', hint:'Speak and it types',
+    ln:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/>', ac:'<rect x="9" y="3" width="6" height="11" rx="3"/>' },
+  { k:'sketch',t:'Sketch',      g:'create', hint:'Draw a sketch in this note',
+    ln:'<path d="M4 20l.9-4.2L16.3 4.4a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.2 19.1zM14.5 6.2l3.3 3.3"/>', ac:'<path d="M4 20l.9-4.2L16.3 4.4a2 2 0 0 1 2.8 0l.5.5a2 2 0 0 1 0 2.8L8.2 19.1z"/>' },
+  { k:'mind',  t:'Mind map',    g:'create', hint:'Turn ideas into a map',
+    ln:'<circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="5.5" r="2"/><circle cx="19.5" cy="5.5" r="2"/><circle cx="4.5" cy="18.5" r="2"/><circle cx="19.5" cy="18.5" r="2"/><path d="M6 7l4 3.5M18 7l-4 3.5M6 17l4-3.5M18 17l-4-3.5"/>', ac:'<circle cx="12" cy="12" r="3.6"/>' },
+  { k:'ask',   t:'Ask AI',      g:'magic',  hint:'Ask an AI about this note',
+    ln:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>', ac:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>' },
+  { k:'edit',  t:'Edit',        g:'magic',  hint:'Edit options',
+    ln:'<path d="M4 7h9M19 7h1M4 12h3M13 12h7M4 17h11M21 17h-1"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="12" r="2.2"/><circle cx="18" cy="17" r="2.2"/>', ac:'<circle cx="16" cy="7" r="2.8"/><circle cx="10" cy="12" r="2.8"/><circle cx="18" cy="17" r="2.8"/>' },
+  { k:'small', t:'Smaller text',g:'text',   hint:'Make text smaller',
+    ln:'<path d="M3.5 19L8 7l4.5 12M5.2 15h5.6M16 8h5"/>', ac:'<circle cx="18.5" cy="8" r="3.4"/>' },
+  { k:'big',   t:'Bigger text', g:'text',   hint:'Make text bigger',
+    ln:'<path d="M2.5 20L9 4l6.5 16M4.8 15h8.4M18.5 5v6M15.5 8h6"/>', ac:'<circle cx="18.5" cy="8" r="3.6"/>' },
+  { k:'copy',  t:'Copy',        g:'note',   hint:'Copy the text',
+    ln:'<rect x="4" y="8" width="12" height="12" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/>', ac:'<rect x="4" y="8" width="12" height="12" rx="2"/>' },
+  { k:'download',t:'Save .md',  g:'note',   hint:'Save as Markdown',
+    ln:'<path d="M12 4v10M7.5 10l4.5 4.5 4.5-4.5M5 19h14"/>', ac:'<rect x="4" y="16" width="16" height="4.5" rx="2.2"/>' },
+  { k:'pin',   t:'Pin',         g:'pin',    hint:'Pin this note to the top',
+    ln:'<path d="M8.5 3.5h7l-1 5.5 3 3.2v1.3h-11v-1.3l3-3.2zM12 13.5V21"/>', ac:'<path d="M8.5 3.5h7l-1 5.5 3 3.2v1.3h-11v-1.3l3-3.2z"/>' },
+  { k:'del',   t:'Delete',      g:'del',    hint:'Delete this note',
+    ln:'<path d="M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5M14 11v5"/>', ac:'<path d="M6 7l1 13h10l1-13z"/>' }
+];
+var G_ORDER = ['font','points','|','link','nlink','mic','sketch','mind','ask','|','edit','small','big','copy','download','|','pin','del'];
+function byk(k) { for (var i = 0; i < I.length; i++) if (I[i].k === k) return I[i]; }
+function gc(it) { return GC[it.k === 'pin' ? 'pin' : it.k === 'del' ? 'del' : it.g]; }
+
+/* ---------- stationery (option 7): new metaphors, every icon is a little desk object ---------- */
+var INK = '#2b2433';
+var ST = {
+  font: '<path d="M8.4 3.2h7.2l1.9 7.4L12 21 6.5 10.6z" fill="#cdbdff"/><circle cx="12" cy="9.8" r="1.5" fill="'+INK+'" stroke="none"/><path d="M12 11.3V16"/>',
+  points: '<rect x="4.8" y="4.5" width="14.4" height="16.7" rx="2.6" fill="#ffe28a"/><rect x="9" y="2.6" width="6" height="4" rx="1.3" fill="#fff"/><circle cx="8.6" cy="11" r=".95" fill="'+INK+'" stroke="none"/><circle cx="8.6" cy="14.5" r=".95" fill="'+INK+'" stroke="none"/><circle cx="8.6" cy="18" r=".95" fill="'+INK+'" stroke="none"/><path d="M11.6 11h4.6M11.6 14.5h4.6M11.6 18h3"/>',
+  link: '<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" fill="none" stroke="#3b6fd4" stroke-width="2.1"/>',
+  nlink: '<rect x="2.8" y="3" width="10" height="10" rx="1.8" fill="#ffe28a"/><rect x="11.2" y="11" width="10" height="10" rx="1.8" fill="#ffc9dc"/><path d="M7.8 8C12 8 12 16 16.2 16" fill="none"/><circle cx="7.8" cy="8" r="1.1" fill="'+INK+'" stroke="none"/><circle cx="16.2" cy="16" r="1.1" fill="'+INK+'" stroke="none"/>',
+  mic: '<path d="M5.5 11.2a6.5 6.5 0 0 0 13 0" fill="none"/><path d="M12 17.7V21M8.8 21h6.4"/><rect x="8.6" y="2.6" width="6.8" height="11.8" rx="3.4" fill="#ffc9dc"/><path d="M8.6 7.2h6.8M8.6 10.2h6.8" stroke-width="1.1"/>',
+  sketch: '<g transform="rotate(42 12 12)"><path d="M9.7 15.5h4.6L12 21.6z" fill="#ffb26b"/><rect x="9.7" y="2" width="4.6" height="13.5" rx="1" fill="#ff8a7a"/><rect x="9.7" y="5.5" width="4.6" height="5.5" fill="#fff0ea"/><path d="M9.7 5.5h4.6M9.7 11h4.6"/></g>',
+  mind: '<path d="M12 17.8L5.8 7.4M12 17.8V4.6M12 17.8l6.2-10.4"/><circle cx="5.8" cy="7.4" r="2.5" fill="#bfe8c9"/><circle cx="12" cy="4.6" r="2.5" fill="#ffc9dc"/><circle cx="18.2" cy="7.4" r="2.5" fill="#ffe28a"/><circle cx="12" cy="17.8" r="3.4" fill="#cdbdff"/>',
+  ask: '<path d="M4.2 20.2L14 10.4" stroke="#6a58c9" stroke-width="3.2"/><path d="M4.2 20.2l2.2-2.2" stroke="#fff" stroke-width="3.2"/><path d="M17.6 2.4l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#ffd84d"/><path d="M6 3v3.4M4.3 4.7h3.4M19.6 15v3.4M17.9 16.7h3.4" stroke="#8a76e0" stroke-width="1.3"/>',
+  edit: '<path d="M8.4 9V6.6A1.6 1.6 0 0 1 10 5h4a1.6 1.6 0 0 1 1.6 1.6V9" fill="none"/><rect x="2.8" y="8.8" width="18.4" height="11.6" rx="2.4" fill="#ffb26b"/><path d="M2.8 14h18.4"/><rect x="10.2" y="12" width="3.6" height="4.2" rx="1" fill="#fff"/>',
+  small: '<circle cx="10.4" cy="10.4" r="6.4" fill="#dff0ff"/><path d="M15.2 15.2L21 21" stroke-width="2.7"/><path d="M7.7 10.4h5.4"/>',
+  big: '<circle cx="10.4" cy="10.4" r="6.4" fill="#dff0ff"/><path d="M15.2 15.2L21 21" stroke-width="2.7"/><path d="M7.7 10.4h5.4M10.4 7.7v5.4"/>',
+  copy: '<rect x="7.5" y="2.8" width="13" height="13" rx="2" fill="#ffefb8"/><path d="M5.5 8.5H13a2 2 0 0 1 2 2v5l-5.5 5.5H5.5a2 2 0 0 1-2-2v-8.5a2 2 0 0 1 2-2z" fill="#ffd84d"/><path d="M15 15.5l-5.5 5.5v-3.5a2 2 0 0 1 2-2z" fill="#e8a900"/>',
+  download: '<path d="M3.5 14.5H8l1.2 2.2h5.6l1.2-2.2h4.5V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#bfe8c9"/><rect x="7.5" y="2.4" width="9" height="9" rx="1.6" fill="#ffe28a"/><path d="M12 4.8v4.6M9.9 7.6L12 9.8l2.1-2.2"/>',
+  pin: '<path d="M9.8 5.6h4.4l.8 5.8H9z" fill="#ff7a7a"/><rect x="8.6" y="2.6" width="6.8" height="3" rx="1.5" fill="#ff7a7a"/><rect x="5.8" y="11" width="12.4" height="2.6" rx="1.3" fill="#ff7a7a"/><path d="M12 13.6V21.4"/><path d="M10.6 4.1h1.4" stroke="#fff" stroke-width="1.1"/>',
+  del: '<path d="M5.6 8.4h12.8l-1 11.3a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#cfd8e8"/><path d="M9.8 8.4V5.6a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v2.8" fill="none"/><rect x="3.6" y="6.4" width="16.8" height="2.6" rx="1.3" fill="#ff8a7a"/><path d="M9.6 11.6v6.4M12 11.6v6.4M14.4 11.6v6.4" stroke-width="1.2"/>'
+};
+
+/* ---------- button builders ---------- */
+function svgLine(it) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><g class="ac">' + it.ac + '</g><g class="ln">' + it.ln + '</g></svg>'; }
+function btn(it, inner, extra) {
+  return '<button type="button" class="b' + (extra || '') + '" data-k="' + it.k + '" style="--gc:' + gc(it) + '" aria-label="' + it.t + '" title="' + it.t + ': ' + it.hint + '">' + inner + '</button>';
+}
+var FACE = {
+  boo: function (it) {
+    return '<svg class="g" viewBox="0 0 46 52" aria-hidden="true"><path class="body" d="M23 2C12.5 2 5 9.8 5 20v26l4.6-3.6L14.2 46l4.6-3.6L23 46l4.2-3.6L31.8 46l4.6-3.6L41 46V20C41 9.8 33.5 2 23 2z"/>' +
+      '<ellipse class="eye" cx="17.5" cy="15.5" rx="1.7" ry="2.1"/><ellipse class="eye" cx="28.5" cy="15.5" rx="1.7" ry="2.1"/>' +
+      '<ellipse class="blush" cx="13" cy="20.5" rx="2.6" ry="1.6"/><ellipse class="blush" cx="33" cy="20.5" rx="2.6" ry="1.6"/>' +
+      '<svg x="14.5" y="22" width="17" height="17" viewBox="0 0 24 24"><g class="ln">' + it.ln + '</g></svg></svg>';
+  },
+  pip: function (it) {
+    return '<svg class="g" viewBox="0 0 50 54" aria-hidden="true"><ellipse class="foot" cx="17" cy="49.5" rx="4.2" ry="2.6"/><ellipse class="foot" cx="29" cy="49.5" rx="4.2" ry="2.6"/>' +
+      '<path class="body" d="M5 4h38v29.5L33 45H5z"/><path class="fold" d="M43 33.5h-7.5a2.5 2.5 0 0 0-2.5 2.5V45z"/>' +
+      '<ellipse class="eye" cx="17" cy="14" rx="1.7" ry="2.1"/><ellipse class="eye" cx="30" cy="14" rx="1.7" ry="2.1"/>' +
+      '<ellipse class="blush" cx="12.5" cy="19" rx="2.4" ry="1.5"/><ellipse class="blush" cx="34.5" cy="19" rx="2.4" ry="1.5"/>' +
+      '<svg x="14" y="21" width="17" height="17" viewBox="0 0 24 24"><g class="ln">' + it.ln + '</g></svg></svg>';
+  }
+};
+function seq(fn) {
+  var h = '';
+  G_ORDER.forEach(function (k) { h += k === '|' ? '<i class="sep"></i>' : fn(byk(k)); });
+  return h;
+}
+
+/* ---------- the option cards ---------- */
+var OPTS = [
+  { cls: 's0', n: 'Today', name: 'What you have now', blurb: 'Plain outline icons on pale blue circles. Clear, but every button looks the same and nothing says "Peekaboo".',
+    tags: ['neutral', 'generic'], draw: function (it) { return btn(it, svgLine(it)); } },
+  { cls: 's1', n: '1', name: 'Doodle Marker', blurb: 'Hand-wobbled ink lines with a yellow highlighter smudge slipped under each one, like someone scribbled on a sticky note. Hover and the highlighter turns pink.',
+    tags: ['sticky-note feel', 'hand-drawn', 'light & airy'], draw: function (it) { return btn(it, svgLine(it)); } },
+  { cls: 's2', n: '2', name: 'Soft Duotone', blurb: 'Matcha-green line with a pale offset fill, like a two-colour print that is slightly misregistered. Calm, premium, and it follows whatever theme colour you pick.',
+    tags: ['theme-aware', 'calm', 'safest upgrade'], draw: function (it) { return btn(it, svgLine(it)); } },
+  { cls: 's3', n: '3', name: 'Sticker Pack', blurb: 'Each button is a die-cut sticker with a white border and a tiny tilt. Colour tells you the job: yellow = text, blue = links, pink = create, lilac = magic, mint = note actions, red = delete.',
+    tags: ['colour-coded', 'playful', 'easy to scan'], draw: function (it) { return btn(it, svgLine(it)); } },
+  { cls: 's4', n: '4', name: 'Tiny Boos', blurb: 'Every button is a little lilac ghost holding its tool. They blink at random and hop when you hover. This is the most "Peekaboo" idea of the set.',
+    tags: ['mascot', 'animated', 'very cute'], draw: function (it) { return btn(it, FACE.boo(it)); } },
+  { cls: 's5', n: '5', name: 'Pip Notes', blurb: 'Every button is a mini Pip: a dog-eared sticky note with a face, blush and two little feet, in the colour of its group. Ties the toolbar straight to the logo.',
+    tags: ['logo-matched', 'colour-coded', 'cute'], draw: function (it) { return btn(it, FACE.pip(it)); } },
+  { cls: 's6', n: '6', name: 'Neo-Pop Blocks', blurb: 'Thick black outlines, flat colour and a hard shadow that squashes when pressed. Loud and tactile, and it matches the high-contrast Sticky theme.',
+    tags: ['bold', 'tactile', 'high contrast'], draw: function (it) { return btn(it, svgLine(it)); } },
+  { cls: 's7', n: '7', name: 'Stationery Desk (new metaphors)', blurb: 'Swaps the symbols themselves for things on a real desk: nib = font, clipboard = points, paperclip = link, twin notes joined by string = note link, speech bubble = dictate, crayon = sketch, idea tree = mind map, magic wand = ask AI, toolbox = edit, magnifier = size, dog-eared twin notes = copy, note into tray = save, thumbtack = pin, crumpled paper = delete.',
+    tags: ['most original', 'easiest to understand', 'full colour'], draw: function (it) { return btn(it, '<svg viewBox="0 0 24 24" aria-hidden="true">' + ST[it.k] + '</svg>'); } }
+];
+
+function card(o) {
+  var el = document.createElement('section');
+  el.className = 'card ' + o.cls;
+  el.innerHTML = '<div class="head"><span class="num">' + (o.n === 'Today' ? 'Current' : 'Option ' + o.n) + '</span><h3>' + o.name + '</h3></div><p>' + o.blurb + '</p>' +
+    '<div class="strip">' + seq(o.draw) + '</div><div class="tags">' + o.tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
+  return el;
+}
+
+var main = document.getElementById('main');
+var h = document.createElement('h2'); h.className = 'sec'; h.textContent = 'Icon personalities'; main.appendChild(h);
+OPTS.forEach(function (o) { main.appendChild(card(o)); });
+
+/* ---------- label / layout ideas ---------- */
+var h2 = document.createElement('h2'); h2.className = 'sec'; h2.textContent = 'Making them understandable (mix with any icon option above)'; main.appendChild(h2);
+function lay(n, name, blurb, html, tags) {
+  var el = document.createElement('section');
+  el.className = 'card lay';
+  el.innerHTML = '<div class="head"><span class="num">Label ' + n + '</span><h3>' + name + '</h3></div><p>' + blurb + '</p>' + html +
+    '<div class="tags">' + tags.map(function (t) { return '<span>' + t + '</span>'; }).join('') + '</div>';
+  main.appendChild(el);
+}
+function sticker(it, extra, attrs) { return '<button type="button" class="b' + (extra || '') + '" data-k="' + it.k + '" ' + (attrs || '') + ' style="--gc:' + gc(it) + '" aria-label="' + it.t + '">' + svgLine(it) + '</button>'; }
+
+lay('L1', 'Boo peeks out and tells you what it is', 'Hover or focus any button and a little ghost pops up over it holding a speech bubble with the name. Keeps the bar clean, but explains everything.',
+  '<div class="strip">' + seq(function (it) { return sticker(it, ' tipb', 'data-l="' + it.t + '"'); }) + '</div><p class="hint">Hover a button above.</p>', ['clean bar', 'on-brand', 'hover/focus']);
+
+lay('L2', 'Tiny captions under every icon', 'Always-visible labels, nothing to guess. Takes more height, so it works best with a larger toolbar or in a side panel.',
+  '<div class="strip" style="align-items:flex-start">' + seq(function (it) { return '<div class="cap">' + sticker(it) + '<small>' + it.t + '</small></div>'; }) + '</div>', ['zero guessing', 'taller bar', 'good for beginners']);
+
+lay('L3', 'Colour-tinted groups with headings', 'Buttons are regrouped by job (Text, Links, Create, Magic, Note) and each group sits in its own tinted pill. You learn the bar by colour, not by memory.',
+  (function () {
+    var groups = [['Text', 'text', ['font', 'small', 'big', 'points']], ['Links', 'links', ['link', 'nlink']], ['Create', 'create', ['mic', 'sketch', 'mind']], ['Magic', 'magic', ['ask', 'edit']], ['Note', 'note', ['copy', 'download', 'pin', 'del']]];
+    return '<div class="strip" style="align-items:stretch;padding-top:16px">' + groups.map(function (g) {
+      return '<div class="grp" style="--gc:' + GC[g[1]] + '"><em>' + g[0] + '</em><div>' + g[2].map(function (k) { var it = byk(k); return sticker(it, ' tipb', 'data-l="' + it.t + '"'); }).join('') + '</div></div>';
+    }).join('') + '</div>';
+  })(), ['best structure', 'learnable', 'colour-coded']);
+
+lay('L4', 'Icon that grows into a labelled pill', 'Compact icon by default. When you hover or tab onto it, the button stretches open and shows its name next to the icon.',
+  '<div class="strip" style="padding-top:16px">' + seq(function (it) {
+    return '<button type="button" class="xp" data-k="' + it.k + '" style="--gc:' + gc(it) + '" aria-label="' + it.t + '" title="' + it.t + ': ' + it.hint + '">' + svgLine(it) + '<span>' + it.t + '</span></button>';
+  }) + '</div><p class="hint">Hover or tab through the buttons above.</p>', ['space-saving', 'self-explaining', 'keyboard friendly']);
+
+lay('L5', 'Washi-tape toolbar with a peeking Boo', 'The whole bar is a strip of tape stuck on the note, with a little Boo peeking over the edge. Pure decoration, so combine it with any icon set.',
+  '<div class="strip" style="padding-top:34px;position:relative">' +
+    '<div style="position:absolute;left:22px;top:6px;width:30px;height:20px;border-radius:15px 15px 0 0;background:radial-gradient(circle at 10px 11px,#2b2433 2px,transparent 2.4px),radial-gradient(circle at 20px 11px,#2b2433 2px,transparent 2.4px),radial-gradient(ellipse at 6px 16px,#ff9db8 2.5px,transparent 3px),radial-gradient(ellipse at 24px 16px,#ff9db8 2.5px,transparent 3px),#d9ccff"></div>' +
+    '<div style="display:flex;flex-wrap:wrap;gap:9px;align-items:center;width:100%;padding:12px 16px;background:repeating-linear-gradient(-45deg,#ffe9a8 0 10px,#fff3c8 10px 20px);border-top:1px dashed #d8b94a;border-bottom:1px dashed #d8b94a;border-radius:4px;box-shadow:0 3px 6px rgba(0,0,0,.12)">' +
+    seq(function (it) { return sticker(it, ' tipb', 'data-l="' + it.t + '"'); }) + '</div></div>', ['decorative', 'charming', 'pairs with anything']);
+
+/* ---------- interactions ---------- */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest('.b, .xp');
+  if (b) b.classList.toggle('on');
+  var t = e.target.closest('[data-th]');
+  if (t) {
+    document.body.setAttribute('data-t', t.getAttribute('data-th'));
+    document.querySelectorAll('[data-th]').forEach(function (x) { x.setAttribute('aria-pressed', x === t ? 'true' : 'false'); });
+  }
+});
+</script>
+</body>
+</html>

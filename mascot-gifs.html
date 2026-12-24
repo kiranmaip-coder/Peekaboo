@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo mascot animation ideas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="cast.css">
+<style>
+  :root { --ink: #2a2140; --soft: #6a6488; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; color: var(--ink); padding: 26px 20px 70px;
+    background: radial-gradient(circle at 12% 0, #f3ecff 0, transparent 45%), radial-gradient(circle at 92% 8%, #e4f3ff 0, transparent 40%), #fbf9ff; }
+  h1 { text-align: center; margin: 0 0 4px; font-size: 27px; }
+  p.sub { text-align: center; margin: 0 auto 16px; color: var(--soft); max-width: 700px; line-height: 1.45; font-size: 14px; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 auto 22px; }
+  .chip { border: 0; background: #fff; color: var(--ink); padding: 7px 14px; border-radius: 999px; font: 600 13px system-ui; cursor: pointer; box-shadow: 0 2px 8px rgba(80,60,140,.12); }
+  .chip.on { background: #7f77dd; color: #fff; } .chip.pause { background: #2a2140; color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; max-width: 1060px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 22px; padding: 10px 10px 14px; box-shadow: 0 4px 18px rgba(80,60,140,.1); }
+  .card h3 { margin: 10px 6px 2px; font-size: 16px; } .card p { margin: 0 6px; font-size: 12.5px; color: var(--soft); line-height: 1.4; }
+  .paused .stage *, .paused .stage { animation-play-state: paused !important; }
+  .stage { position: relative; width: 100%; max-width: 300px; height: 270px; margin: 0 auto; border-radius: 16px; overflow: hidden; cursor: pointer; }
+  .gif { position: absolute; right: 8px; top: 8px; z-index: 9; font: 800 10px system-ui; letter-spacing: .8px; color: #fff; background: rgba(30,20,60,.55); padding: 2px 7px; border-radius: 6px; }
+  .cap { position: absolute; left: 50%; top: 10px; transform: translate(-50%, -8px); z-index: 9; background: #fff; color: var(--ink); font: 700 12.5px system-ui; padding: 4px 12px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,.18); opacity: 0; transition: opacity .25s, transform .25s; white-space: nowrap; }
+  .cap.on { opacity: 1; transform: translate(-50%, 0); }
+  .prog { position: absolute; left: 0; bottom: 0; height: 4px; background: rgba(255,255,255,.75); z-index: 9; width: 0; }
+  .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 30px; }
+  .shadow { position: absolute; width: 70px; height: 12px; border-radius: 50%; background: rgba(0,0,0,.22); filter: blur(2px); z-index: 1; }
+  .actor { position: absolute; left: 0; top: 120px; width: 100px; height: 120px; z-index: 4; will-change: transform; }
+  .actor .cast { width: 100%; height: 100%; }
+  .actor .cast .m-fig { animation-duration: 1.6s; }
+  .dc { position: absolute; pointer-events: none; font-style: normal; z-index: 0; }
+  @keyframes d-drift { from { transform: translateX(-120px); } to { transform: translateX(420px); } }
+  @keyframes d-fall { 0% { transform: translate(0, -30px) rotate(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--sw, 40px), 290px) rotate(340deg); opacity: .9; } }
+  @keyframes d-rise { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: .8; } 100% { transform: translateY(-300px) scale(1.1); opacity: 0; } }
+  @keyframes d-twinkle { 0%,100% { opacity: .15; transform: scale(.6); } 50% { opacity: 1; transform: scale(1.2); } }
+  .dc.cloud { width: 70px; height: 22px; background: #fff; border-radius: 20px; opacity: .85; box-shadow: 22px -10px 0 -2px #fff, -16px -4px 0 -5px #fff; animation: d-drift var(--t, 22s) linear infinite; animation-delay: var(--d, 0s); }
+  .dc.leaf { width: 11px; height: 15px; border-radius: 100% 0 100% 0; background: var(--c, #f08a3c); animation: d-fall var(--t, 7s) ease-in infinite; animation-delay: var(--d, 0s); }
+  .dc.bubble { width: var(--s, 10px); height: var(--s, 10px); border-radius: 50%; border: 2px solid rgba(255,255,255,.85); background: rgba(255,255,255,.25); animation: d-rise var(--t, 7s) ease-in infinite; animation-delay: var(--d, 0s); }
+  .dc.star { width: var(--s, 4px); height: var(--s, 4px); background: #fff; border-radius: 50%; box-shadow: 0 0 6px 1px rgba(255,255,255,.8); animation: d-twinkle var(--t, 2.4s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .dc.bld { background: #151d3f; bottom: 30px; }
+  .dc.bld::after { content: ""; position: absolute; inset: 8px 5px; background: repeating-linear-gradient(0deg, #ffd86b 0 4px, transparent 4px 12px); opacity: .55; }
+  .part { position: absolute; z-index: 3; pointer-events: none; }
+  .dust { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.8); animation: p-dust .5s ease-out forwards; }
+  @keyframes p-dust { from { transform: scale(.4); opacity: .9; } to { transform: translate(var(--dx, -8px), -6px) scale(1.5); opacity: 0; } }
+  .spk { width: 8px; height: 8px; background: var(--c, #ffd23f); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: p-spk .7s ease-out forwards; }
+  @keyframes p-spk { from { transform: scale(1.3) rotate(0); opacity: 1; } to { transform: translate(var(--dx, 0), 14px) scale(.2) rotate(180deg); opacity: 0; } }
+  .smoke { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgba(255,255,255,.2) 70%); animation: p-smoke .8s ease-out forwards; }
+  @keyframes p-smoke { from { transform: scale(.4); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+  @keyframes z-flame { from { transform: scaleY(.8) scaleX(.9); } to { transform: scaleY(1.3) scaleX(1.05); } }
+  .is-zippy .m-flame { transform-box: fill-box; transform-origin: 50% 0; animation: z-flame .09s linear infinite alternate; }
+  .is-zippy .m-wing { animation: none !important; }
+  .is-zippy .m-fig { animation-name: c-hover; }
+</style>
+</head>
+<body>
+<h1>Mascot animation ideas</h1>
+<p class="sub">Looping clips, like GIFs: each mascot walks or flies in, acts out a little story with props, then leaves and starts over. Built from the moves already in your app, chained with travel, dust and moving backgrounds. Boo is left as it is. Click a clip to restart it.</p>
+<div class="bar" id="bar"></div>
+<div class="grid" id="grid"></div>
+<script src="cast.js"></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.Cast;
+  function zEyes(lx, rx, y, r) {
+    function one(x) { return '<g class="m-eye" style="transform-origin:' + x + 'px ' + y + 'px"><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff"/><circle class="m-pupil" cx="' + (x + 1.2) + '" cy="' + y + '" r="' + (r * .5) + '" fill="#1f1b3a"/></g>'; }
+    return '<g class="m-eyes">' + one(lx) + one(rx) + '</g>';
+  }
+  function zippy() {
+    return '<svg viewBox="0 0 100 120" class="m-svg m-zippy" aria-hidden="true"><g class="m-fig">' +
+      '<g class="m-flame" style="transform-origin:50px 92px"><path d="M40 92 Q50 120 60 92 Z" fill="#f4a340"/><path d="M45 92 Q50 108 55 92 Z" fill="#ffe08a"/></g>' +
+      '<path class="m-wing wl" d="M28 62 L8 98 L28 92 Z" fill="#e6e9f2" stroke="#b9bfcf" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path class="m-wing wr" d="M72 62 L92 98 L72 92 Z" fill="#e6e9f2" stroke="#b9bfcf" stroke-width="1.6" stroke-linejoin="round"/>' +
+      '<path d="M50 6 L72 44 L72 92 L50 84 L28 92 L28 44 Z" fill="#ffffff" stroke="#b9bfcf" stroke-width="1.8" stroke-linejoin="round"/>' +
+      '<path d="M50 6 L50 84" stroke="#dfe3ee" stroke-width="1.5" fill="none"/><path d="M50 6 L63 30 L37 30 Z" fill="#e0653a"/>' +
+      zEyes(41, 59, 48, 7) + '<path d="M44 62 Q50 68 56 62" fill="none" stroke="#2b2b3a" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="34" cy="60" r="3.2" fill="#f7b4b4"/><circle cx="66" cy="60" r="3.2" fill="#f7b4b4"/></g></svg>';
+  }
+  var BUILD = { dobo: C.build.dobo, kit: C.build.kit, ribbit: C.build.ribbit, oswald: C.build.oswald, spidy: C.build.spidy, zippy: zippy };
+  var NAME = { dobo: 'Dobo', kit: 'Kit', ribbit: 'Ribbit', oswald: 'Oswald', spidy: 'Spidy', zippy: 'Zippy' };
+  var CX = 100;
+  var ease = function (u) { return u < .5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
+
+  var CLIPS = [
+    { m: 'dobo', title: 'Pocket gadgets and propeller flight', note: 'Trots in, pulls gadgets from his belly pocket, spins up his propeller and lifts off, then jingles his bell and trots away.',
+      bg: ['#bfe3ff', '#eaf6ff'], ground: '#9fd4a6', deco: 'cloud',
+      steps: [{ walk: [-120, CX], d: 1500 }, { scene: 'gadget', d: 3300, cap: 'Digging in the magic pocket…' }, { wait: 200 }, { scene: 'propeller', d: 3500, cap: 'Propeller time!' }, { wait: 300 }, { scene: 'jingle', d: 2900, cap: 'Jingle jingle!' }, { walk: [CX, 330], d: 1500 }] },
+    { m: 'kit', title: 'Leaf twirl, snow pounce and nap', note: 'Scampers in, twirls in a ring of leaves, pounces on something in the snow, then curls up under a blanket with Zs.',
+      bg: ['#ffe0bd', '#fff3e2'], ground: '#d9a066', deco: 'leaf',
+      steps: [{ walk: [-120, CX], d: 1300 }, { scene: 'leaves', d: 3100, cap: 'Whee, leaves!' }, { wait: 200 }, { scene: 'pounce', d: 2700, cap: 'Pounce!' }, { wait: 200 }, { scene: 'snooze', d: 4100, cap: 'Nap time…' }, { walk: [CX, 330], d: 1300 }] },
+    { m: 'ribbit', title: 'Fly snack, backflip and shades', note: 'Hops in, shoots his tongue at a fly, does a big boing backflip, then puts on sunglasses and dances.',
+      bg: ['#c8efd1', '#effaf0'], ground: '#6fcf8f', deco: 'cloud',
+      steps: [{ walk: [-120, CX], d: 1300 }, { scene: 'tongue', d: 2700, cap: 'Got the fly!' }, { wait: 200 }, { scene: 'boing', d: 2000, cap: 'Backflip!' }, { wait: 200 }, { scene: 'shades', d: 3500, cap: 'Too cool for the pond' }, { walk: [CX, 330], d: 1300 }] },
+    { m: 'ribbit', title: 'Croak, hiccups and dizzy spin', note: 'A huge croak with a throat sac, a bubbling hiccup fit, then a dizzy wobble with spinning stars.',
+      bg: ['#d8f3c8', '#f4fbea'], ground: '#7bc96a', deco: 'bubble',
+      steps: [{ walk: [-120, CX], d: 1300 }, { scene: 'croak', d: 2700, cap: 'RIBBIT!!' }, { wait: 200 }, { scene: 'hiccup', d: 2300, cap: '*hic*' }, { wait: 200 }, { scene: 'dizzy', d: 2700, cap: 'Whoa, spinny…' }, { walk: [CX, 330], d: 1300 }] },
+    { m: 'oswald', title: 'Card tricks, fast typing, ink escape', note: 'Tips in, fans out cards and ducks his hat, types with all his arms in a blur, then vanishes in an ink cloud.',
+      bg: ['#8fd3f0', '#d9f1fb'], ground: '#f0dca8', deco: 'bubble',
+      steps: [{ walk: [-120, CX], d: 1400 }, { scene: 'cards', d: 3900, cap: 'Pick a card!' }, { wait: 200 }, { scene: 'typing', d: 3300, cap: 'Eight arms, one keyboard' }, { wait: 200 }, { scene: 'vanish', d: 3100, cap: 'Poof! Ink escape' }, { wait: 500 }] },
+    { m: 'spidy', title: 'Web swing, spider-sense, upside-down read', note: 'Swings in on a web, jitters when his spider-sense tingles, then hangs upside down to read a book.',
+      bg: ['#1f2b55', '#3b4b88'], ground: '#222c58', deco: 'city',
+      steps: [{ walk: [-120, CX], d: 1200 }, { scene: 'thwip', d: 3300, cap: 'Thwip!' }, { wait: 200 }, { scene: 'tingle', d: 2300, cap: 'Spider-sense tingling!' }, { wait: 200 }, { scene: 'hang', d: 4500, cap: 'Reading upside down' }, { walk: [CX, 330], d: 1200 }] },
+    { m: 'spidy', title: 'Web hammock nap', note: 'Ties a web hammock, lies down, rocks gently and dozes while paper notes drift down.',
+      bg: ['#2a2358', '#5a4a9a'], ground: '#241f4e', deco: 'city',
+      steps: [{ walk: [-120, CX], d: 1200 }, { scene: 'hammock', d: 4500, cap: 'Hammock time…' }, { wait: 600 }, { walk: [CX, 330], d: 1200 }] },
+    { m: 'zippy', title: 'Loop-the-loop and zig-zag zoom', note: 'Zooms in with a sparking flame trail, does a full loop-the-loop, zig-zags across the sky and blasts off.',
+      bg: ['#271c5e', '#6a4bb5'], ground: null, deco: 'star', fly: true,
+      steps: [{ fly: function (u) { return { x: -130 + (CX + 130) * ease(u), y: -30 - 20 * Math.sin(u * 3.1416) }; }, d: 1400, cap: 'Zippy incoming!', head: true },
+        { fly: function (u) { var a = u * 6.2832, R = 40; return { x: CX + R * Math.sin(a), y: -30 - R + R * Math.cos(a) }; }, d: 2400, cap: 'Loop-the-loop!', head: true },
+        { fly: function (u) { return { x: CX + 105 * Math.sin(u * 6.2832 * 1.5) * (1 - .25 * u), y: -30 - 20 * Math.sin(u * 6.2832 * 3) - 30 * u }; }, d: 3000, cap: 'Zig-zag zoom', head: true },
+        { fly: function (u) { return { x: CX + 240 * ease(u), y: -60 - 40 * ease(u) }; }, d: 1300, cap: 'Blast off!', head: true }] }
+  ];
+
+  function layout(clip) {
+    var t = 0;
+    clip.tl = clip.steps.map(function (s) {
+      if (s.wait) s.d = s.wait;
+      var o = { s: s, a: t, b: t + s.d }; t += s.d; return o;
+    });
+    clip.T = t + 700;
+  }
+
+  var wrapGrid = document.getElementById('grid'), bar = document.getElementById('bar'), live = [], paused = false;
+
+  function deco(stage, kind) {
+    var h = '', i;
+    function rnd(a, b) { return a + Math.random() * (b - a); }
+    if (kind === 'cloud') for (i = 0; i < 4; i++) h += '<i class="dc cloud" style="top:' + (24 + i * 34) + 'px;--t:' + (16 + i * 5) + 's;--d:-' + (i * 6) + 's;transform:scale(' + (.7 + i * .12) + ')"></i>';
+    if (kind === 'leaf') { var cs = ['#f08a3c', '#e0653a', '#f2b705', '#c9572a']; for (i = 0; i < 12; i++) h += '<i class="dc leaf" style="left:' + rnd(0, 290) + 'px;--c:' + cs[i % 4] + ';--sw:' + rnd(-50, 60) + 'px;--t:' + rnd(5, 9) + 's;--d:-' + rnd(0, 8) + 's"></i>'; }
+    if (kind === 'bubble') for (i = 0; i < 12; i++) h += '<i class="dc bubble" style="left:' + rnd(0, 290) + 'px;top:260px;--s:' + rnd(6, 16) + 'px;--t:' + rnd(5, 9) + 's;--d:-' + rnd(0, 8) + 's"></i>';
+    if (kind === 'star' || kind === 'city') for (i = 0; i < 22; i++) h += '<i class="dc star" style="left:' + rnd(0, 290) + 'px;top:' + rnd(6, kind === 'city' ? 120 : 230) + 'px;--s:' + rnd(2, 5) + 'px;--t:' + rnd(1.6, 3.4) + 's;--d:-' + rnd(0, 3) + 's"></i>';
+    if (kind === 'city') for (i = 0; i < 8; i++) h += '<i class="dc bld" style="left:' + (i * 40 - 6) + 'px;width:' + rnd(30, 38) + 'px;height:' + rnd(50, 130) + 'px"></i>';
+    stage.insertAdjacentHTML('afterbegin', h);
+  }
+
+  function mount(clip) {
+    layout(clip);
+    var card = document.createElement('div'); card.className = 'card';
+    card.innerHTML = '<div class="stage" style="background:linear-gradient(' + clip.bg[0] + ',' + clip.bg[1] + ')">' +
+      (clip.ground ? '<div class="ground" style="background:' + clip.ground + '"></div>' : '') +
+      '<span class="gif">GIF</span><div class="cap"></div><div class="shadow"></div>' +
+      '<div class="actor"><div class="cast is-' + clip.m + '">' + BUILD[clip.m]() + (clip.m !== 'zippy' ? C.fx(clip.m) : '') + '</div></div><div class="prog"></div></div>' +
+      '<h3>' + NAME[clip.m] + ' · ' + clip.title + '</h3><p>' + clip.note + '</p>';
+    var stage = card.querySelector('.stage');
+    deco(stage, clip.deco);
+    var o = { clip: clip, card: card, stage: stage, actor: stage.querySelector('.actor'), cast: stage.querySelector('.cast'), cap: stage.querySelector('.cap'), prog: stage.querySelector('.prog'), shadow: stage.querySelector('.shadow'),
+      acc: 0, scene: null, lastRot: 0, lastPart: 0, py: 0, px: -130 };
+    stage.addEventListener('click', function () { o.acc = 0; setScene(o, null, ''); });
+    wrapGrid.appendChild(card);
+    return o;
+  }
+
+  function setScene(o, name, cap) {
+    if (o.scene === name) return;
+    if (o.scene) o.cast.classList.remove('do-' + o.scene);
+    o.scene = name;
+    if (name) { void o.cast.offsetWidth; o.cast.classList.add('do-' + name); }
+    o.cap.textContent = cap || '';
+    o.cap.classList.toggle('on', !!cap);
+  }
+
+  function part(o, cls, x, y, extra) {
+    var e = document.createElement('i'); e.className = 'part ' + cls; e.style.left = x + 'px'; e.style.top = y + 'px'; if (extra) e.style.cssText += extra;
+    o.stage.appendChild(e); setTimeout(function () { e.remove(); }, 900);
+  }
+
+  function frame(o, dt) {
+    if (!paused) o.acc += dt;
+    var clip = o.clip, t = o.acc % clip.T, pose, walking = false, dir = 1, i, st = null, u = 0;
+    for (i = 0; i < clip.tl.length; i++) { if (t >= clip.tl[i].a && t < clip.tl[i].b) { st = clip.tl[i]; break; } }
+    function restPose(idx) {                       // where the actor is just after step idx finished
+      for (var k = idx; k >= 0; k--) { var p = clip.tl[k].s; if (p.walk) return { x: p.walk[1], y: 0 }; if (p.fly) return p.fly(1); }
+      return { x: CX, y: 0 };
+    }
+    if (!st) { pose = restPose(clip.tl.length - 1); if (clip.m === 'oswald') pose = { x: CX, y: 0 }; setScene(o, null, ''); }
+    else {
+      var s = st.s; u = (t - st.a) / s.d;
+      if (s.walk) { pose = { x: s.walk[0] + (s.walk[1] - s.walk[0]) * ease(u), y: 0 }; walking = true; dir = s.walk[1] > s.walk[0] ? 1 : -1; setScene(o, null, ''); }
+      else if (s.fly) { pose = s.fly(u); setScene(o, null, s.cap); }
+      else { pose = restPose(clip.tl.indexOf(st) - 1); setScene(o, s.scene || null, s.scene ? s.cap : ''); }
+    }
+    var x = pose.x, y = pose.y, r = 0;
+    if (walking) { y -= Math.abs(Math.sin(t / 105)) * 7; r = dir * 5 + Math.sin(t / 105) * 3; }
+    if (clip.fly) {
+      y += Math.sin(t / 260) * 3;
+      var dx = x - o.px, dy = y - o.py;
+      if (st && st.s.head && dx * dx + dy * dy > .01) { var want = Math.atan2(dx, -dy) * 57.2958; while (want - o.lastRot > 180) want -= 360; while (want - o.lastRot < -180) want += 360; o.lastRot += (want - o.lastRot) * .35; }
+      else if (!st || !st.s.head) { o.lastRot += (0 - o.lastRot) * .15; }
+      r = o.lastRot;
+    }
+    o.px = x; o.py = y;
+    o.actor.style.transform = 'translate(' + x + 'px,' + y + 'px) rotate(' + r + 'deg)';
+    var h = Math.max(0, -y);
+    o.shadow.style.left = (x + 15) + 'px'; o.shadow.style.top = (clip.fly ? 244 : 234) + 'px';
+    o.shadow.style.opacity = Math.max(.12, 1 - h / 150); o.shadow.style.transform = 'scale(' + Math.max(.4, 1 - h / 220) + ')';
+    o.prog.style.width = (t / clip.T * 100) + '%';
+    if (!paused && o.acc - o.lastPart > (clip.fly ? 45 : 230)) {
+      if (walking) { o.lastPart = o.acc; part(o, 'dust', x + 50 - dir * 28, 232, '--dx:' + (-dir * 10) + 'px'); }
+      if (clip.fly && st && st.s.fly) { o.lastPart = o.acc; var rad = r / 57.2958, bx = x + 50 - Math.sin(rad) * 36, by = 120 + y + 56 + Math.cos(rad) * 36;
+        part(o, 'smoke', bx - 7 + (Math.random() - .5) * 6, by - 7); part(o, 'spk', bx + (Math.random() - .5) * 24, by + (Math.random() - .5) * 12, '--dx:' + ((Math.random() - .5) * 24) + 'px;--c:' + ['#ffd23f', '#ff8fb1', '#8fe3ff'][Math.floor(Math.random() * 3)]); }
+    }
+  }
+
+  var prevTs = 0;
+  function loop(ts) {
+    var dt = prevTs ? Math.min(400, ts - prevTs) : 16; prevTs = ts;
+    live.forEach(function (o) { if (o.card.style.display !== 'none') frame(o, dt); });
+    requestAnimationFrame(loop);
+  }
+  CLIPS.forEach(function (c) { live.push(mount(c)); });
+
+  ['All', 'dobo', 'kit', 'ribbit', 'oswald', 'spidy', 'zippy'].forEach(function (k) {
+    var b = document.createElement('button'); b.className = 'chip' + (k === 'All' ? ' on' : ''); b.textContent = k === 'All' ? 'All' : NAME[k];
+    b.onclick = function () { [].forEach.call(bar.children, function (x) { x.classList.toggle('on', x === b); }); live.forEach(function (o) { o.card.style.display = (k === 'All' || o.clip.m === k) ? '' : 'none'; }); };
+    bar.appendChild(b);
+  });
+  var p = document.createElement('button'); p.className = 'chip pause'; p.textContent = 'Pause all';
+  p.onclick = function () { paused = !paused; document.body.classList.toggle('paused', paused); p.textContent = paused ? 'Play all' : 'Pause all'; };
+  bar.appendChild(p);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

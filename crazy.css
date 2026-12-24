@@ -1,0 +1,166 @@
+/* Crazy mascots: Gloop (jelly slime), Cubo (3D cube), Zap (electric puffball). See crazy.js */
+.cz { position: fixed; left: 0; top: 0; width: 112px; height: 112px; z-index: 25; pointer-events: none; font-family: "Nunito", "Segoe UI", system-ui, sans-serif; }
+.cz[hidden] { display: none; }
+.cz.cz-local { position: absolute; }
+.cz-fig { position: absolute; inset: 0; pointer-events: auto; cursor: pointer; user-select: none; -webkit-user-select: none; transition: transform .25s ease-out; }
+.cz-gloop .cz-fig, .cz-zap .cz-fig { transform: perspective(520px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); }
+.cz-in { position: absolute; inset: 0; transform-origin: 50% 96%; transition: transform .45s cubic-bezier(.34, 1.56, .64, 1), filter .3s; }
+.cz-svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.cz-svg .shadow { transform-origin: 60px 112px; animation: cz-shadow 2.8s ease-in-out infinite; }
+.cz-svg .face { transform: translate(var(--fx, 0px), var(--fy, 0px)); transition: transform .2s ease-out; }
+.cz-svg .look { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform .12s ease-out; }
+.cz-svg .eye { transform-box: fill-box; transform-origin: 50% 55%; animation: cz-blink 4.6s infinite; }
+.cz-svg .eye + .eye { animation-delay: .04s; }
+.cz-svg .pup, .cz-svg .wh { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .2s; }
+
+/* expressions (gloop + zap share the same hooks) */
+.cz-svg .x-happy, .cz-svg .x-sleep, .cz-svg .x-dizzy, .cz-svg .x-brow, .cz-svg .m { display: none; }
+.cz-svg .m-smile { display: inline; }
+.cz[data-x=happy] .eyes, .cz[data-x=sleep] .eyes, .cz[data-x=dizzy] .eyes { display: none; }
+.cz[data-x=happy] .x-happy, .cz[data-x=sleep] .x-sleep, .cz[data-x=dizzy] .x-dizzy, .cz[data-x=brow] .x-brow { display: inline; }
+.cz[data-x=happy] .m-smile, .cz[data-x=wow] .m-smile, .cz[data-x=o] .m-smile, .cz[data-x=big] .m-smile, .cz[data-x=dizzy] .m-smile, .cz[data-x=sleep] .m-smile, .cz[data-x=brow] .m-smile { display: none; }
+.cz[data-x=happy] .m-open, .cz[data-x=wow] .m-o, .cz[data-x=o] .m-o, .cz[data-x=big] .m-big, .cz[data-x=dizzy] .m-wavy, .cz[data-x=sleep] .m-flat, .cz[data-x=brow] .m-flat { display: inline; }
+.cz[data-x=wow] .pup { transform: scale(.55); }
+.cz[data-x=wow] .wh { transform: scale(1.12); }
+.cz[data-x=dizzy] .spin { transform-box: fill-box; transform-origin: 50% 50%; animation: cz-spin .7s linear infinite; }
+.cz[data-x=sleep] .cz-in { animation: cz-snore 3s ease-in-out infinite; }
+
+/* ---------- body motion (one-shot jiggles and long states, driven by classes) ---------- */
+.cz-svg .blob { transform-origin: 60px 108px; animation: cz-breathe 3s ease-in-out infinite; }
+.cz.squash .cz-in { animation: cz-squash .5s cubic-bezier(.3, .6, .4, 1); }
+.cz.tall .cz-in { animation: cz-tall .6s cubic-bezier(.3, .6, .4, 1); }
+.cz.pancake .cz-in { transform: scale(1.7, .36); }
+.cz.full .cz-in { transform: scale(1.1, .94); }
+.cz.lean .cz-in { transform: rotate(-12deg) translateX(-4px); }
+.cz.glide .cz-in { animation: cz-glide .45s ease-in-out infinite; }
+.cz.dizzy .cz-in { animation: cz-dizzy 1s ease-in-out infinite; }
+.cz.dizzy .cz-fig::before { content: "\2605  \2606  \2605"; position: absolute; top: -4px; left: 0; right: 0; text-align: center; color: #ffc933; font-size: 15px; letter-spacing: 2px; text-shadow: 0 0 4px #fff; animation: cz-orbit 1s ease-in-out infinite alternate; z-index: 2; }
+.cz.disco .cz-in { animation: cz-disco .6s linear infinite; }
+.cz.spin .cz-in { animation: cz-hopbig 2s ease-in-out; }
+.cz.roll .cz-in { animation: cz-rollhop .9s ease-in-out; }
+.cz.spinfast .cz-in { animation: cz-top .55s linear infinite; }
+.cz.zoom .cz-in { animation: cz-zoom .36s ease-in-out infinite; filter: drop-shadow(-10px 0 6px rgba(255, 233, 77, .6)); }
+.cz.float .cz-in { animation: cz-float 1.9s ease-in-out; }
+.cz.puff .cz-in { transform: scale(1.38); }
+.cz.puff .fur2 { animation: cz-fuzz .12s linear infinite; transform-box: fill-box; transform-origin: 50% 50%; }
+.cz.charge .cz-in { animation: cz-shake .09s linear infinite; }
+.cz.zapping .cz-in { animation: cz-shake .05s linear infinite; filter: brightness(1.7) saturate(1.5); }
+.cz.pop .cz-in { animation: cz-pop .8s cubic-bezier(.34, 1.56, .64, 1); }
+
+/* Gloop */
+.cz-gloop .tongue { transform-origin: 58px 86px; transform: scaleX(0); transition: transform .22s cubic-bezier(.5, 0, .3, 1.4); }
+.cz-gloop.tongueout .tongue { transform: rotate(-20deg) scaleX(.95); }
+.cz-gloop .drool { opacity: 0; }
+.cz-gloop[data-x=sleep] .drool { opacity: 1; }
+.cz-gloop .bubbles .b1 { animation: cz-rise 4s ease-in-out infinite; } .cz-gloop .bubbles .b2 { animation: cz-rise 5s 1s ease-in-out infinite; } .cz-gloop .bubbles .b3 { animation: cz-rise 3.4s .5s ease-in-out infinite; }
+.cz-gloop.bubble .cz-in { animation: cz-bubfloat 2.3s ease-in-out forwards; }
+.cz-gloop.bubble .cz-in::after { content: ""; position: absolute; inset: -26% -22% -12%; border-radius: 50%; background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, .95) 0 7%, rgba(255, 255, 255, 0) 8%), radial-gradient(circle at 50% 50%, rgba(190, 240, 255, .06) 55%, rgba(120, 215, 255, .35) 85%, rgba(255, 255, 255, .7) 100%); border: 2px solid rgba(255, 255, 255, .75); box-shadow: 0 0 14px rgba(150, 225, 255, .55), inset 0 0 18px rgba(255, 150, 230, .25); animation: cz-bubgrow .5s cubic-bezier(.34, 1.56, .64, 1); pointer-events: none; }
+.cz-twin { position: absolute; left: 0; bottom: 0; width: 70px; height: 70px; pointer-events: none; }
+.cz-twin[hidden] { display: none; }
+.cz-twin .cz-svg { width: 100%; height: 100%; }
+.cz-twin.go { animation: cz-twinout .9s cubic-bezier(.3, .6, .3, 1) forwards; }
+.cz-twin.go.back { animation: cz-twinback .7s cubic-bezier(.5, 0, .7, .4) forwards; }
+
+/* Zap */
+.cz-zap .aura { opacity: .35; transition: opacity .3s; animation: cz-aura 2s ease-in-out infinite; }
+.cz-zap.charge .aura, .cz-zap.puff .aura, .cz-zap.zoom .aura, .cz-zap.spinfast .aura { opacity: 1; }
+.cz-zap .fur2 { transform-box: fill-box; transform-origin: 50% 50%; animation: cz-fuzz 1.4s ease-in-out infinite alternate; }
+.cz-zap .bolt { transform-box: fill-box; transform-origin: 50% 100%; animation: cz-bolt 1.6s ease-in-out infinite; }
+.cz-zap .arm { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .25s cubic-bezier(.34, 1.56, .64, 1); }
+.cz-zap.wave .armL { transform: translate(8px, -40px) rotate(-30deg); } .cz-zap.wave .armR { transform: translate(-8px, -40px) rotate(30deg); }
+.cz-zap .soot { opacity: 0; transition: opacity .4s; }
+.cz-zap.soot .soot { opacity: .55; }
+.cz-zap.charge .bolt, .cz-zap.zapping .bolt { animation: cz-bolt .12s linear infinite; }
+.zp-spark { position: absolute; width: 13px; height: 19px; background: linear-gradient(#fff, #ffe94d 55%, #ff9a2a); clip-path: polygon(62% 0, 12% 56%, 46% 56%, 28% 100%, 90% 38%, 56% 38%); pointer-events: none; animation: zp-spark .65s ease-out forwards; z-index: 3; }
+
+/* Cubo: a real 3D cube made of six CSS planes */
+.cb-stage { position: absolute; inset: 0; perspective: 430px; animation: cz-cbob 2.7s ease-in-out infinite; }
+.cb-tilt { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .22s ease-out; }
+.cb-cube { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.34, 1.5, .5, 1); }
+.cb-f { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 13px; box-sizing: border-box; border: 2px solid #b9560a; background: radial-gradient(circle at 30% 24%, #ffe6b3 0, #ffb54f 44%, #f08420 100%); box-shadow: inset 0 -9px 14px rgba(140, 55, 0, .38), inset 0 7px 10px rgba(255, 255, 255, .5); backface-visibility: hidden; }
+.cb-f svg { width: 100%; height: 100%; display: block; }
+.cb-front { transform: translateZ(34px); }
+.cb-back { transform: rotateY(180deg) translateZ(34px); filter: brightness(.86); }
+.cb-right { transform: rotateY(90deg) translateZ(34px); filter: brightness(.93); }
+.cb-left { transform: rotateY(-90deg) translateZ(34px); filter: brightness(.9); }
+.cb-top { transform: rotateX(90deg) translateZ(34px); filter: brightness(1.1); }
+.cb-bottom { transform: rotateX(-90deg) translateZ(34px); filter: brightness(.8); }
+.cb-sh { position: absolute; left: 50%; bottom: 4px; width: 80px; height: 13px; margin-left: -40px; border-radius: 50%; background: radial-gradient(rgba(60, 30, 0, .3), rgba(60, 30, 0, 0) 70%); animation: cz-shadow 2.7s ease-in-out infinite; }
+.cb-feet { position: absolute; left: 50%; bottom: 9px; display: flex; gap: 20px; transform: translateX(-50%); }
+.cb-feet i { display: block; width: 24px; height: 12px; border-radius: 55% 55% 40% 40%; background: linear-gradient(#ff7a5c, #d9402a); border: 2px solid #8f2412; transform-origin: 50% 0; }
+.cz.kick .cb-feet i:first-child { animation: cz-kick .45s ease-out; }
+.cz-cubo .cz-in { transform-origin: 50% 90%; }
+.cz-cubo .cb-cube .eye { animation: none; }
+
+/* the bin and the note */
+.cz-bin { position: absolute; bottom: 0; width: 60px; height: 70px; transform: scale(0); transform-origin: 50% 100%; transition: transform .38s cubic-bezier(.34, 1.8, .5, 1); z-index: 1; }
+.cz-bin[hidden] { display: none; }
+.cz-bin.side-right { left: calc(100% - 2px); } .cz-bin.side-left { right: calc(100% - 2px); }
+.cz-bin.in { transform: scale(1); }
+.cz-bin svg { display: block; width: 60px; height: 70px; overflow: visible; }
+.cz-bin .lid { transform-origin: 50px 18px; }
+.cz-bin.lid-pop { animation: cz-binhit .5s; } .cz-bin.lid-pop .lid { animation: cz-lid .5s; }
+.cz-bub { position: absolute; bottom: calc(100% - 4px); left: 50%; transform: translateX(-50%); width: max-content; max-width: 168px; text-align: center; background: #fff; color: #2a2a3a; border: 2px solid #2a2a3a; border-radius: 13px; padding: 3px 10px; font: 800 12px/1.3 "Nunito", "Segoe UI", system-ui, sans-serif; pointer-events: none; z-index: 4; box-shadow: 0 3px 0 rgba(0, 0, 0, .12); }
+.cz-bub[hidden] { display: none; }
+.cz-bub::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 10px; height: 10px; background: #fff; border-right: 2px solid #2a2a3a; border-bottom: 2px solid #2a2a3a; transform: translateX(-50%) rotate(45deg); }
+.cz-bub.in { animation: cz-bubin .3s cubic-bezier(.34, 1.56, .64, 1); }
+.cz-zz { position: absolute; left: 62%; top: 4%; pointer-events: none; }
+.cz-zz[hidden] { display: none; }
+.cz-zz b { position: absolute; left: 0; top: 0; font: 900 18px/1 "Nunito", sans-serif; color: #6b6bd6; opacity: 0; animation: cz-z 2.4s ease-in infinite; }
+.cz-zz b:nth-child(2) { animation-delay: .8s; font-size: 14px; } .cz-zz b:nth-child(3) { animation-delay: 1.6s; font-size: 22px; }
+
+.cz-fx { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.cz-prop { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.cz-prop svg { display: block; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .25)); }
+.cz-prop.burnt svg { filter: brightness(.16) sepia(.7) drop-shadow(0 0 5px #ff9a2a); }
+.cz-bit { position: absolute; width: 8px; height: 8px; border-radius: 2px; font-size: 15px; line-height: 1; pointer-events: none; }
+.cz-bolt { position: absolute; left: 0; top: 0; filter: drop-shadow(0 0 7px #ffe94d); pointer-events: none; }
+body.cz-flash::after { content: ""; position: fixed; inset: 0; background: #fff; opacity: .4; z-index: 9998; pointer-events: none; }
+
+/* picker preview */
+.cz-prev { display: block; position: relative; width: 100%; height: 100%; }
+.cz-prev .cz-in { position: absolute; inset: 0; }
+.cz-prev.cz-cubo { overflow: visible; }
+.cz-prev.cz-cubo .cz-in { position: absolute; left: 50%; top: 50%; width: 112px; height: 112px; inset: auto; margin: -56px 0 0 -56px; transform: scale(.5); }
+.mascot-pick .m-prev .cz-prev { width: 100%; height: 100%; }
+.cz-prev.cz-cubo .cb-cube { animation: cz-cprev 9s ease-in-out infinite; }
+
+body.a11y-motion .cz *, body.a11y-motion .cz, body.a11y-motion .cz-prev * { animation: none !important; transition: none !important; }
+
+@keyframes cz-breathe { 0%, 100% { transform: scale(1.02, .975); } 50% { transform: scale(.98, 1.03); } }
+@keyframes cz-shadow { 0%, 100% { transform: scaleX(1); opacity: 1; } 50% { transform: scaleX(.92); opacity: .85; } }
+@keyframes cz-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.08); } }
+@keyframes cz-squash { 0% { transform: scale(1, 1); } 25% { transform: scale(1.2, .78); } 55% { transform: scale(.9, 1.14); } 80% { transform: scale(1.04, .97); } 100% { transform: scale(1, 1); } }
+@keyframes cz-tall { 0% { transform: scale(1, 1); } 30% { transform: scale(.78, 1.32); } 70% { transform: scale(1.1, .92); } 100% { transform: scale(1, 1); } }
+@keyframes cz-glide { 0%, 100% { transform: scale(1.1, .9) skewX(-5deg); } 50% { transform: scale(.92, 1.1) skewX(5deg); } }
+@keyframes cz-dizzy { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
+@keyframes cz-orbit { from { transform: translateX(-8px); } to { transform: translateX(8px); } }
+@keyframes cz-disco { 0% { transform: translateY(0) rotate(-6deg); filter: hue-rotate(0deg) saturate(1.4); } 25% { transform: translateY(-14px) rotate(0deg); } 50% { transform: translateY(0) rotate(6deg); filter: hue-rotate(180deg) saturate(1.4); } 75% { transform: translateY(-14px) rotate(0deg); } 100% { transform: translateY(0) rotate(-6deg); filter: hue-rotate(360deg) saturate(1.4); } }
+@keyframes cz-hopbig { 0%, 100% { transform: translateY(0) scale(1.12, .88); } 15% { transform: translateY(-50px) scale(.92, 1.1); } 50% { transform: translateY(-38px); } 85% { transform: translateY(-6px); } }
+@keyframes cz-rollhop { 0%, 100% { transform: translateY(0) scale(1.1, .9); } 50% { transform: translateY(-34px) scale(.94, 1.08); } }
+@keyframes cz-top { from { transform: translateY(-8px) rotateY(0deg); } to { transform: translateY(-8px) rotateY(360deg); } }
+@keyframes cz-zoom { 0%, 100% { transform: skewX(-14deg) scale(1.1, .92); } 50% { transform: skewX(-14deg) translateY(-10px) scale(.95, 1.06); } }
+@keyframes cz-float { 0% { transform: translateY(0) scale(1.38); } 30% { transform: translateY(-46px) rotate(-6deg) scale(1.3); } 70% { transform: translateY(-40px) translateX(16px) rotate(6deg) scale(1.2); } 100% { transform: translateY(0) scale(1); } }
+@keyframes cz-fuzz { from { transform: scale(1) rotate(-3deg); } to { transform: scale(1.07) rotate(3deg); } }
+@keyframes cz-shake { 0% { transform: translate(-2px, 1px); } 25% { transform: translate(2px, -1px); } 50% { transform: translate(-1px, -2px); } 75% { transform: translate(1px, 2px); } 100% { transform: translate(-2px, 1px); } }
+@keyframes cz-pop { 0% { transform: scale(0) rotate(-30deg); } 60% { transform: scale(1.2) rotate(6deg); } 100% { transform: scale(1) rotate(0); } }
+@keyframes cz-snore { 0%, 100% { transform: scale(1, .96); } 50% { transform: scale(1.03, 1.03); } }
+@keyframes cz-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes cz-bubfloat { 0% { transform: translateY(0); } 25% { transform: translateY(-52px) rotate(-8deg); } 60% { transform: translateY(-62px) translateX(14px) rotate(8deg); } 100% { transform: translateY(-48px) rotate(-4deg); } }
+@keyframes cz-bubgrow { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes cz-twinout { 0% { transform: translate(24px, -6px) scale(.2); opacity: 0; } 35% { transform: translate(60px, -74px) scale(.9); opacity: 1; } 70% { transform: translate(110px, -10px) scale(1.15, .85); } 85% { transform: translate(120px, -30px) scale(.95, 1.1); } 100% { transform: translate(118px, -6px) scale(1); opacity: 1; } }
+@keyframes cz-twinback { 0% { transform: translate(118px, -6px) scale(1); } 50% { transform: translate(70px, -60px) scale(.8, 1.1); } 100% { transform: translate(24px, -6px) scale(.2); opacity: 0; } }
+@keyframes cz-aura { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes cz-bolt { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.12) rotate(-4deg); } }
+@keyframes zp-spark { 0% { transform: translate(0, 0) scale(.4); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) rotate(25deg) scale(1.1); opacity: 0; } }
+@keyframes cz-cbob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@keyframes cz-kick { 0% { transform: rotate(0); } 40% { transform: rotate(-70deg) translate(-6px, -2px); } 100% { transform: rotate(0); } }
+@keyframes cz-binhit { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.14, .88); } 60% { transform: scale(.94, 1.08); } }
+@keyframes cz-lid { 0%, 100% { transform: rotate(0); } 35% { transform: rotate(-28deg) translateY(-4px); } }
+@keyframes cz-bubin { from { transform: translateX(-50%) scale(.3); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+@keyframes cz-z { 0% { transform: translate(0, 0) scale(.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(22px, -46px) scale(1.2); opacity: 0; } }
+@keyframes cz-spin { to { transform: rotate(360deg); } }
+@keyframes cz-cprev { 0%, 14% { transform: rotateX(-12deg) rotateY(0deg); } 20%, 34% { transform: rotateX(-12deg) rotateY(-90deg); } 40%, 54% { transform: rotateX(-90deg) rotateY(0deg); } 60%, 74% { transform: rotateX(-12deg) rotateY(90deg); } 80%, 94% { transform: rotateX(90deg) rotateY(0deg); } 100% { transform: rotateX(-12deg) rotateY(0deg); } }
+
+/* Login screen: only the login Boo shows. The chosen mascot lives inside the app. */
+body.locked .cz, body.locked .cz-fx, body.locked .cz-bin, body.locked #booPet, body.locked #bpDim, body.locked #bpText, body.locked .mascot-lane { display: none !important; }

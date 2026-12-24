@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo mascots</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="cast.css">
+<style>
+  body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: linear-gradient(180deg, #fdf8ff, #eef6ff); color: #2a2140; padding: 28px 20px 60px; }
+  h1 { text-align: center; margin: 0 0 4px; font-size: 28px; }
+  p.sub { text-align: center; margin: 0 0 24px; color: #6a6488; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; max-width: 1100px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 22px; padding: 14px 12px 16px; text-align: center; box-shadow: 0 4px 18px rgba(80, 60, 140, .1); cursor: pointer; border: 2px solid transparent; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); border-color: #cfc3ff; }
+  .card .cast { width: 130px; height: 150px; margin: 14px auto 0; }
+  .card h3 { margin: 6px 0 2px; font-size: 17px; }
+  .card p { margin: 0; font-size: 12.5px; color: #6a6488; line-height: 1.35; min-height: 50px; }
+  .say { margin: 8px auto 0; background: #f4efff; border-radius: 14px; padding: 5px 10px; font-size: 12px; min-height: 18px; opacity: 0; transform: translateY(4px); transition: .25s; }
+  .card.talk .say { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<h1>Meet the Peekaboo crew</h1>
+<p class="sub">Tap a friend to make them giggle.</p>
+<div class="grid" id="grid"></div>
+<script src="cast.js"></script>
+<script>
+  var NAMES = {
+    boo: ['Boo', 'The default mascot. A shy lilac ghost who plays peekaboo.', 'Peekaboo! I am Boo.'],
+    zip: ['Zip', 'A kite with a face. Catches ideas on the fly.', 'Zip here! Catching ideas.'],
+    oswald: ['Oswald', 'A blue octopus in a bowler hat. Tips it politely and juggles.', 'Hello, friends! *tips hat*'],
+    tom: ['Marmalade', 'A ginger cat who tiptoes after mice (and always loses).', 'Seen a mouse anywhere?'],
+    jerry: ['Nibbles', 'A tiny prankster mouse. Loves cheese, thumbs his nose at cats.', 'Nyah nyah! Catch me!']
+  };
+  Cast.list.forEach(function (c) { NAMES[c.id] = [c.name, c.about, c.hello]; });
+  var order = ['boo', 'spidy', 'ribbit', 'dobo', 'oswald', 'kit'];
+  var grid = document.getElementById('grid');
+  order.forEach(function (id) {
+    var n = NAMES[id];
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<div class="cast is-' + id + '">' + Cast.build[id]() + Cast.fx(id) + '</div><h3>' + n[0] + '</h3><p>' + n[1] + '</p><div class="say">' + n[2] + '</div>';
+    card.addEventListener('click', function () {
+      var c = card.querySelector('.cast');
+      var MOVES = { boo: ['bboo','bthink','btypo','bsend','blight','bmoths','bswing','bjam','bhood','bmoonwalk','borbpulse','bsplit','bding','bdoze','bwish','bsleepwalk','bnap','bgym','bvanish','bremind','glow','fade'], dobo: ['gadget','propeller','jingle'], kit: ['leaves','pounce','snooze'], oswald: ['cards','typing','vanish'], ribbit: ['tongue','croak','boing','dizzy','hiccup','shades','fireflies','umbrella'], spidy: ['thwip','hang','tingle','hammock'] }[id];
+      if (MOVES) { var mv = 'do-' + MOVES[(card._m = ((card._m || 0) + 1) % MOVES.length)]; MOVES.forEach(function (x) { c.classList.remove('do-' + x); }); void c.offsetWidth; c.classList.add(mv); setTimeout(function () { c.classList.remove(mv); }, 4600); }
+      c.classList.remove('is-hot'); void c.offsetWidth; c.classList.add('is-hot');
+      card.classList.add('talk');
+      ['✨', '❤️', '⭐', '🌟'].forEach(function (e, i) {
+        var s = document.createElement('span'); s.className = 'spark'; s.textContent = e;
+        s.style.setProperty('--dx', (i % 2 ? 1 : -1) * (20 + i * 12) + 'px'); s.style.setProperty('--dy', -30 - i * 14 + 'px');
+        s.style.left = 50 + (i - 1.5) * 12 + '%'; s.style.top = '30%'; c.appendChild(s);
+        setTimeout(function () { s.remove(); }, 950);
+      });
+      setTimeout(function () { c.classList.remove('is-hot'); card.classList.remove('talk'); }, 2600);
+    });
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+{
+  "name": "notes-desktop",
+  "productName": "Peekaboo",
+  "version": "1.0.0",
+  "description": "A calm notes app with light and dark modes.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/server.js",
+    "dist": "electron-builder --win portable",
+    "test": "node --test tests/*.test.js"
+  },
+  "build": {
+    "appId": "com.peekaboo.app",
+    "productName": "Peekaboo",
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "merge.js",
+      "share.js",
+      "mascot.js",
+      "cast.js",
+      "cast.css",
+      "crazy.js",
+      "crazy.css",
+      "boo.js",
+      "boo.css",
+      "fx.js",
+      "fx.css",
+      "study.js",
+      "hero.js",
+      "mindmap.js",
+      "tooldrawer.js",
+      "icon.png",
+      "icon.ico",
+      "fonts/**",
+      "main.js",
+      "preload.js",
+      ".env",
+      "package.json",
+      "sticky.html",
+      "sticky.js",
+      "preload-sticky.js"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "signAndEditExecutable": false,
+      "icon": "icon.ico"
+    },
+    "afterPack": "./afterPack.js"
+  },
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/literata": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/press-start-2p": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "rcedit": "^5.0.2"
+  }
+}

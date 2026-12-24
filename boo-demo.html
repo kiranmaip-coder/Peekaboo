@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boo - animation demo</title>
+<style>
+:root{--ink:#26215c;--lilac:#CECBF6;--lilac-d:#B9B4F0;--purple:#7f77dd}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;font-family:"Segoe UI",system-ui,sans-serif;background:#f6f1e7;color:var(--ink)}
+#app{position:fixed;inset:0}
+.topbar{height:54px;display:flex;align-items:center;gap:10px;padding:0 22px;font-weight:800;font-size:17px}
+.topbar i{width:14px;height:14px;border-radius:50%;background:#ffd86b;display:inline-block}
+.topbar small{font-weight:600;opacity:.6;margin-left:auto}
+.card{position:absolute;top:80px;bottom:150px;left:50%;width:min(620px,calc(100vw - 320px));transform:translateX(-50%);background:#fffdf7;border-radius:18px;box-shadow:0 10px 30px rgba(60,50,120,.12);padding:22px 28px;display:flex;flex-direction:column}
+.card h2{margin:0 0 8px;font-size:22px}
+#note{flex:1;outline:none;font-size:18px;line-height:1.7;overflow:auto;color:#3a3560}
+#note div{min-height:1.7em}
+.panel{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);width:min(620px,calc(100vw - 320px));background:#fff;border-radius:14px;box-shadow:0 6px 20px rgba(60,50,120,.12);padding:10px 14px;font-size:13px;display:grid;gap:7px}
+.panel .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.panel b{color:#5a50c0}
+.panel button{font:700 12px "Segoe UI";border:0;border-radius:999px;padding:6px 11px;background:#ece9fb;color:#4b43a8;cursor:pointer}
+.panel button:hover{background:#d9d5f5}
+.panel button.on{background:var(--purple);color:#fff}
+.sp{flex:1}
+
+/* ---------- Boo ---------- */
+#boo{position:fixed;left:0;top:0;width:96px;height:115px;z-index:50;pointer-events:none}
+#sc{position:absolute;inset:0;transform-origin:50% 90%}
+#booSvg{position:absolute;left:0;top:0;width:96px;height:115px;overflow:visible;--lx:0;--ly:0;--tilt:0deg}
+.fig{transform-origin:50px 60px;transition:transform .8s cubic-bezier(.3,1.3,.5,1)}
+.lying .fig{transform:translate(0,15px) rotate(-90deg)}
+.lean{transform-origin:50px 108px;transform:rotate(var(--tilt));transition:transform .3s}
+.fig2{transform-origin:50px 108px;animation:float 2.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px) scale(1.012,1.02)}}
+.walk .fig2{animation:hop .46s ease-in-out infinite}
+.walk.slow .fig2{animation:hopslow .9s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1.06,.94)}50%{transform:translateY(-9px) scale(.95,1.06)}}
+@keyframes hopslow{0%,100%{transform:translateY(0) scale(1.04,.96)}50%{transform:translateY(-4px) scale(.98,1.03)}}
+.lying .fig2{animation:breathe 3.4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+.shadow{transition:all .6s}
+.lying .shadow{transform:translate(8px,0) scale(1.5,1)}
+.hide-in-lying{}
+.lying .arm{display:none}
+
+/* face parts */
+.mo{display:none}
+svg[data-x=idle] .mo-smile,svg[data-x=read] .mo-smile{display:inline}
+svg[data-x=happy] .mo-happy{display:inline}
+svg[data-x=wow] .mo-o{display:inline}
+svg[data-x=yawn] .mo-yawn{display:inline;animation:yawn 1.5s ease-in-out}
+svg[data-x=shout] .mo-shout{display:inline}
+svg[data-x=sleepy] .mo-flat{display:inline}
+svg[data-x=asleep] .mo-sleep{display:inline;animation:snore 3.4s ease-in-out infinite}
+.mo-yawn,.mo-sleep{transform-box:fill-box;transform-origin:center}
+@keyframes yawn{0%{transform:scale(.3)}35%,70%{transform:scale(1.15)}100%{transform:scale(.4)}}
+@keyframes snore{0%,100%{transform:scale(.85)}50%{transform:scale(1.25)}}
+.eyes-happy,.eyes-shut{display:none}
+svg[data-x=happy] .eyes,svg[data-x=asleep] .eyes,svg[data-x=yawn] .eyes{display:none}
+svg[data-x=happy] .eyes-happy,svg[data-x=yawn] .eyes-happy{display:inline}
+svg[data-x=asleep] .eyes-shut{display:inline}
+.eye{transform-box:fill-box;transform-origin:center;transition:transform .2s}
+.look{transform:translate(calc(var(--lx)*1px),calc(var(--ly)*1px));transition:transform .18s}
+svg[data-x=sleepy] .eye{transform:scaleY(.5)}
+svg[data-x=wow] .eye,svg[data-x=shout] .eye{transform:scale(1.2)}
+svg[data-x=idle] .eye,svg[data-x=read] .eye{animation:blink 4.2s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.brow{transition:transform .25s;transform-box:fill-box;transform-origin:center}
+svg[data-x=read] .brow,svg[data-x=wow] .brow,svg[data-x=shout] .brow{transform:translateY(-3px)}
+svg[data-x=read] .bR{transform:translateY(-5px) rotate(-8deg)}
+svg[data-x=sleepy] .bL{transform:rotate(-14deg) translateY(1px)}
+svg[data-x=sleepy] .bR{transform:rotate(14deg) translateY(1px)}
+svg[data-x=asleep] .brow{transform:translateY(2px)}
+.cheek{transition:transform .3s}
+svg[data-x=happy] .cheek,svg[data-x=shout] .cheek{transform:scale(1.2)}
+.cheek{transform-box:fill-box;transform-origin:center}
+
+/* arms */
+.arm{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.armL{transform-origin:24px 78px}.armR{transform-origin:76px 78px}
+.cover .armL{transform:translate(24px,-20px)}
+.cover .armR{transform:translate(-24px,-20px)}
+.stretch .armL{transform:translate(-3px,-44px)}
+.stretch .armR{transform:translate(3px,-44px)}
+.rub .armR{animation:rub .45s ease-in-out infinite alternate}
+@keyframes rub{from{transform:translate(-34px,-21px)}to{transform:translate(-29px,-18px) rotate(10deg)}}
+.wave .armR{animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{from{transform:translate(2px,-26px) rotate(-14deg)}to{transform:translate(4px,-30px) rotate(14deg)}}
+
+/* sleep gear */
+.cap-g{display:none}
+.cap .cap-g{display:inline;animation:capDrop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes capDrop{from{transform:translateY(-34px) rotate(-12deg)}to{transform:none}}
+.pil{display:none;transform-origin:22px 92px}
+.lying .pil{display:inline;animation:pop .45s .25s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.blk{display:none;transform-origin:90px 114px}
+.blanket .blk{display:inline;animation:blkIn .75s cubic-bezier(.3,1.35,.5,1) both}
+.blanket.blanket-off .blk{animation:blkOff .5s ease-in both}
+@keyframes blkIn{from{transform:translate(30px,-80px) rotate(14deg) scale(1.1)}to{transform:none}}
+@keyframes blkOff{to{transform:translate(80px,-100px) rotate(40deg) scale(.9)}}
+.blk2{transform-origin:90px 114px}
+.blanket:not(.blanket-off) .blk2{animation:breatheB 3.4s ease-in-out infinite}
+@keyframes breatheB{0%,100%{transform:scale(1)}50%{transform:scale(1.02,1.06)}}
+.zz{display:none}
+svg[data-x=asleep] .zz{display:inline}
+.zz text{font:800 12px "Segoe UI",sans-serif;fill:#7f77dd;animation:zf 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.zz .z2{animation-delay:1.05s}.zz .z3{animation-delay:2.1s}
+@keyframes zf{0%{transform:translate(0,8px) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(18px,-30px) scale(1.5);opacity:0}}
+
+/* bubble */
+#bubble{position:absolute;left:82px;top:-28px;background:#fff;border:2.5px solid #9b8fe0;border-radius:16px;padding:6px 12px;font:800 14px/1.2 "Segoe UI",sans-serif;color:#5a50c0;white-space:nowrap;transform:scale(0);transform-origin:0 100%;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#bubble.on{transform:scale(1)}
+#bubble.left{left:auto;right:82px;transform-origin:100% 100%}
+#bubble::after{content:"";position:absolute;left:-2px;bottom:-9px;width:12px;height:12px;background:#fff;border-left:2.5px solid #9b8fe0;border-bottom:2.5px solid #9b8fe0;transform:skewX(-35deg) rotate(0deg);border-radius:0 0 0 6px;clip-path:polygon(0 0,100% 100%,0 100%)}
+#bubble.left::after{left:auto;right:-2px;transform:scaleX(-1) skewX(-35deg)}
+
+/* scare */
+#dim{position:fixed;inset:0;background:radial-gradient(circle at 50% 55%,rgba(255,255,255,0) 0%,rgba(46,30,110,.6) 90%);opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+#dim.on{opacity:1}
+#booText{position:fixed;left:50%;top:60px;width:360px;height:190px;margin-left:-180px;z-index:60;display:none;pointer-events:none}
+#booText svg{position:absolute;left:-60px;top:-60px;width:480px;height:310px;animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#booText span{position:absolute;inset:0;display:grid;place-items:center;font:900 112px/1 "Segoe UI Black","Segoe UI",sans-serif;color:#fff;-webkit-text-stroke:10px #5a50c0;paint-order:stroke fill;text-shadow:0 8px 0 #3c3590}
+#booText span.small{font-size:60px;-webkit-text-stroke:7px #5a50c0}
+.spark{position:fixed;z-index:61;font-size:24px;pointer-events:none;color:#ffc933}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="topbar"><i></i> Peekaboo <small>Boo animation demo - type in the note below</small></div>
+  <div class="card">
+    <h2>Grocery list</h2>
+    <div id="note" contenteditable="true" spellcheck="false"><div>Start typing here and watch Boo...</div></div>
+  </div>
+  <div class="panel">
+    <div class="row"><b>Boo:</b> <span id="status">roaming corners</span><span class="sp"></span><b>App time</b> <span id="clock">00:00</span> <span id="scaleLbl">(60x demo speed)</span></div>
+    <div class="row"><b>BOO! plan:</b> <span id="plan"></span></div>
+    <div class="row">
+      <button id="bPop">BOO! pop-up</button><button id="bPeek">BOO! peek-a-boo</button><button id="bSleep">Sleep now</button><button id="bRoam">Roam</button>
+      <span class="sp"></span>
+      <button id="b60" class="on">60x clock</button><button id="b1">1x real</button><button id="bRestart">Restart app</button>
+    </div>
+  </div>
+</div>
+<div id="dim"></div>
+<div id="booText"><svg viewBox="-120 -80 240 160" id="burst"></svg><span id="booWord">BOO!</span></div>
+
+<div id="boo">
+  <div id="sc">
+    <svg id="booSvg" viewBox="0 0 100 120" data-x="idle" aria-hidden="true">
+      <ellipse class="shadow" cx="50" cy="112" rx="30" ry="3.6" fill="#000" opacity=".12"/>
+      <g class="pil"><ellipse cx="22" cy="90" rx="17" ry="22" fill="#fff" stroke="#d9d5f5" stroke-width="2.4"/><path d="M14 78Q10 90 14 102" stroke="#ece9fb" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+      <g class="fig"><g class="lean"><g class="fig2">
+        <path d="M15 56C15 43 30 35 50 35C70 35 85 43 85 56V96C85 102 81 108 76 108C70.5 108 68 94 63 94C58 94 56 108 50 108C44 108 42 94 37 94C32 94 29.5 108 24 108C19 108 15 102 15 96Z" fill="#CECBF6" stroke="#B9B4F0" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M25 56C25 47 32 41 42 38" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+        <!-- eyes -->
+        <g class="eyes">
+          <g class="eye"><g class="look"><ellipse cx="34" cy="62" rx="6.8" ry="8" fill="#26215c"/><circle cx="36.2" cy="59" r="2.8" fill="#fff"/><circle cx="31.8" cy="65" r="1.4" fill="#fff"/></g></g>
+          <g class="eye"><g class="look"><ellipse cx="66" cy="62" rx="6.8" ry="8" fill="#26215c"/><circle cx="68.2" cy="59" r="2.8" fill="#fff"/><circle cx="63.8" cy="65" r="1.4" fill="#fff"/></g></g>
+        </g>
+        <g class="eyes-happy" fill="none" stroke="#26215c" stroke-width="3" stroke-linecap="round"><path d="M27.5 64Q34 54 40.5 64"/><path d="M59.5 64Q66 54 72.5 64"/></g>
+        <g class="eyes-shut" fill="none" stroke="#26215c" stroke-linecap="round"><path d="M27.6 62.6Q34 69.4 40.4 62.6" stroke-width="2.4"/><path d="M59.6 62.6Q66 69.4 72.4 62.6" stroke-width="2.4"/><path d="M29.8 66L28.4 68.2M34 68V70.4M38.2 66L39.6 68.2M61.8 66L60.4 68.2M66 68V70.4M70.2 66L71.6 68.2" stroke-width="1.4"/></g>
+        <!-- brows -->
+        <g class="brow bL"><path d="M26 51Q34 46 42 50" fill="none" stroke="#26215c" stroke-width="2.4" stroke-linecap="round"/></g>
+        <g class="brow bR"><path d="M58 50Q66 46 74 51" fill="none" stroke="#26215c" stroke-width="2.4" stroke-linecap="round"/></g>
+        <!-- cheeks -->
+        <ellipse class="cheek" cx="23" cy="73" rx="5.6" ry="3.6" fill="#ffb3c7"/><ellipse class="cheek" cx="77" cy="73" rx="5.6" ry="3.6" fill="#ffb3c7"/>
+        <!-- mouths -->
+        <path class="mo mo-smile" d="M44 72Q50 79 56 72" fill="none" stroke="#26215c" stroke-width="2.6" stroke-linecap="round"/>
+        <g class="mo mo-happy"><path d="M42 70Q50 70 58 70Q57 83 50 83Q43 83 42 70Z" fill="#26215c" stroke="#26215c" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="50" cy="79.6" rx="4.4" ry="2.8" fill="#ff8fa8"/></g>
+        <ellipse class="mo mo-o" cx="50" cy="75" rx="4.2" ry="5.4" fill="#26215c"/>
+        <g class="mo mo-yawn"><ellipse cx="50" cy="76" rx="7" ry="9" fill="#26215c"/><ellipse cx="50" cy="82" rx="4.6" ry="3.2" fill="#ff8fa8"/></g>
+        <g class="mo mo-shout"><path d="M37 67Q50 64 63 67Q61 92 50 92Q39 92 37 67Z" fill="#26215c" stroke="#26215c" stroke-width="2" stroke-linejoin="round"/><ellipse cx="50" cy="86" rx="7" ry="4.6" fill="#ff8fa8"/></g>
+        <path class="mo mo-flat" d="M45 74Q50 76 55 74" fill="none" stroke="#26215c" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse class="mo mo-sleep" cx="50" cy="75" rx="2.8" ry="3.2" fill="#26215c"/>
+        <!-- night-cap -->
+        <g class="cap-g"><path d="M17 50C20 14 64 6 82 34Z" fill="#4b4fb5" stroke="#2f3180" stroke-width="2.5" stroke-linejoin="round"/><path d="M17 50Q50 40 82 34" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"/><circle cx="86" cy="32" r="6.5" fill="#ffd86b" stroke="#c99a1d" stroke-width="1.6"/></g>
+        <!-- arms (drawn last so hands can cover the face) -->
+        <g class="arm armL"><ellipse cx="11" cy="82" rx="7.4" ry="5.6" fill="#CECBF6" stroke="#B9B4F0" stroke-width="2.2"/></g>
+        <g class="arm armR"><ellipse cx="89" cy="82" rx="7.4" ry="5.6" fill="#CECBF6" stroke="#B9B4F0" stroke-width="2.2"/></g>
+      </g></g></g>
+      <!-- blanket (not rotated with Boo) -->
+      <g class="blk"><g class="blk2">
+        <path d="M112 56Q112 50 106 50L80 50Q70 50 70 60Q64 66 70 72Q64 78 70 84Q64 90 70 96Q64 102 70 108Q70 116 80 116L106 116Q112 116 112 110Z" fill="#ffb7c5" stroke="#f08fa5" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M88 54V112M100 54V112" stroke="#fff" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" opacity=".9"/>
+        <path d="M82 83c0-3 4-4 5-1c1-3 5-2 5 1c0 3-5 6-5 6s-5-3-5-6z" fill="#fff" opacity=".95"/>
+      </g></g>
+      <g class="zz"><text class="z1" x="30" y="42">Z</text><text class="z2" x="30" y="42">z</text><text class="z3" x="30" y="42">Z</text></g>
+    </svg>
+  </div>
+  <div id="bubble"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const boo=$('#boo'), sc=$('#sc'), svg=$('#booSvg'), bub=$('#bubble'), note=$('#note'), fig2=svg.querySelector('.fig2');
+const W=96, H=115, CANCEL={};
+let token=0, st='roaming', locked=false, pos={x:0,y:0}, spotIdx=3, lastInput=0, sleepT=null, bubT=null, tracking=false, typingSession=false;
+const rand=(a,b)=>a+Math.random()*(b-a);
+const setStatus=t=>$('#status').textContent=t;
+const face=x=>svg.dataset.x=x;
+const cls=(c,on=true)=>svg.classList.toggle(c,on);
+
+/* corners, clockwise: 0 TL, 1 TR, 2 BR, 3 BL. Always outside the note card. */
+function spots(){const vw=innerWidth,vh=innerHeight,m=22;return [{x:m,y:84},{x:vw-W-m,y:84},{x:vw-W-m,y:vh-H-16},{x:m,y:vh-H-16}];}
+function goto(x,y,ms,ease){boo.style.transition=ms?`transform ${ms}ms ${ease||'cubic-bezier(.4,.1,.3,1)'}`:'none';boo.style.transform=`translate(${x}px,${y}px)`;pos={x,y};}
+function freeze(){const r=boo.getBoundingClientRect();goto(r.left,r.top,0);const S=spots();let b=0,bd=1e9;S.forEach((p,i)=>{const d=Math.hypot(p.x-r.left,p.y-r.top);if(d<bd){bd=d;b=i}});spotIdx=b;}
+function run(fn){const my=++token;const w=ms=>new Promise((res,rej)=>setTimeout(()=>my===token?res():rej(CANCEL),ms));freeze();svg.classList.remove('walk','slow','rub','stretch','wave');tracking=false;return fn(w,my).catch(e=>{if(e!==CANCEL)console.error(e)});}
+function say(t,ms=1800){clearTimeout(bubT);bub.textContent=t;bub.classList.toggle('left',pos.x>innerWidth/2);bub.classList.add('on');bubT=setTimeout(()=>bub.classList.remove('on'),ms);}
+const hush=()=>{clearTimeout(bubT);bub.classList.remove('on');};
+function lookAt(px,py){const cx=pos.x+48,cy=pos.y+58,dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/160);svg.style.setProperty('--lx',(dx/d*k*3.4).toFixed(2));svg.style.setProperty('--ly',(dy/d*k*3).toFixed(2));}
+const tilt=d=>svg.style.setProperty('--tilt',d+'deg');
+function hopOnce(){fig2.animate([{transform:'translateY(0)'},{transform:'translateY(-16px) scale(.96,1.06)'},{transform:'translateY(0) scale(1.06,.94)'},{transform:'translateY(0)'}],{duration:420,easing:'ease-out'});}
+
+async function step(w,p,speed){const d=Math.hypot(p.x-pos.x,p.y-pos.y);const ms=Math.max(500,d/(0.2*speed));tilt(p.x>pos.x?7:p.x<pos.x?-7:0);lookAt(p.x+48,p.y+58);goto(p.x,p.y,ms);await w(ms);}
+async function walkTo(w,target,speed=1){const S=spots();let i=spotIdx;svg.classList.add('walk');
+  if(Math.hypot(S[i].x-pos.x,S[i].y-pos.y)>3)await step(w,S[i],speed);
+  const dir=((target-i+4)%4)<=2?1:-1;
+  while(i!==target){i=(i+dir+4)%4;await step(w,S[i],speed);spotIdx=i;}
+  svg.classList.remove('walk');tilt(0);svg.style.setProperty('--lx',0);svg.style.setProperty('--ly',0);}
+
+/* ---------- roaming (corners only, never over the note) ---------- */
+async function gag(w){
+  const g=Math.floor(rand(0,4));
+  if(g===0){cls('wave');say('hi!',1500);await w(1700);cls('wave',false);}
+  else if(g===1){face('happy');hopOnce();say('hehe',1300);await w(1400);face('idle');}
+  else if(g===2){const p=pos;for(const o of [[-180,0],[180,-40],[0,-120]]){lookAt(p.x+48+o[0],p.y+58+o[1]);await w(650);}lookAt(p.x+48,p.y+400);await w(500);svg.style.setProperty('--lx',0);svg.style.setProperty('--ly',0);}
+  else{say('\u266a la la la',2200);face('happy');await w(2300);face('idle');}
+}
+async function roamSeq(w){st='roaming';setStatus('roaming the corners');face('idle');cls('lying',false);cls('cap',false);cls('blanket',false);
+  while(true){await w(rand(3500,6500));await gag(w);await w(rand(700,1500));
+    let n;do{n=Math.floor(rand(0,4))}while(n===spotIdx);await walkTo(w,n,1);}}
+
+/* ---------- typing: come and watch ---------- */
+function caretPoint(){try{const s=getSelection();if(s.rangeCount){const r=s.getRangeAt(0).cloneRange();r.collapse(false);const rc=r.getClientRects()[0];if(rc&&(rc.top||rc.left))return{x:rc.left,y:rc.top+10};}}catch(e){}
+  const el=note.lastElementChild||note,b=el.getBoundingClientRect();return{x:b.left+30,y:b.top+12};}
+function nearestSpot(p){const S=spots();let b=0,bd=1e9;S.forEach((s,i)=>{const d=Math.hypot(s.x+48-p.x,s.y+58-p.y);if(d<bd){bd=d;b=i}});return b;}
+async function wakeSeq(w){
+  if(svg.classList.contains('lying')||svg.classList.contains('blanket')){
+    st='waking';setStatus('woken up!');face('wow');say('!?',1000);hopOnce();cls('blanket-off');await w(520);
+    cls('blanket',false);cls('blanket-off',false);cls('lying',false);await w(650);cls('cap',false);
+  }else{cls('cap',false);cls('lying',false);cls('blanket',false);}
+}
+async function watchSeq(w){
+  await wakeSeq(w);st='watching';setStatus('watching what you type');face('read');
+  const c=caretPoint();await walkTo(w,nearestSpot(c),1.3);face('read');
+  tracking=true;trackCaret();
+  if(!typingSession){typingSession=true;say(['Ooh, what are you writing?','Ooh! Tell me more...','I am reading along!'][Math.floor(rand(0,3))],2200);}
+}
+function trackCaret(){if(!tracking)return;const c=caretPoint();lookAt(c.x,c.y);tilt(c.x>pos.x+48?5:-5);}
+
+/* ---------- 3 seconds of silence: sleepy, corner, blanket ---------- */
+async function sleepSeq(w){
+  typingSession=false;st='sleepy';setStatus('getting sleepy...');tracking=false;
+  tilt(0);svg.style.setProperty('--lx',0);svg.style.setProperty('--ly',2);
+  face('sleepy');cls('rub');say('So sleepy...',1500);await w(1600);
+  cls('rub',false);face('yawn');cls('stretch');say('*yaaawn*',1600);await w(1700);cls('stretch',false);face('sleepy');
+  const bi=(pos.x+48)<innerWidth/2?3:2;
+  setStatus('looking for a cosy corner');cls('slow');await walkTo(w,bi,0.55);cls('slow',false);
+  if(bi===2){goto(pos.x-24,pos.y,600);await w(650);}
+  say('Night night...',1500);cls('cap');await w(650);
+  cls('lying');setStatus('lying down');await w(900);
+  cls('blanket');await w(800);
+  face('asleep');st='sleeping';setStatus('sleeping (Zzz)');
+}
+
+/* ---------- BOO! scare ---------- */
+function shake(){$('#app').animate([{transform:'translate(0,0)'},{transform:'translate(-9px,5px)'},{transform:'translate(8px,-6px)'},{transform:'translate(-6px,-4px)'},{transform:'translate(5px,4px)'},{transform:'translate(0,0)'}],{duration:420});}
+function burst(cx,cy){const cols=['#ffc933','#ff7ab6','#7fd6ff','#b79bff','#7be0a1'];for(let i=0;i<18;i++){const s=document.createElement('div');s.className='spark';s.textContent=['\u2726','\u2727','\u2665'][i%3];s.style.left=cx+'px';s.style.top=cy+'px';s.style.color=cols[i%5];document.body.appendChild(s);const a=i/18*Math.PI*2,d=rand(160,330);s.animate([{transform:'translate(0,0) scale(.4)'},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) scale(1.5) rotate(200deg)`,opacity:0}],{duration:rand(800,1200),easing:'ease-out'}).onfinish=()=>s.remove();}}
+(function(){let p='';for(let i=0;i<24;i++){const r=i%2?78:116,a=i/24*Math.PI*2;p+=(Math.cos(a)*r).toFixed(1)+','+(Math.sin(a)*r*.7).toFixed(1)+' ';}$('#burst').innerHTML=`<polygon points="${p}" fill="#ffe27a" stroke="#ff9f43" stroke-width="6" stroke-linejoin="round"/>`;})();
+async function scareSeq(w,variant){
+  locked=true;st='scare';setStatus('BOO!!!');clearTimeout(sleepT);hush();tracking=false;typingSession=false;
+  cls('lying',false);cls('cap',false);cls('blanket',false);cls('blanket-off',false);tilt(0);
+  svg.style.setProperty('--lx',0);svg.style.setProperty('--ly',0);
+  const vw=innerWidth,vh=innerHeight,cx=vw/2-W/2,cy=vh*0.78-103,bt=$('#booText'),word=$('#booWord');
+  sc.getAnimations().forEach(a=>a.cancel());sc.style.transform='';
+  if(variant==='peek'){
+    cls('cover');face('idle');sc.style.transform='scale(1.5)';
+    goto(vw+30,cy,0);await w(60);goto(vw-W*0.85,cy,800,'cubic-bezier(.3,1.3,.5,1)');await w(900);
+    say('Peek-a...',1300);bub.classList.add('left');await w(1200);
+    face('wow');cls('cover',false);hush();await w(500);
+  }else{goto(cx,vh+70,0);face('wow');await w(80);}
+  // the jump
+  $('#dim').classList.add('on');face('shout');word.className='';word.textContent='BOO!';
+  goto(cx,cy,variant==='peek'?330:420,'cubic-bezier(.2,1.5,.4,1)');
+  sc.animate([{transform:variant==='peek'?'scale(1.5)':'scale(.7) rotate(-8deg)'},{transform:'scale(2.8) rotate(5deg)'},{transform:'scale(2.4) rotate(0deg)'}],{duration:480,easing:'ease-out',fill:'forwards'});
+  await w(200);shake();bt.style.top=Math.max(16,vh*0.78-2.4*H-185)+'px';bt.style.display='block';
+  bt.animate([{transform:'scale(0) rotate(-20deg)'},{transform:'scale(1.25) rotate(6deg)'},{transform:'scale(1) rotate(-2deg)'}],{duration:420,easing:'cubic-bezier(.2,1.4,.4,1)',fill:'forwards'});
+  burst(vw/2,cy+60);await w(1500);
+  // giggle
+  face('happy');word.className='small';word.textContent='hehe, gotcha!';hopOnce();await w(1500);
+  // retreat to a corner
+  bt.style.display='none';$('#dim').classList.remove('on');
+  const S=spots(),ni=nearestSpot({x:cx+48,y:cy+58});
+  sc.animate([{transform:'scale(2.4)'},{transform:'scale(1)'}],{duration:600,easing:'ease-in-out',fill:'forwards'});
+  goto(S[ni].x,S[ni].y,650);await w(700);
+  sc.getAnimations().forEach(a=>a.cancel());sc.style.transform='';spotIdx=ni;
+  face('happy');cls('cover',false);say('hehe!',1400);await w(1500);
+  locked=false;afterScare();
+}
+function afterScare(){if(performance.now()-lastInput<3000){run(watchSeq);armSleep();}else run(roamSeq);}
+
+/* ---------- input ---------- */
+function armSleep(){clearTimeout(sleepT);sleepT=setTimeout(()=>{if(!locked&&st==='watching')run(sleepSeq);},3000);}
+note.addEventListener('input',e=>{
+  lastInput=performance.now();armSleep();
+  if(locked)return;
+  if(st!=='watching'){run(watchSeq);return;}
+  if(tracking){trackCaret();
+    if(e.data===' '||e.inputType==='insertParagraph'){hopOnce();}
+    if(e.inputType==='insertParagraph'){face('happy');setTimeout(()=>{if(st==='watching')face('read')},700);}
+    else if(Math.random()<.06){face('happy');setTimeout(()=>{if(st==='watching')face('read')},650);}
+  }
+});
+note.addEventListener('keyup',()=>{if(tracking)trackCaret()});
+note.addEventListener('click',()=>{if(tracking)trackCaret()});
+
+/* ---------- 7-minute BOO! schedule (max 3, random) ---------- */
+let vt=0,tlast=performance.now(),scale=60,plan=[],done=0;
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');
+function makePlan(){const n=1+Math.floor(Math.random()*3);plan=[420];for(let i=1;i<n;i++)plan.push(plan[i-1]+rand(6,18)*60);done=0;vt=0;
+  $('#plan').textContent=plan.map(mmss).join('  \u00b7  ')+'  ('+n+' time'+(n>1?'s':'')+' today; first at exactly 07:00)';}
+setInterval(()=>{const n=performance.now();vt+=(n-tlast)/1000*scale;tlast=n;$('#clock').textContent=mmss(vt);
+  if(done<plan.length&&vt>=plan[done]){done++;if(!locked)run(w=>scareSeq(w,Math.random()<.5?'pop':'peek'));}},200);
+function setScale(s){scale=s;$('#b60').classList.toggle('on',s===60);$('#b1').classList.toggle('on',s===1);$('#scaleLbl').textContent=s===60?'(60x demo speed: 1 sec = 1 min)':'(real time)';}
+
+$('#bPop').onclick=()=>run(w=>scareSeq(w,'pop'));
+$('#bPeek').onclick=()=>run(w=>scareSeq(w,'peek'));
+$('#bSleep').onclick=()=>run(async w=>{await wakeSeq(w);st='watching';await sleepSeq(w);});
+$('#bRoam').onclick=()=>run(async w=>{await wakeSeq(w);await roamSeq(w);});
+$('#b60').onclick=()=>setScale(60);$('#b1').onclick=()=>setScale(1);
+$('#bRestart').onclick=()=>{makePlan();};
+addEventListener('resize',()=>{if(st==='roaming'||st==='watching'){const S=spots()[spotIdx];goto(S.x,S.y,0);}});
+
+/* ---------- start ---------- */
+makePlan();
+{const S=spots()[3];goto(S.x,S.y,0);spotIdx=3;}
+run(async w=>{face('happy');say('Hi, I am Boo!',2000);await w(2200);await roamSeq(w);});
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Splash font options</title>
+<link rel="stylesheet" href="styles.css"><style>
+body{margin:0;padding:18px;background:#0b1020;color:#e9e4ff;font-family:Figtree,sans-serif;overflow:auto;height:auto}
+h1{font-size:1rem;font-weight:500;margin:0 0 12px;opacity:.7}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.c{background:radial-gradient(ellipse at 50% 60%,#3a1f33,#0f1426 75%);border-radius:16px;padding:14px 8px 12px;text-align:center;border:1px solid #ffffff18}
+.c b{display:block;font-size:.8rem;font-weight:600;color:#b9a8ff;text-align:left;padding-left:6px}
+.t{font-size:2.5rem;margin:14px 0 2px;text-shadow:0 0 18px rgba(200,180,255,.6)}
+.s{font-size:1.1rem;opacity:.75}
+</style></head><body><h1>Pick a splash title font</h1><div class="g" id="g"></div>
+<script>
+var F=[["1","Caveat (current)","Caveat",600,""],["2","Space Grotesk","Space Grotesk",700,""],["3","Literata (storybook serif)","Literata",500,"font-style:italic"],["4","Oswald (bold, tall)","Oswald",700,"letter-spacing:.08em;text-transform:uppercase"],["5","Space Mono (techy)","Space Mono",700,""],["6","Press Start 2P (pixel)","Press Start 2P",400,"font-size:1.3rem;margin-top:24px"],["7","Segoe Script (flowy)","Segoe Script",400,"font-size:2rem"],["8","Georgia italic (gothic-classic)","Georgia",400,"font-style:italic"],["9","Figtree (clean, rounded)","Figtree",600,""]];
+document.getElementById('g').innerHTML=F.map(function(f){return '<div class="c"><b>'+f[0]+'. '+f[1]+'</b><div class="t" style="font-family:\''+f[2]+'\',cursive;font-weight:'+f[3]+';'+f[4]+'">Peekaboo</div><div class="s" style="font-family:\''+f[2]+'\';font-weight:'+f[3]+'">Your notes, safe with Boo.</div></div>'}).join('');
+</script></body></html>

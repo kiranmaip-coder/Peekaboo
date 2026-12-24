@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo toolbar: layout demos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  @font-face { font-family: "Figtree"; font-weight: 400; src: url("fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 600; src: url("fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 700; src: url("fonts/figtree-latin-700-normal.woff2") format("woff2"); }
+  :root { --bg:#e1e9dd; --surface:#fbfdfa; --ink:#1f2b23; --muted:#55665a; --accent:#3f6a4c; --soft:#cfe0cf; --chip:#e8efe5; --hover:#d6e2d2; --line:#d3ddd0; --paper:#fffef9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Figtree", "Segoe UI", system-ui, sans-serif; background: #cdd8c8; color: var(--ink); padding: 30px 24px 80px; }
+  .wrap { max-width: 1040px; margin: 0 auto; }
+  h1 { margin: 0 0 4px; font-size: 27px; }
+  .lead { margin: 0 0 26px; color: var(--muted); font-size: 14.5px; max-width: 700px; line-height: 1.5; }
+  .demo { margin-bottom: 44px; }
+  .demo .cap { display: flex; gap: 12px; align-items: baseline; margin: 0 0 10px; flex-wrap: wrap; }
+  .demo .cap .n { background: var(--ink); color: #fff; border-radius: 999px; font-size: 12px; font-weight: 700; padding: 3px 11px; }
+  .demo .cap h2 { margin: 0; font-size: 20px; }
+  .demo .why { margin: 0 0 12px; color: var(--muted); font-size: 14px; line-height: 1.5; max-width: 800px; }
+  .pm { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .pm span { font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; }
+  .pro { background: #d6ecd8; color: #1f5a2c; } .con { background: #f5dcd6; color: #7a2b20; }
+
+  /* app frame */
+  .app { background: var(--bg); border-radius: 22px; box-shadow: 0 14px 40px rgba(31,43,35,.22); overflow: hidden; border: 1px solid #b9c8b4; }
+  .top { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
+  .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; }
+  .pip { width: 24px; height: 24px; background: #ffe14d; border-radius: 4px 4px 4px 9px; position: relative; border: 1.5px solid #2b2433; }
+  .pip::before, .pip::after { content: ""; position: absolute; top: 8px; width: 3px; height: 3px; border-radius: 50%; background: #2b2433; }
+  .pip::before { left: 5px; } .pip::after { right: 5px; }
+  .top .sp { flex: 1; }
+  .pill { font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+  .av { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+  .body { display: flex; height: 560px; }
+  .rail { width: 228px; flex: none; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; border-right: 1px solid var(--line); }
+  .search { background: var(--surface); border-radius: 999px; padding: 8px 14px; font-size: 13px; color: var(--muted); }
+  .chips { display: flex; gap: 6px; }
+  .chips i { font-style: normal; font-size: 12px; font-weight: 600; padding: 4px 11px; border-radius: 999px; background: var(--chip); color: var(--muted); }
+  .chips i.on { background: var(--accent); color: #fff; }
+  .nc { background: var(--surface); border-radius: 14px; padding: 10px 12px; border: 1px solid transparent; }
+  .nc.act { border-color: var(--accent); background: #fff; }
+  .nc b { display: block; font-size: 13.5px; } .nc small { color: var(--muted); font-size: 12px; }
+  .ed { flex: 1; min-width: 0; display: flex; flex-direction: column; padding: 12px 16px 16px; gap: 10px; }
+  .otabs { display: flex; gap: 6px; }
+  .otabs i { font-style: normal; font-size: 12.5px; font-weight: 600; padding: 6px 14px; border-radius: 12px 12px 0 0; background: rgba(255,255,255,.45); color: var(--muted); }
+  .otabs i.on { background: var(--paper); color: var(--ink); }
+  .paper { flex: 1; background: var(--paper); border-radius: 0 16px 16px 16px; display: flex; flex-direction: column; min-height: 0; position: relative; box-shadow: 0 2px 8px rgba(31,43,35,.08); }
+  .trow { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 20px 6px; }
+  .trow h3 { margin: 0; font-size: 22px; } .trow small { color: var(--muted); font-size: 12.5px; }
+  .acts { display: flex; gap: 2px; }
+  .txt { padding: 10px 24px; font-size: 15.5px; line-height: 1.85; color: #33423a; position: relative; flex: 1; }
+  .txt p { margin: 0 0 6px; }
+  mark.sel { background: #cfe4ff; color: inherit; border-radius: 3px; padding: 1px 0; box-shadow: 0 0 0 2px #cfe4ff; }
+  .cl { list-style: none; padding: 0; margin: 4px 0 0; }
+  .cl li { display: flex; gap: 10px; align-items: center; }
+  .cl li::before { content: ""; width: 15px; height: 15px; border: 2px solid var(--accent); border-radius: 5px; flex: none; }
+  .cl li.d { color: #8a988e; text-decoration: line-through; } .cl li.d::before { background: var(--accent); }
+
+  /* buttons */
+  .ib { width: 38px; height: 38px; padding: 0; border: 0; border-radius: 12px; background: transparent; display: inline-grid; place-items: center; cursor: pointer; flex: none; transition: background .15s, transform .15s; }
+  .ib:hover { background: var(--hover); transform: translateY(-1px); }
+  .ib svg, .ic svg { width: 26px; height: 26px; stroke: #2b2433; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; fill: none; display: block; }
+  .ib.c { background: var(--chip); }
+  .vs { width: 1px; align-self: stretch; background: var(--line); margin: 4px 6px; }
+
+  /* 1 ribbon */
+  .ribbon { margin: 4px 20px 6px; background: var(--chip); border-radius: 18px; padding: 8px 10px 6px; display: flex; gap: 0; align-items: stretch; }
+  .rg { display: flex; flex-direction: column; align-items: center; padding: 0 6px; }
+  .rg .r { display: flex; gap: 2px; }
+  .rg em { font-style: normal; font-size: 10px; letter-spacing: 1.1px; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .rg .ib:hover { background: #fff; }
+
+  /* 2 bubble + dock */
+  .bub { position: absolute; left: 118px; top: 4px; background: #2b2d33; border-radius: 16px; padding: 5px; display: flex; gap: 1px; box-shadow: 0 10px 24px rgba(0,0,0,.28); z-index: 3; }
+  .bub::after { content: ""; position: absolute; left: 150px; bottom: -7px; width: 14px; height: 14px; background: #2b2d33; transform: rotate(45deg); border-radius: 3px; }
+  .bub .ib { background: #fffef9; width: 36px; height: 36px; margin: 0 1px; border-radius: 11px; }
+  .bub .ib:hover { background: #fff; }
+  .dock { margin: 0 14px 14px; padding: 8px 10px; border-radius: 18px; background: var(--chip); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dock small { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin: 0 6px 0 6px; }
+  .dp { display: inline-flex; align-items: center; gap: 7px; background: #fff; border-radius: 999px; padding: 4px 14px 4px 8px; font-size: 13px; font-weight: 600; border: 0; cursor: pointer; color: var(--ink); font-family: inherit; box-shadow: 0 1px 2px rgba(31,43,35,.12); }
+  .dp svg { width: 24px; height: 24px; stroke: #2b2433; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .dp:hover { background: #f1f6ee; transform: translateY(-1px); }
+  .dp.more { margin-left: auto; background: transparent; box-shadow: none; padding-right: 10px; }
+
+  /* 3 inspector */
+  .ins { width: 212px; flex: none; margin: 12px 14px 14px 0; background: var(--surface); border-radius: 18px; padding: 12px 8px; overflow: hidden; }
+  .ins h4 { margin: 8px 10px 4px; font-size: 10.5px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); }
+  .ins h4:first-child { margin-top: 0; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 3px 10px; border-radius: 12px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .row:hover { background: var(--chip); }
+  .row svg { width: 26px; height: 26px; stroke: #2b2433; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+  .row kbd { margin-left: auto; font: 600 10.5px Figtree, sans-serif; color: var(--muted); background: var(--chip); padding: 2px 6px; border-radius: 6px; }
+
+  /* 4 index tabs */
+  .sheet { display: flex; flex: 1; min-height: 0; margin-right: 46px; }
+  .sheet .paper { border-radius: 0 0 0 16px; }
+  .idx { width: 0; position: relative; }
+  .idx .tabs { position: absolute; right: -46px; top: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; z-index: 2; }
+  .tab { display: flex; align-items: center; gap: 8px; height: 36px; min-width: 46px; padding: 0 8px; flex-direction: row-reverse; border-radius: 12px 14px 14px 12px; background: var(--gc); box-shadow: 2px 2px 0 rgba(31,43,35,.12); cursor: pointer; transition: transform .18s; font-size: 12.5px; font-weight: 700; color: #2b2433; white-space: nowrap; border: 0; font-family: inherit; }
+  .tab svg { width: 24px; height: 24px; stroke: #2b2433; stroke-width: 1.45; stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+  .tab:hover { filter: brightness(1.04); }
+  .tab.open { padding-left: 14px; }
+  .tab .l { display: none; } .tab.open .l, .tab:hover .l { display: inline; }
+  .gap { height: 5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Where should the buttons live?</h1>
+  <p class="lead">Four full-app mockups in the real Peekaboo layout and matcha colours, all using the Stationery Desk icons (mic and bin included). Hover the buttons to feel them. Each layout answers the same question differently: which buttons should always be visible, and which should wait until needed?</p>
+  <div id="out"></div>
+</div>
+<script>
+var INK = '#2b2433';
+var P = {
+font:'<path d="M8.4 3.2h7.2l1.9 7.4L12 21 6.5 10.6z" fill="#cdbdff"/><circle cx="12" cy="9.8" r="1.5" fill="'+INK+'" stroke="none"/><path d="M12 11.3V16"/>',
+points:'<rect x="4.8" y="4.5" width="14.4" height="16.7" rx="2.6" fill="#ffe28a"/><rect x="9" y="2.6" width="6" height="4" rx="1.3" fill="#fff"/><circle cx="8.6" cy="11" r=".95" fill="'+INK+'" stroke="none"/><circle cx="8.6" cy="14.5" r=".95" fill="'+INK+'" stroke="none"/><circle cx="8.6" cy="18" r=".95" fill="'+INK+'" stroke="none"/><path d="M11.6 11h4.6M11.6 14.5h4.6M11.6 18h3"/>',
+link:'<path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="#3b6fd4" stroke-width="2.1"/>',
+nlink:'<rect x="2.8" y="3" width="10" height="10" rx="1.8" fill="#ffe28a"/><rect x="11.2" y="11" width="10" height="10" rx="1.8" fill="#ffc9dc"/><path d="M7.8 8C12 8 12 16 16.2 16"/><circle cx="7.8" cy="8" r="1.1" fill="'+INK+'" stroke="none"/><circle cx="16.2" cy="16" r="1.1" fill="'+INK+'" stroke="none"/>',
+mic:'<path d="M5.5 11.2a6.5 6.5 0 0 0 13 0"/><path d="M12 17.7V21M8.8 21h6.4"/><rect x="8.6" y="2.6" width="6.8" height="11.8" rx="3.4" fill="#ffc9dc"/><path d="M8.6 7.2h6.8M8.6 10.2h6.8" stroke-width="1.1"/>',
+sketch:'<g transform="rotate(42 12 12)"><path d="M9.7 15.5h4.6L12 21.6z" fill="#ffb26b"/><rect x="9.7" y="2" width="4.6" height="13.5" rx="1" fill="#ff8a7a"/><rect x="9.7" y="5.5" width="4.6" height="5.5" fill="#fff0ea"/><path d="M9.7 5.5h4.6M9.7 11h4.6"/></g>',
+mind:'<path d="M12 17.8L5.8 7.4M12 17.8V4.6M12 17.8l6.2-10.4"/><circle cx="5.8" cy="7.4" r="2.5" fill="#bfe8c9"/><circle cx="12" cy="4.6" r="2.5" fill="#ffc9dc"/><circle cx="18.2" cy="7.4" r="2.5" fill="#ffe28a"/><circle cx="12" cy="17.8" r="3.4" fill="#cdbdff"/>',
+ask:'<path d="M4.2 20.2L14 10.4" stroke="#6a58c9" stroke-width="3.2"/><path d="M17.6 2.4l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#ffd84d"/><path d="M6 3v3.4M4.3 4.7h3.4M19.6 15v3.4M17.9 16.7h3.4" stroke="#8a76e0" stroke-width="1.3"/>',
+edit:'<path d="M8.4 9V6.6A1.6 1.6 0 0 1 10 5h4a1.6 1.6 0 0 1 1.6 1.6V9"/><rect x="2.8" y="8.8" width="18.4" height="11.6" rx="2.4" fill="#ffb26b"/><path d="M2.8 14h18.4"/><rect x="10.2" y="12" width="3.6" height="4.2" rx="1" fill="#fff"/>',
+small:'<circle cx="10.4" cy="10.4" r="6.4" fill="#dff0ff"/><path d="M15.2 15.2L21 21" stroke-width="2.7"/><path d="M7.7 10.4h5.4"/>',
+big:'<circle cx="10.4" cy="10.4" r="6.4" fill="#dff0ff"/><path d="M15.2 15.2L21 21" stroke-width="2.7"/><path d="M7.7 10.4h5.4M10.4 7.7v5.4"/>',
+copy:'<rect x="7.5" y="2.8" width="13" height="13" rx="2" fill="#ffefb8"/><path d="M5.5 8.5H13a2 2 0 0 1 2 2v5l-5.5 5.5H5.5a2 2 0 0 1-2-2v-8.5a2 2 0 0 1 2-2z" fill="#ffd84d"/><path d="M15 15.5l-5.5 5.5v-3.5a2 2 0 0 1 2-2z" fill="#e8a900"/>',
+save:'<path d="M3.5 14.5H8l1.2 2.2h5.6l1.2-2.2h4.5V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#bfe8c9"/><rect x="7.5" y="2.4" width="9" height="9" rx="1.6" fill="#ffe28a"/><path d="M12 4.8v4.6M9.9 7.6L12 9.8l2.1-2.2"/>',
+pin:'<path d="M9.8 5.6h4.4l.8 5.8H9z" fill="#ff7a7a"/><rect x="8.6" y="2.6" width="6.8" height="3" rx="1.5" fill="#ff7a7a"/><rect x="5.8" y="11" width="12.4" height="2.6" rx="1.3" fill="#ff7a7a"/><path d="M12 13.6V21.4"/>',
+del:'<path d="M5.6 8.4h12.8l-1 11.3a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#cfd8e8"/><path d="M9.8 8.4V5.6a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v2.8"/><rect x="3.6" y="6.4" width="16.8" height="2.6" rx="1.3" fill="#ff8a7a"/><path d="M9.6 11.6v6.4M12 11.6v6.4M14.4 11.6v6.4" stroke-width="1.2"/>'
+};
+var N = {font:'Font',points:'Points',link:'Link',nlink:'Note link',mic:'Dictate',sketch:'Sketch',mind:'Mind map',ask:'Ask AI',edit:'Edit',small:'Smaller',big:'Bigger',copy:'Copy',save:'Save .md',pin:'Pin',del:'Delete'};
+var KEY = {font:'', points:'Ctrl+L', link:'Ctrl+K', nlink:'Ctrl+Shift+K', mic:':mic', sketch:':sketch', ask:'', mind:'', edit:'', small:'', big:''};
+var GCOL = {text:'#ffe28a', links:'#bfe0ff', create:'#ffc9dc', magic:'#d9ccff'};
+function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + P[k] + '</svg>'; }
+function ib(k, c) { return '<button type="button" class="ib' + (c ? ' c' : '') + '" aria-label="' + N[k] + '" title="' + N[k] + '">' + svg(k) + '</button>'; }
+function ibs(a, c) { return a.map(function (k) { return ib(k, c); }).join(''); }
+
+var TEXT = '<p>Call Asha tomorrow 5pm about the ##SEL## and ask her to bring the lemon cake recipe.</p><ul class="cl"><li>Book the tent</li><li class="d">Send invites</li><li>Buy fairy lights</li></ul>';
+function text(sel) { return TEXT.replace('##SEL##', sel ? '<mark class="sel">garden party menu</mark>' : 'garden party menu'); }
+function title(actions) { return '<div class="trow"><div><h3>Garden party</h3><small>Edited 2 min ago &middot; 1 link &middot; 3 tasks</small></div><div class="acts">' + actions + '</div></div>'; }
+var ACTS = ibs(['pin', 'copy', 'save', 'del']);
+function shell(inner, extraBody) {
+  return '<div class="app"><div class="top"><div class="logo"><span class="pip"></span>Peekaboo</div><span class="sp"></span><span class="pill">Graph</span><span class="pill">Split</span><span class="pill">Focus</span><span class="av">K</span></div>' +
+    '<div class="body"><aside class="rail"><div class="search">Search notes&hellip;</div><div class="chips"><i class="on">All</i><i>Pinned</i><i>Today</i></div>' +
+    '<div class="nc act"><b>Garden party</b><small>Call Asha tomorrow&hellip;</small></div><div class="nc"><b>Shopping list</b><small>Milk, eggs, basil</small></div><div class="nc"><b>Book ideas</b><small>The ghost who played&hellip;</small></div></aside>' +
+    '<div class="ed"><div class="otabs"><i class="on">Garden party</i><i>Shopping list</i><i>+</i></div>' + inner + '</div>' + (extraBody || '') + '</div></div>';
+}
+
+var demos = [];
+
+/* 1 ribbon */
+demos.push({ n: 1, name: 'Labelled ribbon', why: 'Keep every tool visible but make the bar self-explaining: tools are grouped by job with a tiny caption under each group, and the four note actions move to the header so they stop mixing with writing tools. This is the smallest change from today.',
+  pro: ['everything visible', 'captions teach the groups', 'small code change'], con: ['still 11 icons on screen', 'uses a full row of height'],
+  html: shell('<div class="paper">' + title(ACTS) +
+    '<div class="ribbon">' +
+    '<div class="rg"><div class="r">' + ibs(['font', 'small', 'big', 'points']) + '</div><em>Text</em></div><span class="vs"></span>' +
+    '<div class="rg"><div class="r">' + ibs(['link', 'nlink']) + '</div><em>Links</em></div><span class="vs"></span>' +
+    '<div class="rg"><div class="r">' + ibs(['mic', 'sketch', 'mind']) + '</div><em>Create</em></div><span class="vs"></span>' +
+    '<div class="rg"><div class="r">' + ibs(['ask', 'edit']) + '</div><em>Magic</em></div></div>' +
+    '<div class="txt">' + text(false) + '</div></div>') });
+
+/* 2 bubble + dock */
+demos.push({ n: 2, name: 'Selection bubble and create dock', why: 'Split by intent. Text tools pop up on the words you select (like Notion or Medium). Things you add to the note (dictate, sketch, mind map, ask AI) live in a labelled dock under the page, like a chat composer. The header keeps only note actions.',
+  pro: ['cleanest page', 'tools appear where your eyes are', 'labels on the big actions'], con: ['text tools hidden until you select', 'needs a bubble component'],
+  html: shell('<div class="paper">' + title(ACTS) +
+    '<div class="txt" style="position:relative;padding-top:60px"><div class="bub">' + ibs(['font', 'small', 'big', 'points', 'link', 'nlink']) + '</div>' + text(true) + '</div>' +
+    '<div class="dock"><small>Add</small>' +
+    ['mic', 'sketch', 'mind', 'ask'].map(function (k) { return '<button type="button" class="dp">' + svg(k) + N[k] + '</button>'; }).join('') +
+    '<button type="button" class="dp more">' + svg('edit') + 'Edit</button></div></div>') });
+
+/* 3 inspector */
+function rows(h, a) { return '<h4>' + h + '</h4>' + a.map(function (k) { return '<div class="row">' + svg(k) + N[k] + (KEY[k] ? '<kbd>' + KEY[k] + '</kbd>' : '') + '</div>'; }).join(''); }
+demos.push({ n: 3, name: 'Tools panel on the right', why: 'A slim panel beside the note lists every tool with its name and shortcut. You never guess what an icon does. The page itself stays almost empty. Can collapse to an icon-only strip, or hide in Focus mode.',
+  pro: ['every tool labelled', 'shows shortcuts', 'perfect for learning'], con: ['takes 210px of width', 'less thumb friendly on phones'],
+  html: shell('<div class="paper">' + title(ACTS) + '<div class="txt">' + text(false) + '</div></div>',
+    '<aside class="ins">' + rows('Text', ['font', 'small', 'big', 'points']) + rows('Links', ['link', 'nlink']) + rows('Create', ['mic', 'sketch', 'mind']) + rows('Magic', ['ask', 'edit']) + '</aside>') });
+
+/* 4 index tabs */
+function tab(k, g, open) { return '<button type="button" class="tab' + (open ? ' open' : '') + '" style="--gc:' + GCOL[g] + '">' + svg(k) + '<span class="l">' + N[k] + '</span></button>'; }
+demos.push({ n: 4, name: 'Notebook index tabs', why: 'The most Peekaboo idea: coloured index tabs stick out of the right edge of the note like the tabs of a paper notebook, colour-coded by job. Hover a tab and it slides out with its name. Nothing is on the page itself.',
+  pro: ['on-brand and memorable', 'colour = job', 'zero clutter on the page'], con: ['custom component', 'tabs run vertical, so 11 is the practical limit'],
+  html: shell('<div class="sheet"><div class="paper" style="flex:1">' + title(ACTS) + '<div class="txt">' + text(false) + '</div></div>' +
+    '<div class="idx"><div class="tabs">' +
+    ['font', 'small', 'big', 'points'].map(function (k) { return tab(k, 'text'); }).join('') + '<div class="gap"></div>' +
+    ['link', 'nlink'].map(function (k) { return tab(k, 'links'); }).join('') + '<div class="gap"></div>' +
+    tab('mic', 'create', true) + tab('sketch', 'create') + tab('mind', 'create') + '<div class="gap"></div>' + tab('ask', 'magic') + tab('edit', 'magic') +
+    '</div></div></div>') });
+
+var out = document.getElementById('out');
+demos.forEach(function (d) {
+  var s = document.createElement('section'); s.className = 'demo';
+  s.innerHTML = '<div class="cap"><span class="n">Layout ' + d.n + '</span><h2>' + d.name + '</h2></div><p class="why">' + d.why + '</p>' + d.html +
+    '<div class="pm">' + d.pro.map(function (t) { return '<span class="pro">+ ' + t + '</span>'; }).join('') + d.con.map(function (t) { return '<span class="con">- ' + t + '</span>'; }).join('') + '</div>';
+  out.appendChild(s);
+});
+</script>
+</body>
+</html>

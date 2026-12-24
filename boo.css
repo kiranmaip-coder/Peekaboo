@@ -1,0 +1,290 @@
+/* Boo, the roaming ghost (boo.js). Roams the sidebar corners, watches you type, sleeps under a blanket, works out, and jumps out with BOO! */
+#booPet { position: fixed; left: 0; top: 0; width: 96px; height: 115px; z-index: 25; pointer-events: none; }
+body.zen #booPet { display: none; }
+#booPet .bp-sc { position: absolute; inset: 0; transform-origin: 50% 90%; }
+#booPet .bp-svg { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; }
+.bp-svg { overflow: visible; --lx: 0; --ly: 0; --tilt: 0deg; --rs: .34s; display: block; }
+#booPet .bp-svg { position: absolute; left: 0; top: 0; width: 96px; height: 115px; }
+
+.bp-svg .fig { transform-origin: 50px 60px; transition: transform .8s cubic-bezier(.3,1.3,.5,1); }
+.bp-svg.lying .fig { transform: translate(0,15px) rotate(-90deg); }
+.bp-svg .lean { transform-origin: 50px 108px; transform: rotate(var(--tilt)); transition: transform .3s; }
+.bp-svg .fig2 { transform-origin: 50px 108px; }
+#booPet .bp-svg .fig2 { animation: bp-float 2.6s ease-in-out infinite; }
+@keyframes bp-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-3px) scale(1.012,1.02); } }
+/* Boo flies along the sidebar now (no hopping): a smooth glide a little above the floor, leaning into the direction he goes */
+#booPet .bp-svg.walk .fig2 { animation: bp-glide 1.5s ease-in-out infinite; }
+/* ...and while he sweeps he flies low, so the broom stays on the floor */
+#booPet .bp-svg.walk.slow .fig2 { animation: bp-glidelow 1.3s ease-in-out infinite; }
+.bp-svg.walk .shadow { transform: scale(.78, .8); opacity: .07; }
+@keyframes bp-glide { 0%,100% { transform: translateY(-8px) rotate(calc(var(--tilt) * .6)); } 50% { transform: translateY(-13px) rotate(calc(var(--tilt) * .6)); } }
+@keyframes bp-glidelow { 0%,100% { transform: translateY(-1px) rotate(calc(var(--tilt) * .4)); } 50% { transform: translateY(-4px) rotate(calc(var(--tilt) * .4)); } }
+@keyframes bp-hop { 0%,100% { transform: translateY(0) scale(1.06,.94); } 50% { transform: translateY(-9px) scale(.95,1.06); } }
+@keyframes bp-hopslow { 0%,100% { transform: translateY(0) scale(1.04,.96); } 50% { transform: translateY(-4px) scale(.98,1.03); } }
+#booPet .bp-svg.lying .fig2 { animation: bp-breathe 3.4s ease-in-out infinite; }
+@keyframes bp-breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.035); } }
+.bp-svg .shadow { transition: all .6s; }
+.bp-svg.lying .shadow { transform: translate(8px,0) scale(1.5,1); }
+.bp-svg.lying .arm { display: none; }
+
+/* ---- face ---- */
+.bp-svg .mo, .bp-svg .eyes-happy, .bp-svg .eyes-shut, .bp-svg .eyes-strain { display: none; }
+.bp-svg[data-x=idle] .mo-smile, .bp-svg[data-x=read] .mo-smile { display: inline; }
+.bp-svg[data-x=happy] .mo-happy, .bp-svg[data-x=pant] .mo-happy { display: inline; }
+.bp-svg[data-x=pant] .mo-happy { animation: bp-pant .3s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+@keyframes bp-pant { from { transform: scaleY(.7); } to { transform: scaleY(1.1); } }
+.bp-svg[data-x=wow] .mo-o { display: inline; }
+.bp-svg[data-x=yawn] .mo-yawn { display: inline; animation: bp-yawn 1.5s ease-in-out; }
+.bp-svg[data-x=shout] .mo-shout { display: inline; }
+.bp-svg[data-x=sleepy] .mo-flat { display: inline; }
+.bp-svg[data-x=asleep] .mo-sleep { display: inline; animation: bp-snore 3.4s ease-in-out infinite; }
+.bp-svg[data-x=strain] .mo-teeth { display: inline; }
+.bp-svg .mo-yawn, .bp-svg .mo-sleep { transform-box: fill-box; transform-origin: center; }
+@keyframes bp-yawn { 0% { transform: scale(.3); } 35%,70% { transform: scale(1.15); } 100% { transform: scale(.4); } }
+@keyframes bp-snore { 0%,100% { transform: scale(.85); } 50% { transform: scale(1.25); } }
+.bp-svg[data-x=happy] .eyes, .bp-svg[data-x=asleep] .eyes, .bp-svg[data-x=yawn] .eyes, .bp-svg[data-x=strain] .eyes { display: none; }
+.bp-svg[data-x=happy] .eyes-happy, .bp-svg[data-x=yawn] .eyes-happy { display: inline; }
+.bp-svg[data-x=asleep] .eyes-shut { display: inline; }
+.bp-svg[data-x=strain] .eyes-strain { display: inline; }
+.bp-svg .eye { transform-box: fill-box; transform-origin: center; transition: transform .2s; }
+.bp-svg .look { transform: translate(calc(var(--lx) * 1px), calc(var(--ly) * 1px)); transition: transform .18s; }
+.bp-svg[data-x=sleepy] .eye { transform: scaleY(.5); }
+.bp-svg[data-x=wow] .eye, .bp-svg[data-x=shout] .eye { transform: scale(1.2); }
+#booPet .bp-svg[data-x=idle] .eye, #booPet .bp-svg[data-x=read] .eye, #booPet .bp-svg[data-x=pant] .eye { animation: bp-blink 4.2s infinite; }
+@keyframes bp-blink { 0%,93%,100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+.bp-svg .brow { transition: transform .25s; transform-box: fill-box; transform-origin: center; }
+.bp-svg[data-x=read] .brow, .bp-svg[data-x=wow] .brow, .bp-svg[data-x=shout] .brow { transform: translateY(-3px); }
+.bp-svg[data-x=read] .bR { transform: translateY(-5px) rotate(-8deg); }
+.bp-svg[data-x=sleepy] .bL, .bp-svg[data-x=pant] .bL { transform: rotate(-14deg) translateY(1px); }
+.bp-svg[data-x=sleepy] .bR, .bp-svg[data-x=pant] .bR { transform: rotate(14deg) translateY(1px); }
+.bp-svg[data-x=strain] .bL { transform: rotate(14deg) translateY(2px); }
+.bp-svg[data-x=strain] .bR { transform: rotate(-14deg) translateY(2px); }
+.bp-svg[data-x=asleep] .brow { transform: translateY(2px); }
+.bp-svg .cheek { transition: transform .3s; transform-box: fill-box; transform-origin: center; }
+.bp-svg[data-x=happy] .cheek, .bp-svg[data-x=shout] .cheek { transform: scale(1.2); }
+
+/* ---- arms ---- */
+.bp-svg .arm { transition: transform .3s cubic-bezier(.3,1.5,.5,1); }
+.bp-svg .armL { transform-origin: 24px 78px; }
+.bp-svg .armR { transform-origin: 76px 78px; }
+.bp-svg.cover .armL { transform: translate(24px,-20px); }
+.bp-svg.cover .armR { transform: translate(-24px,-20px); }
+.bp-svg.stretch .armL { transform: translate(-3px,-44px); }
+.bp-svg.stretch .armR { transform: translate(3px,-44px); }
+.bp-svg.pick .armL { transform: translate(4px,22px); }
+.bp-svg.pick .armR { transform: translate(-4px,22px); }
+#booPet .bp-svg.rub .armR { animation: bp-rub .45s ease-in-out infinite alternate; }
+@keyframes bp-rub { from { transform: translate(-34px,-21px); } to { transform: translate(-29px,-18px) rotate(10deg); } }
+#booPet .bp-svg.wave .armR { animation: bp-wave .45s ease-in-out infinite alternate; }
+@keyframes bp-wave { from { transform: translate(2px,-26px) rotate(-14deg); } to { transform: translate(4px,-30px) rotate(14deg); } }
+
+/* ---- sleep gear ---- */
+.bp-svg .cap-g { display: none; }
+.bp-svg.cap .cap-g { display: inline; animation: bp-capdrop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes bp-capdrop { from { transform: translateY(-34px) rotate(-12deg); } to { transform: none; } }
+.bp-svg .pil { display: none; transform-origin: 22px 92px; }
+.bp-svg.lying .pil { display: inline; animation: bp-pop .45s .25s cubic-bezier(.3,1.6,.5,1) both; }
+@keyframes bp-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.bp-svg .blk { display: none; transform-origin: 90px 114px; }
+.bp-svg.blanket .blk { display: inline; animation: bp-blkin .75s cubic-bezier(.3,1.35,.5,1) both; }
+.bp-svg.blanket.blanket-off .blk { animation: bp-blkoff .5s ease-in both; }
+@keyframes bp-blkin { from { transform: translate(30px,-80px) rotate(14deg) scale(1.1); } to { transform: none; } }
+@keyframes bp-blkoff { to { transform: translate(80px,-100px) rotate(40deg) scale(.9); } }
+.bp-svg .blk2 { transform-origin: 90px 114px; }
+#booPet .bp-svg.blanket:not(.blanket-off) .blk2 { animation: bp-breatheb 3.4s ease-in-out infinite; }
+@keyframes bp-breatheb { 0%,100% { transform: scale(1); } 50% { transform: scale(1.02,1.06); } }
+.bp-svg .zz { display: none; }
+.bp-svg[data-x=asleep] .zz { display: inline; }
+.bp-svg .zz text { font: 800 12px "Segoe UI", sans-serif; fill: #7f77dd; animation: bp-zf 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.bp-svg .zz .z2 { animation-delay: 1.05s; } .bp-svg .zz .z3 { animation-delay: 2.1s; }
+@keyframes bp-zf { 0% { transform: translate(0,8px) scale(.5); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(18px,-30px) scale(1.5); opacity: 0; } }
+
+/* ---- workout gear ---- */
+.bp-svg .band, .bp-svg .feet, .bp-svg .tm, .bp-svg .dbf, .bp-svg .dbh, .bp-svg .bar, .bp-svg .towel-g, .bp-svg .sw { display: none; }
+.bp-svg.band .band { display: inline; animation: bp-capdrop .4s cubic-bezier(.3,1.6,.5,1); }
+.bp-svg.shoes .feet { display: inline; }
+.bp-svg.towel .towel-g { display: inline; animation: bp-capdrop .4s cubic-bezier(.3,1.6,.5,1); }
+.bp-svg.sweat .sw { display: inline; }
+.bp-svg .sw path { animation: bp-sweat 1.1s ease-in infinite; transform-box: fill-box; }
+.bp-svg .sw .s2 { animation-delay: .5s; } .bp-svg .sw .s3 { animation-delay: .8s; }
+@keyframes bp-sweat { 0% { transform: translateY(-4px) scale(.6); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(14px) scale(1); opacity: 0; } }
+.bp-svg.tread .tm { display: inline; animation: bp-tmin .8s cubic-bezier(.3,1.4,.5,1); }
+@keyframes bp-tmin { from { transform: translateY(-50px) scale(.7); } to { transform: none; } }
+.bp-svg .tm { transform-origin: 50px 112px; }
+.bp-svg .belt { stroke-dasharray: 9 9; }
+#booPet .bp-svg.run .belt { animation: bp-belt calc(var(--rs) * .9) linear infinite; }
+@keyframes bp-belt { to { stroke-dashoffset: -18; } }
+#booPet .bp-svg.run .fig2 { animation: bp-run var(--rs) ease-in-out infinite alternate; }
+@keyframes bp-run { from { transform: translateY(0) scale(1.04,.96); } to { transform: translateY(-7px) scale(.97,1.04); } }
+.bp-svg .ft { transform-box: fill-box; transform-origin: center; }
+#booPet .bp-svg.run .ft1 { animation: bp-step var(--rs) ease-in-out infinite alternate; }
+#booPet .bp-svg.run .ft2 { animation: bp-step var(--rs) ease-in-out infinite alternate-reverse; }
+@keyframes bp-step { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+#booPet .bp-svg.run .armL { animation: bp-pump var(--rs) ease-in-out infinite alternate; }
+#booPet .bp-svg.run .armR { animation: bp-pump var(--rs) ease-in-out infinite alternate-reverse; }
+@keyframes bp-pump { from { transform: translateY(-10px); } to { transform: translateY(4px); } }
+.bp-svg.dbfloor .dbf { display: inline; animation: bp-dbdrop .5s cubic-bezier(.4,1.6,.5,1); }
+@keyframes bp-dbdrop { from { transform: translateY(-60px); } to { transform: none; } }
+.bp-svg.dbhand .dbh { display: inline; }
+#booPet .bp-svg.curl .armL { animation: bp-curlL 1.3s ease-in-out 10; }
+#booPet .bp-svg.curl .armR { animation: bp-curlR 1.3s ease-in-out .65s 10; }
+@keyframes bp-curlL { 0%,100% { transform: rotate(0); } 50% { transform: rotate(118deg); } }
+@keyframes bp-curlR { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-118deg); } }
+#booPet .bp-svg.press .armL { animation: bp-pressL 1.8s ease-in-out 6; }
+#booPet .bp-svg.press .armR { animation: bp-pressR 1.8s ease-in-out 6; }
+@keyframes bp-pressL { 0%,100% { transform: translate(8px,-14px); } 50% { transform: translate(6px,-54px); } }
+@keyframes bp-pressR { 0%,100% { transform: translate(-8px,-14px); } 50% { transform: translate(-6px,-54px); } }
+.bp-svg.barb .bar { display: inline; animation: bp-bardrop .6s cubic-bezier(.4,1.5,.5,1); }
+@keyframes bp-bardrop { from { transform: translateY(-80px); } to { transform: none; } }
+.bp-svg.barb .armL, .bp-svg.barb .armR { transform: translateY(8px); }
+#booPet .bp-svg.lift .bar { animation: bp-bar 2.6s ease-in-out 3; }
+@keyframes bp-bar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-70px); } }
+#booPet .bp-svg.lift .armL, #booPet .bp-svg.lift .armR { animation: bp-liftarm 2.6s ease-in-out 3; }
+@keyframes bp-liftarm { 0%,100% { transform: translateY(8px); } 50% { transform: translateY(-62px); } }
+#booPet .bp-svg.tired .fig2 { animation: bp-tired 1.2s ease-in-out infinite; }
+@keyframes bp-tired { 0%,100% { transform: translateY(0) scale(1.02,.98); } 50% { transform: translateY(2px) scale(1.04,.96); } }
+
+#booPet .bp-svg.held .fig2 { animation: bp-dangle .5s ease-in-out infinite alternate; transform-origin: 50px 40px; }
+@keyframes bp-dangle { from { transform: rotate(-5deg) scaleY(1.06); } to { transform: rotate(5deg) scaleY(1.06); } }
+
+/* ---- speech bubble ---- */
+#booPet .bp-bubble { position: absolute; left: 82px; top: -30px; max-width: 190px; text-align: center; white-space: normal; background: #fff; border: 2.5px solid #9b8fe0; border-radius: 16px; padding: 6px 12px; font: 800 14px/1.25 "Segoe UI", system-ui, sans-serif; color: #5a50c0; transform: scale(0); transform-origin: 0 100%; transition: transform .25s cubic-bezier(.3,1.6,.5,1); pointer-events: none; width: max-content; }
+#booPet .bp-bubble.on { transform: scale(1); }
+#booPet .bp-bubble.left { left: auto; right: 82px; transform-origin: 100% 100%; }
+
+/* ---- BOO! ---- */
+#bpDim { position: fixed; inset: 0; background: radial-gradient(circle at 50% 55%, rgba(255,255,255,0) 0%, rgba(46,30,110,.6) 90%); opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 9000; }
+#bpDim.on { opacity: 1; }
+#bpText { position: fixed; left: 50%; top: 60px; width: 360px; height: 190px; margin-left: -180px; z-index: 9002; display: none; pointer-events: none; }
+#bpText svg { position: absolute; left: -60px; top: -60px; width: 480px; height: 310px; animation: bp-spin 8s linear infinite; }
+@keyframes bp-spin { to { transform: rotate(360deg); } }
+#bpText span { position: absolute; inset: 0; display: grid; place-items: center; font: 900 112px/1 "Segoe UI Black", "Segoe UI", sans-serif; color: #fff; -webkit-text-stroke: 10px #5a50c0; paint-order: stroke fill; text-shadow: 0 8px 0 #3c3590; }
+#bpText span.small { font-size: 56px; -webkit-text-stroke: 7px #5a50c0; }
+body.bp-scare #booPet { z-index: 9001; }
+.bp-spark { position: fixed; z-index: 9003; font-size: 24px; pointer-events: none; }
+
+body.a11y-motion #booPet *, body.a11y-motion #booPet { animation: none !important; transition: none !important; }
+@media print { #booPet, #bpDim, #bpText { display: none; } }
+
+/* Nature: while the ghost floats around the window he is click-through and drifts gently */
+#booPet .bp-svg.flying { pointer-events: none; }
+#booPet .bp-svg.flying .fig2 { animation-duration: 1.9s; }
+
+/* On the sign-in screen only the Boo on the card shows: the roaming Boo and his speech bubble stay hidden until you are in. */
+body.locked #booPet, body.locked #bpDim, body.locked #bpText { visibility: hidden !important; }   /* hidden, not display:none, so he keeps his place and is where he should be once you are in */
+/* The Boo that sits on the sign-in card is the default mascot of the login page, so it stays visible. */
+
+/* ---- season outfits (boo.js seaFront / seaBehind). Hidden unless the app's season theme matches. ---- */
+.bp-svg .sea > g, .bp-svg .beach { display: none; }
+.bp-svg[data-season=rainy] .s-rainy, .bp-svg[data-season=summer] .s-summer, .bp-svg[data-season=winter] .s-winter { display: inline; }
+.bp-svg[data-season=spring] .s-sweep, .bp-svg[data-season=autumn] .s-sweep { display: inline; }
+.bp-svg[data-season=summer] .beach { display: inline; }
+.bp-svg[data-season=summer] .blk { display: none !important; }
+.bp-svg[data-season=summer].lying .shades { transform: translateY(0); }
+.bp-svg.lying .held, .bp-svg.cover .held, .bp-svg.lying .s-rainy .drops, .bp-svg.lying .litter, .bp-svg.lying .s-sweep .sfx { display: none; }
+.bp-svg.cap .beanie, .bp-svg.cap .crown-sp, .bp-svg.cap .crown-au { display: none; }
+#booPet[data-state=workout] .sea, #booPet[data-state=workout] .beach { display: none; }
+.bp-svg .s-sweep .crown-sp, .bp-svg .s-sweep .crown-au { display: none; }
+.bp-svg[data-season=spring] .s-sweep .crown-sp, .bp-svg[data-season=autumn] .s-sweep .crown-au { display: inline; }
+.bp-svg[data-season=spring] .lsA { fill: #ff9fc0; } .bp-svg[data-season=spring] .lsB { fill: #fff; stroke: #e6d0ee; stroke-width: .8; }
+.bp-svg[data-season=autumn] .lsA { fill: #d9772b; } .bp-svg[data-season=autumn] .lsB { fill: #c2452d; }
+/* rain */
+.bp-svg .rdp { stroke: #7fc4ff; stroke-width: 2.2; stroke-linecap: round; fill: none; animation: bp-rain .7s linear infinite; }
+.bp-svg .rdp.d2 { animation-delay: .12s; } .bp-svg .rdp.d3 { animation-delay: .26s; } .bp-svg .rdp.d4 { animation-delay: .38s; } .bp-svg .rdp.d5 { animation-delay: .5s; } .bp-svg .rdp.d6 { animation-delay: .6s; }
+@keyframes bp-rain { 0% { transform: translateY(-14px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(-6px,30px); opacity: 0; } }
+.bp-svg .pud { transform-box: fill-box; transform-origin: 50% 50%; animation: bp-pud 1.6s ease-in-out infinite; }
+@keyframes bp-pud { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08,1.2); } }
+.bp-svg[data-season=rainy] .umb { animation: bp-umb 2.4s ease-in-out infinite; transform-origin: 0 0; }
+@keyframes bp-umb { 0%,100% { transform: translate(87px,84px) rotate(-22deg); } 50% { transform: translate(87px,84px) rotate(-26deg); } }
+/* summer */
+.bp-svg[data-season=summer]:not(.walk):not(.lying) .fig2 { animation-duration: 3.6s; }
+.bp-svg .beach .sun { transform-box: fill-box; transform-origin: 50% 50%; animation: bp-spin 14s linear infinite; }
+@keyframes bp-spin { to { transform: rotate(360deg); } }
+/* winter: he shivers when he stands still */
+#booPet .bp-svg[data-season=winter]:not(.walk):not(.lying):not(.flying) .lean { animation: bp-shiver .16s linear infinite; }
+@keyframes bp-shiver { 0%,100% { transform: rotate(var(--tilt)) translateX(0); } 25% { transform: rotate(var(--tilt)) translateX(-1.2px); } 75% { transform: rotate(var(--tilt)) translateX(1.2px); } }
+/* spring + autumn: sweeping */
+.bp-svg .s-sweep .sfx { display: none; }
+.bp-svg.sweep .s-sweep .sfx { display: inline; }
+.bp-svg .brm { transform-origin: 0 0; }
+.bp-svg.sweep .brm { animation: bp-sweep .62s ease-in-out infinite alternate; }
+@keyframes bp-sweep { from { transform: rotate(-18deg) translateX(-8px); } to { transform: rotate(16deg) translateX(8px); } }
+#booPet .bp-svg.sweep .fig2 { animation: bp-hopslow 1.2s ease-in-out infinite; }
+.bp-svg.sweep .litter { animation: bp-litter 5.2s ease-in forwards; }
+@keyframes bp-litter { 0% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+.bp-svg .sfx ellipse { transform-box: fill-box; transform-origin: 50% 50%; animation: bp-fly 1.2s ease-out infinite; }
+.bp-svg .sfx .f2 { animation-delay: .2s; } .bp-svg .sfx .f3 { animation-delay: .4s; } .bp-svg .sfx .f4 { animation-delay: .6s; } .bp-svg .sfx .f5 { animation-delay: .8s; }
+@keyframes bp-fly { 0% { transform: translate(0,0) rotate(0); opacity: 1; } 100% { transform: translate(-38px,-26px) rotate(260deg); opacity: 0; } }
+body.a11y-motion #booPet .bp-svg .sea * { animation: none !important; }
+
+.bp-svg.cap .shat { display: none; }
+.bp-svg .shades .gl { transform-box: fill-box; transform-origin: 50% 50%; animation: bp-glint 3.2s ease-in-out infinite; }
+@keyframes bp-glint { 0%, 70%, 100% { transform: scale(0); opacity: 0; } 80% { transform: scale(1.3) rotate(20deg); opacity: 1; } 90% { transform: scale(.8); opacity: .8; } }
+
+/* ---- Boo only: seasonal scenes ---- */
+/* spring + autumn: litter builds up on Boo as it falls, then he sweeps it away (sometimes he gets tired and sits) */
+.bp-svg .litter { opacity: var(--pile, 0); transition: opacity 1s; }
+.bp-svg.sweep .litter { opacity: 1; }
+.bp-svg.sit .lean { transform: translateY(7px) scale(1.07,.88); transform-origin: 50px 108px; }
+#booPet .bp-svg.sit .fig2 { animation: bp-breathe 3.4s ease-in-out infinite; }
+/* summer: fan, sweat that grows with the heat, beach shorts, temperature next to Boo */
+.bp-svg .fanm { transform-origin: 0 0; }
+#booPet .bp-svg[data-season=summer] .fanm { animation: bp-fan .26s ease-in-out infinite alternate; }
+@keyframes bp-fan { from { transform: rotate(-34deg); } to { transform: rotate(30deg); } }
+.bp-svg[data-season=summer] .sw { display: inline; }
+.bp-svg[data-season=summer] .sw path { animation-duration: 1.6s; }
+.bp-svg[data-season=summer] .sw .s2, .bp-svg[data-season=summer] .sw .s3, .bp-svg[data-season=summer] .sw .s4, .bp-svg[data-season=summer] .sw .s5, .bp-svg[data-season=summer] .sw .s6 { display: none; }
+.bp-svg[data-season=summer][data-heat="1"] .sw .s2, .bp-svg[data-season=summer][data-heat="2"] .sw .s2, .bp-svg[data-season=summer][data-heat="3"] .sw .s2 { display: inline; }
+.bp-svg[data-season=summer][data-heat="2"] .sw .s3, .bp-svg[data-season=summer][data-heat="3"] .sw .s3, .bp-svg[data-season=summer][data-heat="2"] .sw .s4, .bp-svg[data-season=summer][data-heat="3"] .sw .s4 { display: inline; }
+.bp-svg[data-season=summer][data-heat="3"] .sw .s5, .bp-svg[data-season=summer][data-heat="3"] .sw .s6 { display: inline; }
+.bp-svg[data-season=summer][data-heat="2"] .sw path { animation-duration: 1s; }
+.bp-svg[data-season=summer][data-heat="3"] .sw path { animation-duration: .6s; }
+.bp-svg[data-season=summer] .shadow { opacity: .08; }
+.bp-temp { position: absolute; left: 0; top: -52px; display: flex; align-items: center; gap: 6px; padding: 2px 4px; pointer-events: auto; border-radius: 999px; background: #fff; border: 2px solid #ffb347; color: #b35a00; font: 800 13px/1.2 "Segoe UI", system-ui, sans-serif; white-space: nowrap; transition: background .4s, color .4s, border-color .4s; }
+.bp-temp[hidden] { display: none; }
+.bp-temp.hot { background: #ff6b4a; border-color: #d9391a; color: #fff; }
+/* winter: snow settles on his beanie and shoulders */
+.bp-svg .snowpile { transform-box: fill-box; transform-origin: 50% 100%; transform: scale(var(--snow, 0)); opacity: var(--snow, 0); transition: transform 1.2s, opacity 1.2s; }
+/* monsoon: raincoat and hood, swim ring when the water is up, a drain in the corner */
+.bp-svg .ring { display: none; }
+.bp-svg.swim .ring { display: inline; }
+#booPet .bp-svg.swim .fig2 { animation: bp-swim 1s ease-in-out infinite; }
+@keyframes bp-swim { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-5px) rotate(3deg); } }
+#bpDrain { position: fixed; bottom: 4px; width: 44px; height: 14px; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, #0d1b2a 0 45%, #5c6b7a 48% 70%, #8b99a8 72%); z-index: 24; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; pointer-events: none; overflow: hidden; }
+#bpDrain.on { opacity: 1; transform: scale(1); }
+#bpDrain i { position: absolute; left: 14px; top: 3px; width: 16px; height: 8px; border: 2px solid rgba(160,210,255,.9); border-radius: 50%; animation: bp-whirl 1s linear infinite; }
+#bpDrain i:nth-child(2) { animation-delay: .33s; } #bpDrain i:nth-child(3) { animation-delay: .66s; }
+@keyframes bp-whirl { from { transform: scale(1.6) rotate(0); opacity: 0; } 30% { opacity: 1; } to { transform: scale(.2) rotate(240deg); opacity: 0; } }
+body.a11y-motion #bpDrain i, body.a11y-motion #booPet .bp-svg .fanm { animation: none !important; }
+
+.bp-temp .tv { padding: 0 2px; min-width: 52px; text-align: center; }
+.bp-temp .tm-b { width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(0,0,0,.12); color: inherit; font: 800 15px/1 "Segoe UI", sans-serif; cursor: pointer; padding: 0; }
+.bp-temp .tm-b:hover { background: rgba(0,0,0,.25); }
+.bp-temp.cool { background: #e3f4ff; border-color: #6bb8ee; color: #1d6fa8; }
+/* humid: a damp haze and heat shimmer around Boo, and a faster fan, as it gets hotter */
+#booPet::before { content: ""; position: absolute; left: -26px; right: -26px; top: 6px; bottom: -6px; border-radius: 50%; background: radial-gradient(ellipse at 50% 55%, rgba(255,140,90,.0) 30%, rgba(255,150,100,.32) 100%); opacity: 0; transition: opacity 1s; pointer-events: none; }
+#booPet:has(.bp-svg[data-season=summer][data-heat="2"])::before, #booPet:has(.bp-svg[data-season=summer][data-heat="3"])::before { opacity: 1; animation: bp-humid 2.4s ease-in-out infinite; }
+#booPet:has(.bp-svg[data-season=summer][data-heat="3"])::before { background: radial-gradient(ellipse at 50% 55%, rgba(255,110,70,.0) 25%, rgba(255,110,70,.5) 100%); }
+@keyframes bp-humid { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06,1.03); } }
+#booPet .bp-svg[data-season=summer][data-heat="2"] .fanm { animation-duration: .18s; }
+#booPet .bp-svg[data-season=summer][data-heat="3"] .fanm { animation-duration: .12s; }
+#booPet .bp-svg[data-season=summer][data-heat="3"] .cheek { fill: #ff7a7a; }
+
+/* ---- cleaning the pile on the bar (boo.js cleanSeq): snow blower, lawn mower, leaf blower ---- */
+.bp-svg .tl { display: none; }
+.bp-svg.clean.tool-blower .tl-blower, .bp-svg.clean.tool-mower .tl-mower, .bp-svg.clean.tool-leaf .tl-leaf { display: inline; }
+.bp-svg.clean .held, .bp-svg.clean .bro { display: none; }
+.bp-svg.clean .tlv { animation: bp-tvib .11s linear infinite alternate; transform-box: fill-box; }
+@keyframes bp-tvib { from { transform: translateY(0); } to { transform: translateY(-1.2px); } }
+.bp-svg .pf, .bp-svg .lv, .bp-svg .pt { opacity: 0; }
+.bp-svg.clean .pf { animation: bp-puff .7s ease-out infinite; }
+.bp-svg.clean .pf.p2 { animation-delay: .17s; } .bp-svg.clean .pf.p3 { animation-delay: .35s; } .bp-svg.clean .pf.p4 { animation-delay: .52s; }
+@keyframes bp-puff { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(26px, -16px); } }
+.bp-svg.clean .lv { animation: bp-lvs .5s ease-out infinite; }
+.bp-svg.clean .lv.l2 { animation-delay: .12s; } .bp-svg.clean .lv.l3 { animation-delay: .25s; } .bp-svg.clean .lv.l4 { animation-delay: .37s; }
+@keyframes bp-lvs { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(20px, -18px); } }
+.bp-svg.clean .pt { animation: bp-pts .6s linear infinite; }
+.bp-svg.clean .pt.q2 { animation-delay: .15s; } .bp-svg.clean .pt.q3 { animation-delay: .3s; } .bp-svg.clean .pt.q4 { animation-delay: .45s; }
+@keyframes bp-pts { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(34px, -6px); } }
+.bp-svg.clean .bld { animation: bp-spin .14s linear infinite; transform-box: fill-box; transform-origin: center; }
+body.a11y-motion .bp-svg.clean .pf, body.a11y-motion .bp-svg.clean .lv, body.a11y-motion .bp-svg.clean .pt, body.a11y-motion .bp-svg.clean .bld, body.a11y-motion .bp-svg.clean .tlv { animation: none !important; }

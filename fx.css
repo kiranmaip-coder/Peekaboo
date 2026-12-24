@@ -1,0 +1,98 @@
+/* Weather: monsoon theme, season particles, umbrellas, and Spidy's web storm. Loads after styles.css. */
+
+/* ============ monsoon (rainy) theme ============ */
+[data-theme="rainy"][data-mode="light"] {
+  --bg: #e3eaf0; --surface: #f6fafc; --ink: #1f2f3c; --muted: #52687a; --accent: #3b7ea6; --on-accent: #ffffff;
+  --soft: #cfdde8; --soft-ink: #1f4a66; --chip: #d9e5ee; --hover: #c8d8e4; --shadow: 30,50,70;
+  --danger-bg: #f4d6da; --danger-ink: #8a2132; --ok: #1f7a5a; --sel: #b4d0e4; --ph: #7a8f9f;
+}
+[data-theme="rainy"][data-mode="dark"] {
+  --bg: #0e1620; --surface: #15202c; --ink: #dfeaf3; --muted: #93a9ba; --accent: #5aa7d1; --on-accent: #08141d;
+  --soft: #1f3345; --soft-ink: #bfe0f3; --chip: #1b2b3a; --hover: #223646; --shadow: 0,0,0;
+  --danger-bg: #4a1f27; --danger-ink: #ffb4bf; --ok: #62d0a3; --sel: #28506d; --ph: #6f8699;
+}
+body[data-theme="rainy"][data-mode="light"] { background: radial-gradient(1000px 600px at 50% -10%, #c5d3de 0%, transparent 60%), radial-gradient(900px 600px at 100% 100%, #d3e2ea 0%, transparent 55%), #e3eaf0; }
+body[data-theme="rainy"][data-mode="dark"] { background: radial-gradient(1000px 600px at 50% -10%, #1b2a38 0%, transparent 60%), radial-gradient(900px 600px at 100% 100%, #102331 0%, transparent 55%), #0e1620; }
+body[data-theme="rainy"] .item { border-radius: 12px; }
+body[data-theme="rainy"] .item:hover { box-shadow: 0 10px 24px rgba(var(--shadow), 0.14); }
+body[data-theme="rainy"] .brand::before { background: none; width: auto; height: auto; content: "\2614"; font-size: 1.1rem; }
+
+/* ============ season particles ============ */
+/* The weather sits BEHIND the sidebar and the note (above only the page background), so it never falls over your writing. */
+.season-fx { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+/* Snow, leaves, petals and water collect on a clear strip above the toolbar bar at the bottom of the sidebar */
+body.has-pile:not(.lay-dock):not(.zen) .rail-foot { margin-top: 54px; }
+.sx-cv { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sx-hud { position: absolute; right: 14px; bottom: 54px; padding: 4px 11px; border-radius: 999px; font-size: .74rem; font-weight: 600; letter-spacing: .01em;
+  background: var(--surface); color: var(--ink); border: 1px solid rgba(var(--shadow), .16); box-shadow: 0 3px 10px rgba(var(--shadow), .14); opacity: .94; user-select: none; }
+body[data-theme="summer"] .sx-hud { bottom: auto; top: 64px; font-size: .82rem; }
+/* the little helper that builds snowmen and sweeps leaves */
+.sx-helper { position: absolute; left: 0; bottom: 3px; width: 60px; height: 66px; will-change: transform; }
+.sx-helper svg { width: 100%; height: 100%; overflow: visible; display: block; }
+.sx-helper.flip svg { transform: scaleX(-1); }
+.sx-helper .hb { animation: sx-bob 3s ease-in-out infinite; transform-origin: 50px 110px; }
+.sx-helper.walk .hb { animation: sx-walk .38s ease-in-out infinite; }
+.sx-helper.work .hb { animation: sx-work .5s ease-in-out infinite; }
+.sx-helper .hx { display: none; }
+.sx-winter .hx-winter, .sx-autumn .hx-autumn { display: block; }
+@keyframes sx-bob { 50% { transform: translateY(-3px); } }
+@keyframes sx-walk { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
+@keyframes sx-work { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg) translateY(-2px); } }
+@media print { .season-fx { display: none; } }
+
+/* rain */
+.rain-shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(40, 70, 100, .12), rgba(40, 70, 100, 0) 55%); }
+.rain-bolt { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.rain-flash { display: none; }
+.rain-flash.go { animation: rain-flash 1.1s ease-out 1; }
+@keyframes rain-flash { 0%, 100% { opacity: 0; } 6% { opacity: .32; } 12% { opacity: .04; } 20% { opacity: .22; } 45% { opacity: 0; } }
+
+/* ============ umbrellas for every mascot while it rains ============ */
+.brolly { position: absolute; left: calc(var(--sz, 80px) * -0.18); top: calc(var(--sz, 80px) * -0.52); width: calc(var(--sz, 80px) * 1.36); height: calc(var(--sz, 80px) * 1.6); overflow: visible; pointer-events: none; z-index: 0; --bc: #ff7aa8; }
+.brolly-hand { z-index: 5; }
+.brolly-tilt { transform-origin: 74px 60px; animation: brolly-bob 2.6s ease-in-out infinite; }
+@keyframes brolly-bob { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+body.is-rainy .walker .anim { position: relative; z-index: 1; }
+.walker.is-boo .brolly { --bc: #b69cff; }
+.walker.is-dobo .brolly { --bc: #4aa3ff; }
+.walker.is-kit .brolly { --bc: #ff9a3d; }
+.walker.is-ribbit .brolly { --bc: #5cc46a; }
+.walker.is-oswald .brolly { --bc: #26a69a; }
+.walker.is-zippy .brolly { --bc: #ff6f91; }
+.walker.is-spidy .brolly { --bc: #e63946; }
+body:not(.is-rainy) .brolly { display: none; }
+
+/* ============ Spidy's web storm ============ */
+.web-fx { position: fixed; inset: 0; z-index: 160; pointer-events: none; overflow: hidden; transition: opacity 1.2s ease; }
+.web-fx.leaving { opacity: 0; }
+.web-svg { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 0 1.2px rgba(20, 18, 43, .75)); }
+.web-svg .wb { fill: none; stroke: #fff; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: wb-draw ease-out forwards; }
+.web-svg .wb-ray { stroke-width: 2.4; }
+.web-svg .wb-ring { stroke-width: 1.5; opacity: .92; }
+.web-svg .wb-corner { stroke-width: 1.7; }
+.web-svg .wb-splat { fill: #fff; stroke: #14122b; stroke-width: 1.4; opacity: 0; transform-box: fill-box; transform-origin: center; animation: wb-splat .45s ease-out forwards; }
+@keyframes wb-draw { to { stroke-dashoffset: 0; } }
+@keyframes wb-splat { 0% { opacity: 0; transform: scale(.2); } 60% { opacity: 1; transform: scale(1.5); } 100% { opacity: 1; transform: scale(1); } }
+
+.web-swing { position: absolute; top: 0; width: 0; height: 0; transform-origin: 0 0; animation: web-swing 5.2s ease-in-out 1.4s infinite; }
+@keyframes web-swing { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.web-drop { position: absolute; left: 0; top: 0; animation: web-drop .95s cubic-bezier(.3, 1.35, .5, 1) both; }
+@keyframes web-drop { from { transform: translateY(var(--drop)); } to { transform: translateY(0); } }
+.web-thread { position: absolute; left: -1.5px; top: -400px; width: 3px; border-radius: 2px; background: #fff; box-shadow: 0 0 0 1px rgba(20, 18, 43, .55); }
+.web-spidy { position: absolute; pointer-events: auto; cursor: pointer; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25)); }
+.web-spidy svg { width: 100%; height: 100%; overflow: visible; }
+.web-spidy .m-fig { animation: none !important; }       /* the whole rig sways instead, so thread and body stay joined */
+.web-spidy .p-thread, .web-spidy .p-coil, .web-spidy .p-book, .web-spidy .m-shadow { display: none; }
+
+.web-say { position: absolute; padding: 6px 14px; font: 900 22px Impact, "Arial Black", sans-serif; color: #d62839; background: #ffd166; border: 3px solid #d62839; border-radius: 12px; transform: rotate(-6deg) scale(0); animation: web-say 2.4s ease-out .8s 1 both; }
+@keyframes web-say { 0% { transform: rotate(-6deg) scale(0); opacity: 0; } 12% { transform: rotate(-6deg) scale(1.25); opacity: 1; } 22%, 70% { transform: rotate(-6deg) scale(1); opacity: 1; } 100% { transform: rotate(-6deg) scale(1.3); opacity: 0; } }
+
+body.web-storming .walker.is-spidy { opacity: 0; }
+
+.web-fx.fx-calm *, .web-fx.fx-calm { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+.web-fx.fx-calm .web-swing { animation: none; }
+/* Summer: the temperature now sits next to Boo (boo.js), so the corner reading is hidden while he is on screen */
+body[data-theme="summer"] .sx-hud { display: none; }
+/* Focus mode: the weather fades into the background */
+.season-fx { transition: opacity .6s ease; }
+body.zen .season-fx { opacity: .22; }

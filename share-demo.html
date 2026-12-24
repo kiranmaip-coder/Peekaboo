@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peekaboo - Share demo (mockup only)</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,Segoe UI,sans-serif;background:radial-gradient(ellipse at 20% 0,#3a1824 0,#0d1224 55%);color:#e9ecf7;min-height:100vh}
+  .wrap{max-width:1100px;margin:0 auto;padding:18px}
+  h1{font-size:18px;margin:0 0 4px} .sub{color:#9aa3c4;font-size:13px;margin:0 0 14px}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .steps button{background:#1a2142;color:#cfd5f0;border:1px solid #2b3568;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:13px}
+  .steps button.on{background:#c33a4a;border-color:#c33a4a;color:#fff}
+  .app{background:#0f1530;border:1px solid #2b3568;border-radius:14px;overflow:hidden}
+  .top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #1f2850}
+  .pill{background:#1a2142;border-radius:999px;padding:6px 14px;font-size:13px;color:#cfd5f0}
+  .search{flex:1;background:#141b3a;border-radius:10px;padding:7px 12px;font-size:13px;color:#7b84a8}
+  .who{display:flex;align-items:center;gap:6px;background:#1a2142;border-radius:999px;padding:4px 12px 4px 4px;font-size:13px}
+  .av{width:24px;height:24px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#102;flex:none}
+  .main{display:grid;grid-template-columns:240px 1fr;min-height:430px}
+  .rail{padding:12px;border-right:1px solid #1f2850}
+  .tabs{font-size:12px;color:#9aa3c4;margin-bottom:10px;display:flex;gap:6px}
+  .tabs span{background:#1a2142;border-radius:999px;padding:3px 10px}.tabs .a{background:#2b3a8a;color:#fff}
+  .note{border-radius:10px;padding:9px 11px;margin-bottom:8px;background:#2a1a2e;border-left:3px solid #e8725f;font-size:13px;position:relative}
+  .note.sel{background:#4a4420;border-left-color:#e8c93c;outline:1px solid #c33a4a}
+  .note b{display:block;margin-bottom:2px}.note small{color:#b8bfd9;font-size:11px}
+  .badge{position:absolute;right:8px;top:8px;display:flex}
+  .badge .av{width:18px;height:18px;font-size:9px;margin-left:-5px;border:1.5px solid #0f1530}
+  .new{outline:2px solid #5ed39a;animation:pulse 1.2s 3}
+  @keyframes pulse{50%{box-shadow:0 0 0 5px #5ed39a55}}
+  .ed{padding:12px 18px;position:relative}
+  .tools{display:flex;gap:7px;justify-content:flex-end;align-items:center;margin-bottom:14px}
+  .tb{width:28px;height:28px;border-radius:50%;background:#1a2142;display:grid;place-items:center;font-size:13px}
+  .share{background:linear-gradient(90deg,#b83348,#2d3d94);color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:center;position:relative}
+  .share.hl{box-shadow:0 0 0 3px #ffd84d, 0 0 18px #ffd84d88}
+  .share .cnt{background:#fff;color:#b83348;border-radius:999px;font-size:11px;padding:0 6px}
+  .note-body{font-size:15px;line-height:1.8;min-height:200px;white-space:pre-wrap;outline:none;border-radius:8px;padding:4px}
+  .presence{position:absolute;left:18px;top:56px;font-size:11px;color:#5ed39a;display:none}
+  .foot{display:flex;justify-content:space-between;color:#8892b8;font-size:12px;padding:8px 18px;border-top:1px solid #1f2850}
+  .sharedbar{display:none;background:#14243f;border:1px solid #2b4a7a;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:8px;color:#a9c8ff}
+  .dlg{position:absolute;right:18px;top:48px;width:330px;background:#171f45;border:1px solid #3a4690;border-radius:14px;padding:14px;box-shadow:0 14px 40px #0009;display:none;z-index:5}
+  .dlg h3{margin:0 0 10px;font-size:15px}
+  .dlg input{width:100%;background:#0f1530;border:1px solid #2b3568;border-radius:8px;padding:8px 10px;color:#fff;font-size:13px}
+  .sug{margin-top:6px}
+  .row{display:flex;align-items:center;gap:8px;padding:6px 4px;font-size:13px}
+  .row .grow{flex:1}.row small{color:#8892b8;display:block}
+  .row button,.row select{background:#222c5c;color:#fff;border:1px solid #3a4690;border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer}
+  .hint{color:#8892b8;font-size:11px;margin-top:8px}
+  .toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:#1c8a5b;color:#fff;border-radius:999px;padding:8px 16px;font-size:13px;display:none;z-index:6}
+  .legend{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .legend div{background:#141b3a;border:1px solid #2b3568;border-radius:10px;padding:10px 12px;font-size:13px;color:#b8bfd9}
+  .legend b{color:#fff;display:block;margin-bottom:3px}
+  .switch{margin-left:auto;display:flex;gap:6px;align-items:center;font-size:12px;color:#9aa3c4}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Peekaboo - "Share" feature demo <span style="color:#9aa3c4;font-weight:400">(mockup only, your real app is not changed)</span></h1>
+  <p class="sub">Click through the steps. Everything that already exists on your home screen stays exactly where it is; only the items highlighted in yellow / green are new.</p>
+  <div class="steps" id="steps">
+    <button class="on" data-s="1">1. Home screen</button>
+    <button data-s="2">2. Click Share, add a user</button>
+    <button data-s="3">3. Shared note appears for them</button>
+    <button data-s="4">4. They edit, you see it live</button>
+  </div>
+
+  <div class="app" id="app">
+    <div class="top">
+      <span class="pill">&#9737; Focus</span>
+      <span class="search">/ &nbsp;Search, or type :help</span>
+      <span class="pill">Graph</span><span class="pill">Split</span>
+      <span class="who"><span class="av" id="meAv" style="background:#7fb08a">K</span><span id="meName">Kiran</span></span>
+    </div>
+    <div class="main">
+      <div class="rail">
+        <div class="tabs"><span class="a">All 2</span><span>Pinned 1</span><span>Shared 1</span></div>
+        <div class="note sel" id="n1"><b>Trip plan</b><small>Book flights Hotel in Goa Pack list</small><span class="badge" id="badge1"></span></div>
+        <div class="note" id="n2"><b>Meeting notes</b><small>Agenda for Monday</small></div>
+        <div class="note" id="n3" style="display:none"><b>Trip plan</b> <small style="color:#5ed39a">&#8226; shared by Kiran</small><br><small>Book flights Hotel in Goa Pack list</small></div>
+      </div>
+      <div class="ed">
+        <div class="tools">
+          <span class="tb">&#9998;</span><span class="tb">&#128203;</span><span class="tb">&#128206;</span><span class="tb">&#127908;</span><span class="tb">&#10024;</span><span class="tb">&#128269;</span>
+          <button class="share" id="shareBtn" title="Share this note with other users">&#128101; Share <span class="cnt" id="cnt" style="display:none">0</span></button>
+          <span class="tb">&#128204;</span><span class="tb">&#128221;</span><span class="tb" style="background:#7a2a3a">&#128465;</span>
+        </div>
+        <div class="sharedbar" id="sbar"></div>
+        <div class="note-body" id="body" contenteditable="true">Trip plan
+- Book flights
+- Hotel in Goa
+- Pack list</div>
+
+        <div class="dlg" id="dlg">
+          <h3>Share "Trip plan"</h3>
+          <input id="q" placeholder="Add a person by name or username" autocomplete="off">
+          <div class="sug" id="sug"></div>
+          <div style="margin-top:10px;font-size:12px;color:#9aa3c4">People with access</div>
+          <div id="people"><div class="row"><span class="av" style="background:#7fb08a">K</span><div class="grow">Kiran (you)<small>Owner</small></div></div></div>
+          <div class="hint">Anyone you add sees the note right away, and every change either of you makes shows up for the other.</div>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+    <div class="foot"><span id="foot1">12 words</span><span id="foot2">last edited just now</span><span id="saved" style="color:#5ed39a">Saved</span></div>
+  </div>
+
+  <div class="legend">
+    <div><b>New: Share button</b>In the editing toolbar, next to pin / sticky / delete. Shows how many people the note is shared with.</div>
+    <div><b>New: avatars on the note</b>Small avatars in the notes list show who a note is shared with. A "Shared" filter sits next to All / Pinned.</div>
+    <div><b>New: live updates</b>When anyone edits, the others see the change and a "edited by ..." line. Nothing else on the screen changes.</div>
+  </div>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)};
+var users=[{n:'Asha',u:'asha',c:'#e58fa6'},{n:'Ravi',u:'ravi',c:'#8ab4f8'},{n:'Meera',u:'meera',c:'#f2c46d'}];
+var shared=[];
+function av(u,s){return '<span class="av" style="background:'+u.c+'">'+u.n[0]+'</span>'}
+function renderPeople(){
+  var h='<div class="row">'+av({n:'K',c:'#7fb08a'})+'<div class="grow">Kiran (you)<small>Owner</small></div></div>';
+  shared.forEach(function(u,i){h+='<div class="row">'+av(u)+'<div class="grow">'+u.n+'<small>@'+u.u+'</small></div><select><option>Can edit</option><option>View only</option></select><button data-r="'+i+'">Remove</button></div>'});
+  $('people').innerHTML=h;
+  $('badge1').innerHTML=shared.map(av).join('');
+  $('cnt').style.display=shared.length?'':'none';$('cnt').textContent=shared.length;
+  document.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){shared.splice(+b.dataset.r,1);renderPeople();renderSug()}});
+}
+function renderSug(){
+  var t=$('q').value.toLowerCase();
+  var l=users.filter(function(u){return shared.indexOf(u)<0&&(!t||u.n.toLowerCase().indexOf(t)>=0||u.u.indexOf(t)>=0)});
+  $('sug').innerHTML=l.map(function(u,i){return '<div class="row">'+av(u)+'<div class="grow">'+u.n+'<small>@'+u.u+'</small></div><button data-a="'+users.indexOf(u)+'">Add</button></div>'}).join('')||'<div class="hint">No more people to add.</div>';
+  document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){shared.push(users[+b.dataset.a]);renderPeople();renderSug();toast('Shared with '+users[+b.dataset.a].n+' - they can see it now')}});
+}
+function toast(t){var e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(function(){e.style.display='none'},2400)}
+$('q').oninput=renderSug;
+$('shareBtn').onclick=function(){var d=$('dlg');d.style.display=d.style.display==='block'?'none':'block';renderSug()};
+var base='Trip plan\n- Book flights\n- Hotel in Goa\n- Pack list';
+function setUser(isMe){
+  $('meAv').textContent=isMe?'K':'A';$('meAv').style.background=isMe?'#7fb08a':'#e58fa6';$('meName').textContent=isMe?'Kiran':'Asha';
+}
+function go(s){
+  document.querySelectorAll('#steps button').forEach(function(b){b.classList.toggle('on',b.dataset.s==s)});
+  $('shareBtn').classList.toggle('hl',s==1||s==2);
+  $('dlg').style.display='none';$('n3').style.display='none';$('n1').style.display='';$('n2').style.display='';$('n3').classList.remove('new');
+  $('sbar').style.display='none';$('body').textContent=base;setUser(true);
+  $('foot2').textContent='last edited just now';
+  if(s==1){shared=[];renderPeople()}
+  if(s==2){shared=[];renderPeople();$('dlg').style.display='block';renderSug();$('q').value='';$('q').focus()}
+  if(s==3){shared=[users[0]];renderPeople();setUser(false);
+    $('n1').style.display='none';$('n2').style.display='none';$('n3').style.display='';$('n3').classList.add('new');$('n3').classList.add('sel');
+    $('sbar').style.display='block';$('sbar').innerHTML='&#128101; Shared by <b>Kiran</b> &middot; you can edit &middot; changes sync to everyone';
+    toast('Kiran shared "Trip plan" with you')}
+  if(s==4){shared=[users[0]];renderPeople();setUser(true);
+    $('sbar').style.display='block';$('sbar').innerHTML='&#128101; Shared with <b>Asha</b> &middot; changes sync live';
+    setTimeout(function(){
+      $('body').textContent=base+'\n- Book taxi from airport';
+      $('foot1').textContent='16 words';$('foot2').innerHTML='<span style="color:#5ed39a">edited by Asha &middot; just now</span>';
+      $('sbar').innerHTML='&#9998; <b>Asha</b> just added a line. Your note updated automatically.';
+      toast('Asha edited this note')},900)}
+}
+document.querySelectorAll('#steps button').forEach(function(b){b.onclick=function(){go(b.dataset.s)}});
+renderPeople();go(1);
+</script>
+</body>
+</html>

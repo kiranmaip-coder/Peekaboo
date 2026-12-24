@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peekaboo – Boo sweeps leaves and petals (demo)</title>
+<link rel="stylesheet" href="boo.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 28px 40px; font-family: "Segoe UI", system-ui, sans-serif; color: #2f2a3f; background: #f4f1f8; }
+  h1 { margin: 0 0 4px; font-size: 24px; }
+  p.sub { margin: 0 0 18px; color: #5a5270; font-size: 15px; }
+  .stage { position: relative; width: 900px; min-width: 900px; height: 250px; margin: 0 0 6px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(0,0,0,.12); }
+  .stage canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+  .stage.autumn { background: linear-gradient(#fbe9d2, #f1d4ad); }
+  .stage.spring { background: linear-gradient(#fdeef3, #eef6e0); }
+  .boo { position: absolute; left: 0; bottom: 22px; width: 96px; height: 115px; will-change: transform; }
+  .boo .bp-svg { position: absolute; left: 0; top: 0; width: 96px; height: 115px; overflow: visible; }
+  .bp-svg.sweep .brm { animation: none !important; }
+  .bub { position: absolute; padding: 5px 12px; border-radius: 12px; background: #fff; border: 2px solid #8b7bd8; color: #4a3f8a; font-weight: 700; font-size: 14px; white-space: nowrap; opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .bub.on { opacity: 1; }
+  .cap { display: flex; gap: 8px; margin: 0 0 22px; font-size: 14px; color: #3d3556; }
+  .step { padding: 5px 12px; border-radius: 999px; background: #e6e1f0; color: #3d3556; font-weight: 600; }
+  .step.on { background: #5b4fb3; color: #fff; }
+  .ctl { margin: 0 0 18px; }
+  button { font: inherit; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #5b4fb3; background: #fff; color: #3d3556; font-weight: 600; cursor: pointer; }
+  button:hover { background: #ece8fa; }
+</style>
+</head>
+<body>
+<h1>Boo sweeps the pile, then it starts falling again</h1>
+<p class="sub">Autumn leaves and spring petals. Each loop: it falls and heaps up, Boo sweeps it all away with his broom, then it falls again.</p>
+<div class="ctl"><button id="skip" type="button">Sweep now</button></div>
+
+<div class="stage autumn" id="s1"><canvas></canvas></div>
+<div class="cap" id="c1"><span class="step">1 Leaves fall and heap up</span><span class="step">2 Boo sweeps them away</span><span class="step">3 Back, and it falls again</span></div>
+
+<div class="stage spring" id="s2"><canvas></canvas></div>
+<div class="cap" id="c2"><span class="step">1 Petals fall and heap up</span><span class="step">2 Boo sweeps them away</span><span class="step">3 Back, and it falls again</span></div>
+
+<script src="boo.js"></script>
+<script>
+(function () {
+  var COL = 4, LEAF = ['#d9772b', '#c2452d', '#e0a526', '#9c5a22', '#b8892e'], PETAL = ['#ff9fc0', '#ffd0e0', '#ffffff', '#ffdf7a', '#d7b6ff'];
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function pick(a) { return a[(Math.random() * a.length) | 0]; }
+
+  function leaf(c, x, y, r, rot, col, sy) {
+    c.save(); c.translate(x, y); c.rotate(rot); if (sy) c.scale(1, sy); c.fillStyle = col;
+    c.beginPath(); c.ellipse(0, 0, r, r * .55, 0, 0, 6.283); c.fill();
+    c.strokeStyle = 'rgba(70,30,0,.35)'; c.lineWidth = .8; c.beginPath(); c.moveTo(-r, 0); c.lineTo(r, 0); c.stroke(); c.restore();
+  }
+  function bloom(c, x, y, r, rot, col, sy) {
+    c.save(); c.translate(x, y); c.rotate(rot); if (sy) c.scale(1, sy); c.fillStyle = col;
+    for (var k = 0; k < 5; k++) { c.rotate(1.2566); c.beginPath(); c.ellipse(r * .55, 0, r * .55, r * .4, 0, 0, 6.283); c.fill(); }
+    c.fillStyle = '#f5b800'; c.beginPath(); c.arc(0, 0, r * .28, 0, 6.283); c.fill(); c.restore();
+  }
+
+  function Stage(id, season, capId) {
+    var el = document.getElementById(id), cv = el.querySelector('canvas'), cx = cv.getContext('2d');
+    var steps = document.getElementById(capId).querySelectorAll('.step');
+    var W = 900, H = 250, DPR = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var base = H - 22, CAP = season === 'autumn' ? 46 : 36;
+    var hgt = new Array(Math.ceil(W / COL) + 4).fill(0), parts = [], rest = [], fly = [];
+    var COLS = season === 'autumn' ? LEAF : PETAL;
+
+    // Boo: the real drawing from the app, in his sweeping outfit
+    var boo = document.createElement('div'); boo.className = 'boo';
+    boo.innerHTML = window.BooPet.preview();
+    var svg = boo.querySelector('.bp-svg'); svg.setAttribute('data-season', season); svg.style.setProperty('--pile', 0);
+    el.appendChild(boo);
+    var bub = document.createElement('div'); bub.className = 'bub'; el.appendChild(bub);
+    var bubT = 0;
+    function say(t, ms) { bub.textContent = t; bub.classList.add('on'); clearTimeout(bubT); bubT = setTimeout(function () { bub.classList.remove('on'); }, ms || 2200); }
+
+    var x = 24, dir = 1, phase = 'fall', tPhase = 0, front = 0, bob = 0, strokeT = 0, flicked = false;
+    function col(px) { return Math.max(0, Math.min(hgt.length - 1, (px / COL) | 0)); }
+    function setStep(n) { for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('on', i === n); }
+
+    function addPile(px, amt) {
+      var c = col(px), k, i, j, d;
+      for (k = -3; k <= 3; k++) { i = c + k; if (i >= 0 && i < hgt.length) hgt[i] = Math.min(CAP, hgt[i] + amt * (1 - Math.abs(k) / 4)); }
+      for (var pass = 0; pass < 2; pass++) for (j = Math.max(1, c - 8); j < Math.min(hgt.length - 1, c + 8); j++) {
+        d = hgt[j] - hgt[j + 1]; if (d > 2.5) { hgt[j] -= d * .25; hgt[j + 1] += d * .25; }
+        d = hgt[j] - hgt[j - 1]; if (d > 2.5) { hgt[j] -= d * .25; hgt[j - 1] += d * .25; }
+      }
+      if (rest.length < 420) rest.push({ x: px, k: rnd(.15, 1), r: season === 'autumn' ? rnd(4, 6.5) : rnd(2.8, 4.2), c: pick(COLS), a: rnd(0, 6.28) });
+    }
+    function spawn() {
+      parts.push({ x: rnd(-10, W + 10), y: -12, vy: season === 'autumn' ? rnd(40, 80) : rnd(32, 62), r: season === 'autumn' ? rnd(4, 6.8) : rnd(2.8, 4.6), c: pick(COLS),
+        ph: rnd(0, 6.28), rot: rnd(0, 6.28), vr: rnd(-2, 2), fl: rnd(0, 6.28), vf: rnd(1.5, 4.5), sw: rnd(.6, 1.5) });
+    }
+    // a head start so the pile is already there
+    for (var i = 0; i < 70; i++) addPile(rnd(0, W), .9);
+    for (i = 0; i < 40; i++) { spawn(); parts[parts.length - 1].y = rnd(0, base - 20); }
+
+    var acc = 0, last = performance.now();
+    function startSweep() { if (phase !== 'fall') return; phase = 'sweep'; x = Math.min(x, 24) - 30; dir = 1; front = 0; strokeT = 0; svg.classList.add('sweep'); setStep(1); say(season === 'autumn' ? 'Time to sweep the leaves!' : 'Sweeping up the petals!', 2400); }
+
+    function frame(now) {
+      var dt = Math.min(.05, (now - last) / 1000); last = now;
+      tPhase += dt;
+      // falling, always (it keeps coming down while he sweeps and after)
+      acc += (season === 'autumn' ? 15 : 14) * dt * (phase === 'fall' && tPhase < 7 ? 2.2 : 1);
+      while (acc >= 1) { spawn(); acc--; }
+      var sway = Math.sin(now / 2600) * 14;
+      for (var i = parts.length - 1; i >= 0; i--) {
+        var p = parts[i]; p.y += p.vy * dt; p.rot += p.vr * dt; p.fl += p.vf * dt;
+        if (season === 'autumn') { p.x += (Math.sin(now / 560 + p.ph) * 52 * p.sw + sway) * dt; p.y += Math.abs(Math.cos(p.fl)) * 10 * dt; }
+        else p.x += (Math.sin(now / 760 + p.ph) * 30 * p.sw + sway) * dt;
+        var c = col(p.x);
+        if (p.y >= base - hgt[c] - 3) { if (hgt[c] < CAP - .5) addPile(p.x, season === 'autumn' ? .9 : .7); parts.splice(i, 1); }
+      }
+      // phases
+      if (phase === 'fall') {
+        setStep(0);
+        if (tPhase > 9) startSweep();
+      } else if (phase === 'sweep') {
+        // Slow, real sweeping: he steps forward a little, and every broom stroke pushes the heap ahead of the broom.
+        x += 26 * dt; strokeT += dt;
+        var SP = 1.5, ph = (strokeT % SP) / SP;                 // one stroke = 1.5 s: wind back, then sweep forward
+        var swing = ph < .45 ? -1 + ph / .45 * .35 : -.65 + (ph - .45) / .55 * 1.65;   // -1 (back) .. +1 (forward)
+        var ang = swing * 20, push = swing * 9;
+        var brm = svg.querySelector('.brm'); if (brm) brm.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ') translate(' + push.toFixed(1) + ' 0)');
+        bob = Math.abs(Math.sin(now / 420)) * 1.6;
+        var head = x + 88 * .96 + swing * 14 + 8;               // where the broom head is
+        var forward = ph >= .45;
+        if (forward) {
+          var c0 = col(head - 6), c1 = col(head + 16);
+          for (var k = c0; k <= c1 && k < hgt.length; k++) {
+            if (hgt[k] > .6) {
+              var n = Math.min(3, 1 + (hgt[k] / 12) | 0);
+              for (var m = 0; m < n && fly.length < 260; m++) fly.push({ x: k * COL, y: base - hgt[k] * rnd(.2, 1), vx: rnd(60, 150), vy: -rnd(110, 230), rot: rnd(0, 6), vr: rnd(-8, 8), r: season === 'autumn' ? rnd(3.6, 6.2) : rnd(2.6, 4.2), c: pick(COLS), fl: rnd(0, 6), back: true });
+              hgt[k] = Math.max(0, hgt[k] - 14);
+            }
+          }
+          for (k = rest.length - 1; k >= 0; k--) if (rest[k].x < head + 6 && rest[k].x > head - 40 && Math.random() < .5) rest.splice(k, 1);
+        }
+        if (x > W - 150) { phase = 'flick'; tPhase = 0; strokeT = 0; say('And out it goes!', 2000); }
+      } else if (phase === 'flick') {
+        // the last big sweep throws what is left off the end
+        var t = tPhase, brm2 = svg.querySelector('.brm'), s2 = Math.min(1, t / 1.3);
+        if (brm2) brm2.setAttribute('transform', 'rotate(' + (-20 + s2 * 44).toFixed(1) + ') translate(' + (-9 + s2 * 20).toFixed(1) + ' 0)');
+        if (t > .9 && !flicked) {
+          flicked = true;
+          for (var q = 0; q < hgt.length; q++) { if (hgt[q] > .5) { var cnt = Math.min(4, 1 + (hgt[q] / 10) | 0); for (var z = 0; z < cnt && fly.length < 320; z++) fly.push({ x: q * COL, y: base - hgt[q] * rnd(.2, 1), vx: rnd(200, 420), vy: -rnd(200, 420), rot: rnd(0, 6), vr: rnd(-8, 8), r: season === 'autumn' ? rnd(3.6, 6.2) : rnd(2.6, 4.2), c: pick(COLS), fl: rnd(0, 6) }); hgt[q] = 0; } }
+          rest = [];
+        }
+        if (t > 2.2) { phase = 'back'; tPhase = 0; flicked = false; svg.classList.remove('sweep'); if (brm2) brm2.removeAttribute('transform'); setStep(2); say('All swept! Here comes more...', 2600); }
+      } else if (phase === 'back') {
+        x -= 80 * dt; bob = Math.abs(Math.sin(now / 200)) * 2.4;
+        if (x < 24) { x = 24; phase = 'fall'; tPhase = 0; bob = 0; dir = 1; setStep(0); say(season === 'autumn' ? 'Oh, more leaves!' : 'More petals!', 2200); }
+      }
+      dir = phase === 'back' ? -1 : 1;
+      boo.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (-bob).toFixed(1) + 'px) scaleX(' + dir + ')';
+      bub.style.left = Math.max(6, Math.min(W - 190, x + 20)) + 'px'; bub.style.top = (H - 22 - 115 - 30) + 'px';
+      // fly
+      for (i = fly.length - 1; i >= 0; i--) { var f = fly[i]; f.vy += 760 * dt; f.x += f.vx * dt; f.y += f.vy * dt; f.rot += f.vr * dt; f.fl += 7 * dt; if (f.back && f.vy > 0 && f.y >= base - hgt[col(f.x)] - 3) { addPile(f.x, .55); fly.splice(i, 1); } else if (f.y > base + 10 && f.vy > 0) { if (f.x < W + 20 && col(f.x) >= 0) { /* lands off to the right and is gone */ } fly.splice(i, 1); } else if (f.x > W + 30) fly.splice(i, 1); }
+      draw(now);
+      requestAnimationFrame(frame);
+    }
+
+    function draw(now) {
+      cx.clearRect(0, 0, W, H);
+      // ground
+      cx.fillStyle = season === 'autumn' ? 'rgba(120,80,30,.16)' : 'rgba(90,140,70,.18)'; cx.fillRect(0, base, W, H - base);
+      var g = cx.createLinearGradient(0, base - 40, 0, base);
+      if (season === 'autumn') { g.addColorStop(0, '#d98a2c'); g.addColorStop(1, '#a85a1a'); } else { g.addColorStop(0, '#ffc6d9'); g.addColorStop(1, '#f0a2bd'); }
+      cx.fillStyle = g; cx.beginPath(); cx.moveTo(0, base);
+      for (var i = 0; i < hgt.length; i++) cx.lineTo(i * COL, base - hgt[i]);
+      cx.lineTo(W + 16, base); cx.closePath(); cx.fill();
+      for (i = 0; i < rest.length; i++) { var r = rest[i], hh = hgt[col(r.x)]; if (hh <= 1) continue; var y = base - hh * r.k + 1; if (season === 'autumn') leaf(cx, r.x, y, r.r, r.a, r.c); else bloom(cx, r.x, y, r.r, r.a, r.c); }
+      for (i = 0; i < parts.length; i++) { var p = parts[i]; if (season === 'autumn') leaf(cx, p.x, p.y, p.r, p.rot, p.c, .2 + .8 * Math.abs(Math.cos(p.fl))); else bloom(cx, p.x, p.y, p.r, p.rot, p.c, .35 + .65 * Math.abs(Math.cos(p.fl))); }
+      for (i = 0; i < fly.length; i++) { var f = fly[i]; if (season === 'autumn') leaf(cx, f.x, f.y, f.r, f.rot, f.c, .3 + .7 * Math.abs(Math.cos(f.fl))); else bloom(cx, f.x, f.y, f.r, f.rot, f.c, .4 + .6 * Math.abs(Math.cos(f.fl))); }
+    }
+    requestAnimationFrame(frame);
+    return { sweep: startSweep };
+  }
+
+  var a = Stage('s1', 'autumn', 'c1'), b = Stage('s2', 'spring', 'c2');
+  document.getElementById('skip').addEventListener('click', function () { a.sweep(); b.sweep(); });
+})();
+</script>
+</body>
+</html>

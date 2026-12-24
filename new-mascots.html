@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo - new mascot ideas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin: 0; font-family: system-ui, "Segoe UI", sans-serif; background: linear-gradient(180deg, #fdf8ff, #eef6ff); color: #2a2140; padding: 28px 20px 60px; }
+  h1 { text-align: center; margin: 0 0 4px; font-size: 28px; }
+  p.sub { text-align: center; margin: 0 0 24px; color: #6a6488; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; max-width: 1000px; margin: 0 auto; }
+  .card { background: #fff; border-radius: 24px; padding: 16px 14px 18px; text-align: center; box-shadow: 0 4px 18px rgba(80, 60, 140, .1); cursor: pointer; border: 2px solid transparent; transition: transform .2s, border-color .2s; }
+  .card:hover { transform: translateY(-4px); border-color: #cfc3ff; }
+  .card svg { width: 190px; height: 220px; overflow: visible; }
+  .card h3 { margin: 6px 0 2px; font-size: 19px; }
+  .card .role { font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: #8a7fd0; margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 13px; color: #6a6488; line-height: 1.4; min-height: 54px; }
+  .say { margin: 10px auto 0; background: #f4efff; border-radius: 14px; padding: 6px 10px; font-size: 13px; min-height: 20px; opacity: 0; transform: translateY(4px); transition: .25s; }
+  .card.talk .say { opacity: 1; transform: none; }
+
+  /* shared life */
+  .bob { animation: bob 3.2s ease-in-out infinite; transform-origin: 60px 140px; }
+  @keyframes bob { 50% { transform: translateY(-5px) scale(1.015, .985); } }
+  .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.4s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  .card.talk .bob { animation: hop .5s ease-out 2; }
+  @keyframes hop { 40% { transform: translateY(-16px) rotate(-4deg); } }
+  /* per character */
+  .steam { animation: steam 2.6s ease-in-out infinite; opacity: 0; }
+  .steam.s2 { animation-delay: 1.3s; }
+  @keyframes steam { 0% { transform: translateY(6px); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-14px); opacity: 0; } }
+  .thought { animation: rise 5s linear infinite; opacity: 0; }
+  .thought.t2 { animation-delay: 1.7s; } .thought.t3 { animation-delay: 3.3s; }
+  @keyframes rise { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: .9; } 100% { transform: translateY(-46px); opacity: 0; } }
+  .tent { transform-box: fill-box; transform-origin: 50% 0; animation: sway 2.4s ease-in-out infinite; }
+  .tent.b { animation-delay: .5s; } .tent.c { animation-delay: 1s; }
+  @keyframes sway { 50% { transform: skewX(8deg); } }
+  .leafL { transform-box: fill-box; transform-origin: 100% 100%; animation: leafL 3s ease-in-out infinite; }
+  .leafR { transform-box: fill-box; transform-origin: 0 100%; animation: leafR 3s ease-in-out infinite; }
+  @keyframes leafL { 50% { transform: rotate(-9deg); } } @keyframes leafR { 50% { transform: rotate(9deg); } }
+  .quill { transform-box: fill-box; transform-origin: 50% 100%; animation: quill 3s ease-in-out infinite; }
+  @keyframes quill { 50% { transform: rotate(7deg); } }
+  .tick { transform-box: fill-box; transform-origin: 50% 100%; animation: tick 4s steps(8) infinite; }
+  @keyframes tick { to { transform: rotate(360deg); } }
+  .zz { animation: zz 3.4s ease-in-out infinite; opacity: 0; }
+  .zz.z2 { animation-delay: 1.5s; }
+  @keyframes zz { 0% { transform: translate(0, 0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translate(10px, -18px); opacity: 0; } }
+</style>
+</head>
+<body>
+<h1>New Peekaboo mascot ideas</h1>
+<p class="sub">Six note-taking friends. Tap one to hear it talk. Tell me which to add to the app.</p>
+<div class="grid" id="grid"></div>
+<script>
+  function face(cx, cy, gap, r, opt) {
+    opt = opt || {};
+    var c = opt.ink || '#2a2140';
+    var e = '';
+    [-1, 1].forEach(function (s) {
+      var x = cx + s * gap;
+      e += '<g class="eye"><ellipse cx="' + x + '" cy="' + cy + '" rx="' + r + '" ry="' + (r * 1.2) + '" fill="' + c + '"/><circle cx="' + (x - r * .3) + '" cy="' + (cy - r * .45) + '" r="' + (r * .38) + '" fill="#fff"/><circle cx="' + (x + r * .35) + '" cy="' + (cy + r * .4) + '" r="' + (r * .18) + '" fill="#fff" opacity=".8"/></g>';
+      e += '<ellipse cx="' + (cx + s * (gap + r * 1.7)) + '" cy="' + (cy + r * 2) + '" rx="' + (r * 1.3) + '" ry="' + (r * .8) + '" fill="#ff8fb1" opacity=".55"/>';
+    });
+    e += '<path d="M' + (cx - r * 1.1) + ' ' + (cy + r * 1.9) + ' Q' + cx + ' ' + (cy + r * 3.4) + ' ' + (cx + r * 1.1) + ' ' + (cy + r * 1.9) + '" fill="none" stroke="' + c + '" stroke-width="2.4" stroke-linecap="round"/>';
+    return e;
+  }
+  var defs = '<defs>' +
+    '<radialGradient id="gInk" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#8a7bff"/><stop offset="1" stop-color="#3b2fa0"/></radialGradient>' +
+    '<radialGradient id="gTom" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#d8332b"/></radialGradient>' +
+    '<linearGradient id="gJel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ff3ea"/><stop offset="1" stop-color="#5ab9f0"/></linearGradient>' +
+    '<linearGradient id="gPot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1a37a"/><stop offset="1" stop-color="#d27a4f"/></linearGradient>' +
+    '<radialGradient id="gOwl" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#e8b97d"/><stop offset="1" stop-color="#b97d45"/></radialGradient>' +
+    '</defs>';
+  function wrap(inner) { return '<svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">' + defs + '<ellipse cx="60" cy="144" rx="30" ry="4.5" fill="#000" opacity=".1"/>' + inner + '</svg>'; }
+
+  var M = [
+    { n: 'Inky', role: 'Writing buddy', about: 'A drop of violet ink with a quill feather on its head. Wobbles with joy whenever you start a new line.', say: 'Ooh, a fresh page! Let us scribble.',
+      svg: function () { return wrap('<g class="bob">' +
+        '<path d="M60 22 C60 22 22 64 22 96 a38 38 0 0 0 76 0 C98 64 60 22 60 22Z" fill="url(#gInk)"/>' +
+        '<path d="M38 84 q-4 14 4 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>' +
+        '<g class="quill"><path d="M62 28 C74 6 98 2 104 6 C100 22 84 36 66 34Z" fill="#fff6e6" stroke="#e9d3a8" stroke-width="1.5"/><path d="M64 33 L100 9" stroke="#e9d3a8" stroke-width="1.6" fill="none"/></g>' +
+        face(60, 96, 15, 5.2) + '</g>'); } },
+    { n: 'Sprout', role: 'Grows with your notes', about: 'A sapling in a terracotta pot. The more you write, the taller the leaves get. Sulks (a little) if you skip a day.', say: 'I grew two leaves today! You wrote a lot.',
+      svg: function () { return wrap('<g class="bob">' +
+        '<path d="M60 76 V54" stroke="#4aa65a" stroke-width="5" stroke-linecap="round"/>' +
+        '<g class="leafL"><path d="M60 56 C44 56 30 44 28 28 C46 28 60 38 60 56Z" fill="#5fcf72"/><path d="M58 54 C50 46 42 38 34 32" stroke="#3b9d4d" stroke-width="1.6" fill="none"/></g>' +
+        '<g class="leafR"><path d="M60 50 C74 50 90 40 94 20 C74 20 60 32 60 50Z" fill="#7ee08a"/><path d="M62 48 C72 40 82 30 90 24" stroke="#3b9d4d" stroke-width="1.6" fill="none"/></g>' +
+        '<rect x="30" y="76" width="60" height="14" rx="6" fill="#e58f64"/>' +
+        '<path d="M35 88 L85 88 L79 136 Q60 142 41 136Z" fill="url(#gPot)"/>' +
+        face(60, 108, 13, 4.8) + '</g>'); } },
+    { n: 'Pomo', role: 'Focus timer', about: 'A round tomato who runs your 25-minute focus sprints. Its leaf crown wobbles when the timer is nearly up.', say: 'Focus time! 25 minutes. Ready, set, write!',
+      svg: function () { return wrap('<g class="bob">' +
+        '<ellipse cx="60" cy="92" rx="44" ry="40" fill="url(#gTom)"/>' +
+        '<path d="M30 76 q4 -12 14 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".4"/>' +
+        '<g class="tick"><path d="M60 54 L60 38" stroke="#7a1a14" stroke-width="3" stroke-linecap="round" opacity=".0"/></g>' +
+        '<path d="M60 56 C48 56 38 50 34 42 C44 44 52 44 56 48 C54 38 56 30 60 24 C64 30 66 38 64 48 C68 44 76 44 86 42 C82 50 72 56 60 56Z" fill="#4fbf63"/>' +
+        '<circle cx="60" cy="52" r="4" fill="#3b9d4d"/>' +
+        face(60, 92, 16, 5.4) + '</g>'); } },
+    { n: 'Hoot', role: 'Night-owl archivist', about: 'A sleepy owl in a nightcap and round reading glasses. Guards your old notes and loves a late-night idea.', say: 'Hoo-hoo... one more note before bed.',
+      svg: function () { return wrap('<g class="bob">' +
+        '<path d="M30 56 L24 30 L46 46Z M90 56 L96 30 L74 46Z" fill="#b97d45"/>' +
+        '<ellipse cx="60" cy="94" rx="42" ry="44" fill="url(#gOwl)"/>' +
+        '<ellipse cx="60" cy="108" rx="24" ry="26" fill="#f6e2c2"/>' +
+        '<path d="M44 104 q6 4 12 0 M64 104 q6 4 12 0 M48 116 q12 5 24 0" stroke="#d9b98a" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+        '<ellipse cx="22" cy="100" rx="9" ry="24" fill="#a56b38"/><ellipse cx="98" cy="100" rx="9" ry="24" fill="#a56b38"/>' +
+        '<path d="M34 54 C34 30 52 14 80 20 C70 22 66 32 68 54Z" fill="#6c5ce7"/><circle cx="86" cy="22" r="6" fill="#fff"/><path d="M34 54 H90" stroke="#fff" stroke-width="7" stroke-linecap="round"/>' +
+        '<circle cx="44" cy="78" r="15" fill="#fff" stroke="#6b4a2a" stroke-width="3"/><circle cx="76" cy="78" r="15" fill="#fff" stroke="#6b4a2a" stroke-width="3"/><path d="M59 78 h2" stroke="#6b4a2a" stroke-width="3"/>' +
+        '<g class="eye"><circle cx="44" cy="79" r="7" fill="#2a2140"/><circle cx="42" cy="76" r="2.6" fill="#fff"/></g><g class="eye"><circle cx="76" cy="79" r="7" fill="#2a2140"/><circle cx="74" cy="76" r="2.6" fill="#fff"/></g>' +
+        '<path d="M54 92 L66 92 L60 102Z" fill="#ffb347"/>' +
+        '<text class="zz" x="92" y="52" font-size="13" font-weight="700" fill="#8a7fd0">z</text><text class="zz z2" x="100" y="44" font-size="10" font-weight="700" fill="#8a7fd0">z</text>' +
+        '<path d="M46 134 l-4 8 M52 136 l-2 8 M74 136 l2 8 M68 134 l4 8" stroke="#ffb347" stroke-width="3" stroke-linecap="round"/></g>'); } },
+    { n: 'Drift', role: 'Idea collector', about: 'A dreamy little jellyfish. Every time you jot a thought, a glowing bubble floats up from its head.', say: 'Floating along... caught a tiny idea!',
+      svg: function () { return wrap('<g class="bob">' +
+        '<g class="thought"><circle cx="46" cy="30" r="5" fill="#fff" opacity=".85"/></g><g class="thought t2"><circle cx="64" cy="26" r="7" fill="#fff6a8" opacity=".9"/></g><g class="thought t3"><circle cx="80" cy="32" r="4" fill="#fff" opacity=".85"/></g>' +
+        '<g fill="none" stroke="#8ad8f4" stroke-width="5" stroke-linecap="round">' +
+        '<path class="tent" d="M34 94 q-6 16 2 30 q6 8 0 16"/><path class="tent b" d="M50 98 q-5 16 2 30 q5 8 0 14"/><path class="tent c" d="M70 98 q5 16 -2 30 q-5 8 0 14"/><path class="tent" d="M86 94 q6 16 -2 30 q-6 8 0 16"/></g>' +
+        '<path d="M16 96 C16 52 36 34 60 34 C84 34 104 52 104 96 C96 102 88 100 82 96 C76 102 68 102 60 96 C52 102 44 102 38 96 C32 100 24 102 16 96Z" fill="url(#gJel)"/>' +
+        '<path d="M32 60 q6 -12 20 -14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>' +
+        face(60, 76, 15, 5.2) + '</g>'); } },
+    { n: 'Cuppa', role: 'Cosy companion', about: 'A warm little mug with a steam curl that doubles as a heart. Brews up a gentle reminder when you have been writing for ages.', say: 'Take a sip break? I will keep your place.',
+      svg: function () { return wrap('<g class="bob">' +
+        '<path class="steam" d="M48 46 q-8 -8 0 -16 q8 -8 0 -16" stroke="#b9b0e8" stroke-width="4" fill="none" stroke-linecap="round"/><path class="steam s2" d="M72 46 q-8 -8 0 -16 q8 -8 0 -16" stroke="#b9b0e8" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+        '<path d="M92 76 h8 a14 14 0 0 1 0 28 h-10" fill="none" stroke="#f6e9ff" stroke-width="9" stroke-linecap="round"/>' +
+        '<path d="M22 56 H98 V104 a30 30 0 0 1 -30 30 H52 a30 30 0 0 1 -30 -30Z" fill="#fff6e6"/>' +
+        '<ellipse cx="60" cy="56" rx="38" ry="9" fill="#9b6b43"/><ellipse cx="60" cy="56" rx="30" ry="5.5" fill="#c08a5c"/>' +
+        '<path d="M30 74 q-3 14 3 26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>' +
+        '<path d="M22 100 H98" stroke="#ffc2d9" stroke-width="5"/>' +
+        face(60, 84, 15, 5.2) +
+        '<ellipse cx="60" cy="140" rx="40" ry="6" fill="#d9ccff"/></g>'); } }
+  ];
+
+  var grid = document.getElementById('grid');
+  M.forEach(function (m) {
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = m.svg() + '<div class="role">' + m.role + '</div><h3>' + m.n + '</h3><p>' + m.about + '</p><div class="say">' + m.say + '</div>';
+    card.addEventListener('click', function () {
+      card.classList.add('talk');
+      clearTimeout(card._t);
+      card._t = setTimeout(function () { card.classList.remove('talk'); }, 3200);
+    });
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peekaboo</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="cast.css">
+  <link rel="stylesheet" href="boo.css">
+  <link rel="stylesheet" href="crazy.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fx.css">
+</head>
+<body data-theme="winter" data-mode="light">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-nib" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M8.4 3.2h7.2l1.9 7.4L12 21 6.5 10.6z" fill="#cdbdff"/><circle cx="12" cy="9.8" r="1.5" style="fill:var(--st-ink,#2b2433)" stroke="none"/><path d="M12 11.3V16"/></g></symbol>
+          <symbol id="i-sketch" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><g transform="rotate(42 12 12)"><path d="M9.7 15.5h4.6L12 21.6z" fill="#ffb26b"/><rect x="9.7" y="2" width="4.6" height="13.5" rx="1" fill="#ff8a7a"/><rect x="9.7" y="5.5" width="4.6" height="5.5" fill="#fff0ea"/><path d="M9.7 5.5h4.6M9.7 11h4.6"/></g></g></symbol>
+          <symbol id="i-wand" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M4.2 20.2L14 10.4" stroke="#6a58c9" stroke-width="3.2"/><path d="M17.6 2.4l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#ffd84d"/><path d="M6 3v3.4M4.3 4.7h3.4M19.6 15v3.4M17.9 16.7h3.4" stroke="#8a76e0" stroke-width="1.3"/></g></symbol>
+          <symbol id="i-zoomout" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><circle cx="10.4" cy="10.4" r="6.4" fill="#dff0ff"/><path d="M15.2 15.2L21 21" stroke-width="2.7" style="stroke:var(--st-line,#2b2433)"/><path d="M7.7 10.4h5.4"/></g></symbol>
+          <symbol id="i-zoomin" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><circle cx="10.4" cy="10.4" r="6.4" fill="#dff0ff"/><path d="M15.2 15.2L21 21" stroke-width="2.7" style="stroke:var(--st-line,#2b2433)"/><path d="M7.7 10.4h5.4M10.4 7.7v5.4"/></g></symbol>
+          <symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M5.6 8.4h12.8l-1 11.3a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z" fill="#cfd8e8"/><path d="M9.8 8.4V5.6a1 1 0 0 1 1-1h2.4a1 1 0 0 1 1 1v2.8" style="stroke:var(--st-line,#2b2433)"/><rect x="3.6" y="6.4" width="16.8" height="2.6" rx="1.3" fill="#ff8a7a"/><path d="M9.6 11.6v6.4M12 11.6v6.4M14.4 11.6v6.4" stroke-width="1.2"/></g></symbol>
+      <symbol id="i-sticky" viewBox="0 0 24 24"><path d="M5 4h14v10l-6 6H5zM13 20v-6h6"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M9.8 5.6h4.4l.8 5.8H9z" fill="#ff7a7a"/><rect x="8.6" y="2.6" width="6.8" height="3" rx="1.5" fill="#ff7a7a"/><rect x="5.8" y="11" width="12.4" height="2.6" rx="1.3" fill="#ff7a7a"/><path d="M12 13.6V21.4" style="stroke:var(--st-line,#2b2433)"/></g></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><rect x="7.5" y="2.8" width="13" height="13" rx="2" fill="#ffefb8"/><path d="M5.5 8.5H13a2 2 0 0 1 2 2v5l-5.5 5.5H5.5a2 2 0 0 1-2-2v-8.5a2 2 0 0 1 2-2z" fill="#ffd84d"/><path d="M15 15.5l-5.5 5.5v-3.5a2 2 0 0 1 2-2z" fill="#e8a900"/></g></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M3.5 14.5H8l1.2 2.2h5.6l1.2-2.2h4.5V19a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" fill="#bfe8c9"/><rect x="7.5" y="2.4" width="9" height="9" rx="1.6" fill="#ffe28a"/><path d="M12 4.8v4.6M9.9 7.6L12 9.8l2.1-2.2"/></g></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13.5A9 9 0 1 1 10.5 3a7 7 0 0 0 10.5 10.5z"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol>
+      <symbol id="i-merge" viewBox="0 0 24 24"><path d="M5 3v3a6 6 0 0 0 6 6h2a6 6 0 0 0 6-6V3M12 12v9M9 18l3 3 3-3"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.2"/></symbol>
+      <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-bullet" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><rect x="4.8" y="4.5" width="14.4" height="16.7" rx="2.6" fill="#ffe28a"/><rect x="9" y="2.6" width="6" height="4" rx="1.3" fill="#fff"/><circle cx="8.6" cy="11" r="0.95" style="fill:var(--st-ink,#2b2433)" stroke="none"/><circle cx="8.6" cy="14.5" r="0.95" style="fill:var(--st-ink,#2b2433)" stroke="none"/><circle cx="8.6" cy="18" r="0.95" style="fill:var(--st-ink,#2b2433)" stroke="none"/><path d="M11.6 11h4.6M11.6 14.5h4.6M11.6 18h3"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 12l3 3 5-6"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1zM14 7l3 3"/></symbol>
+      <symbol id="i-marker" viewBox="0 0 24 24"><path d="M9 3l12 12-5 5L4 8l5-5zM4 20h6"/></symbol>
+      <symbol id="i-eraser" viewBox="0 0 24 24"><path d="M4 16l9-9 6 6-6 6H8l-4-3zM13 19h8"/></symbol>
+      <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" stroke="#3b6fd4" stroke-width="2.1"/></g></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+      <symbol id="i-indent" viewBox="0 0 24 24"><path d="M3 5h18M11 10h10M11 15h10M3 20h18M3 9l4 3-4 3z"/></symbol>
+      <symbol id="i-outdent" viewBox="0 0 24 24"><path d="M3 5h18M11 10h10M11 15h10M3 20h18M7 9l-4 3 4 3z"/></symbol>
+      <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M4 14v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M5.5 11.2a6.5 6.5 0 0 0 13 0" style="stroke:var(--st-line,#2b2433)"/><path d="M12 17.7V21M8.8 21h6.4" style="stroke:var(--st-line,#2b2433)"/><rect x="8.6" y="2.6" width="6.8" height="11.8" rx="3.4" fill="#ffc9dc"/><path d="M8.6 7.2h6.8M8.6 10.2h6.8" stroke-width="1.1"/></g></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+          <symbol id="i-tune" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M8.4 9V6.6A1.6 1.6 0 0 1 10 5h4a1.6 1.6 0 0 1 1.6 1.6V9" style="stroke:var(--st-line,#2b2433)"/><rect x="2.8" y="8.8" width="18.4" height="11.6" rx="2.4" fill="#ffb26b"/><path d="M2.8 14h18.4"/><rect x="10.2" y="12" width="3.6" height="4.2" rx="1" fill="#fff"/></g></symbol>
+          <symbol id="i-mind" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><path d="M12 17.8L5.8 7.4M12 17.8V4.6M12 17.8l6.2-10.4" style="stroke:var(--st-line,#2b2433)"/><circle cx="5.8" cy="7.4" r="2.5" fill="#bfe8c9"/><circle cx="12" cy="4.6" r="2.5" fill="#ffc9dc"/><circle cx="18.2" cy="7.4" r="2.5" fill="#ffe28a"/><circle cx="12" cy="17.8" r="3.4" fill="#cdbdff"/></g></symbol>
+          <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="18" r="2.2"/><path d="M8 7.6l8 -1M7 9l4 7.2M17 8l-4 8"/></symbol>
+          <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-1.2-1-1.5-1-2.6 0-.9.7-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+          <symbol id="i-notes" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+          <symbol id="i-cursor" viewBox="0 0 24 24"><path d="M5 3l14 7-6 2-2 6z"/></symbol>
+          <symbol id="i-mascot" viewBox="0 0 24 24"><path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2 2-2.5-2-2.5 2-2-2z"/><circle cx="9.5" cy="11" r="1"/><circle cx="14.5" cy="11" r="1"/></symbol>
+          <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+          <symbol id="i-nlink" viewBox="0 0 24 24"><g fill="none" stroke-width="1.5" style="stroke:var(--st-ink,#2b2433)"><rect x="2.8" y="3" width="10" height="10" rx="1.8" fill="#ffe28a"/><rect x="11.2" y="11" width="10" height="10" rx="1.8" fill="#ffc9dc"/><path d="M7.8 8C12 8 12 16 16.2 16"/><circle cx="7.8" cy="8" r="1.1" style="fill:var(--st-ink,#2b2433)" stroke="none"/><circle cx="16.2" cy="16" r="1.1" style="fill:var(--st-ink,#2b2433)" stroke="none"/></g></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <h1 class="logo sr-only">Peekaboo</h1>
+
+    <div class="findrow">
+      <div class="tabs" role="group" aria-label="Filter notes">
+        <button id="focusBtn" class="tab focus-tab" type="button" aria-pressed="false" title="Focus mode: hide everything but the note"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><span id="focusLabel">Focus</span></button>
+      </div>
+<label class="searchbox">
+      <span class="kbd" aria-hidden="true">/</span>
+      <input id="search" type="search" placeholder="Search, or type :help" aria-label="Search notes">
+    </label>
+</div>
+
+    <div class="top-actions">
+      <button id="newBtn" class="btn hot" type="button">+ New note</button>
+      <button id="graphBtn" class="btn" type="button" title="Graph view: see how your notes link to each other (:graph)"><svg class="ic" aria-hidden="true"><use href="#i-graph"/></svg> Graph</button>
+      <div class="theme-wrap" id="splitWrap">
+        <button id="splitBtn" class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="splitPanel" aria-pressed="false" title="Split screen: two notes side by side (Ctrl+\). Shift+click a note in the list to open it on the right.">Split</button>
+        <div id="splitPanel" class="theme-panel menu-panel split-panel" role="group" aria-label="Split screen" hidden></div>
+      </div>
+      <span class="act-sep" aria-hidden="true"></span>
+      <button id="modeBtn" class="btn icon-btn" type="button" aria-label="Switch to dark theme" title="Dark theme"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <div class="theme-wrap">
+        <button id="themeBtn" class="btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="themePanel" title="Theme"><svg class="ic" aria-hidden="true"><use href="#i-palette"/></svg><span class="lbl">Theme</span></button>
+        <div id="themePanel" class="theme-panel" role="group" aria-label="Choose a theme" hidden></div>
+      </div>
+      <span class="act-sep" aria-hidden="true"></span>
+      <div class="theme-wrap">
+        <button id="remBtn" class="btn icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="remPanel" aria-label="Reminders" title="Reminders">
+          <svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg><span id="remCount" class="badge" hidden>0</span>
+        </button>
+        <div id="remPanel" class="theme-panel rem-panel" role="group" aria-label="Reminders" hidden></div>
+      </div>
+      <button id="settingsBtn" class="btn icon" type="button" aria-label="Settings" title="Settings (Ctrl+,)">
+        <svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg>
+      </button>
+      <span class="act-sep" aria-hidden="true"></span>
+      <div class="theme-wrap">
+        <button id="userBtn" class="btn user-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="userPanel" title="Switch person, set a PIN"><span id="userDot" class="avatar" aria-hidden="true">?</span><span id="userName">Me</span></button>
+        <div id="userPanel" class="theme-panel edit-panel user-panel" role="group" aria-label="People" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside id="railDrawer" class="rail" aria-label="Your notes">
+      <div class="tabs rail-filters" role="group" aria-label="Filter notes">
+        <button id="tabAll" class="tab" type="button" aria-pressed="true">All <span id="countAll">0</span></button>
+        <button id="tabPinned" class="tab" type="button" aria-pressed="false">Pinned <span id="countPinned">0</span></button>
+        <button id="newGroupBtn" class="chip new-group-pill" type="button" aria-label="New group" title="Create a new group (project) for your notes"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>New group</span></button>
+        <button id="importBtn" class="chip tabs-import import-pill" type="button" aria-label="Import notes" title="Import Markdown, text or backup files into new notes (or drop them here)"><svg class="ic" aria-hidden="true"><use href="#i-import"/></svg><span>Import</span></button>
+      </div>
+      <div id="groupBar" class="groupbar" role="group" aria-label="Filter by project" hidden></div>
+      <ul id="list" class="list"></ul>
+      <p id="empty" class="empty" hidden>Nothing matches. Try a different word.</p>
+      <div id="railFoot" class="rail-foot" role="toolbar" aria-label="Mascot, appearance, reminders and settings">
+        <div class="theme-wrap" id="mascotWrap">
+          <button id="mascotBtn" class="btn icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="mascotPanel" aria-label="Choose a mascot" title="Choose a mascot"><svg class="ic" aria-hidden="true"><use href="#i-mascot"/></svg></button>
+          <div id="mascotPanel" class="theme-panel mascot-panel" role="group" aria-label="Choose a mascot" hidden></div>
+        </div>
+        <div class="theme-wrap" id="cursorWrap">
+          <button id="cursorBtn" class="btn icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="cursorPanel" aria-label="Choose a cursor" title="Choose a cursor"><svg class="ic" aria-hidden="true"><use href="#i-cursor"/></svg></button>
+          <div id="cursorPanel" class="theme-panel mascot-panel cursor-panel" role="group" aria-label="Choose a cursor" hidden></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="desk">
+      <button id="micTopBtn" class="mic-top" type="button" aria-pressed="false" aria-label="Dictate" title="Dictate: speak and your words are typed into the note (:mic)"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+      <button id="sketchBtn" class="sketch-top" type="button" aria-pressed="false" aria-label="Sketch" title="Draw a sketch in this note (:sketch)"><svg class="ic" aria-hidden="true"><use href="#i-sketch"/></svg></button>
+      <div id="tabstrip" class="tabstrip">
+        <div class="theme-wrap">
+            <button id="groupBtn" class="chip group-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="groupPanel" title="Put this note in a project. Colors are picked automatically.">
+              <span id="groupDot" class="gdot" aria-hidden="true"></span><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span id="groupLabel">Ungrouped</span>
+            </button>
+            <div id="groupPanel" class="theme-panel edit-panel group-panel" role="group" aria-label="Projects" hidden></div>
+          </div>
+        <div id="tabList" class="tab-list" role="tablist" aria-label="Open notes"></div>
+        <button id="tabNew" class="tab-new" type="button" title="New note in a new tab" aria-label="New note">+</button>
+        <span class="spacer"></span>
+        <div id="layoutBtns" class="layout-btns" role="group" aria-label="Number of panes (split screen)">
+          <button type="button" class="lay" data-n="1" title="One pane" aria-label="1 pane"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/></svg></button>
+          <button type="button" class="lay" data-n="2" title="Two panes (Ctrl+\)" aria-label="2 panes"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M8 2.5v11"/></svg></button>
+          <button type="button" class="lay" data-n="3" title="Three panes" aria-label="3 panes"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M5.8 2.5v11M10.2 2.5v11"/></svg></button>
+          <button type="button" class="lay" data-n="4" title="Four panes" aria-label="4 panes"><svg viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><path d="M8 2.5v11M1.5 8h13"/></svg></button>
+        </div>
+      </div>
+      <div id="panes" class="panes" data-n="1">
+      <section id="sheet" class="sheet" aria-label="Note editor">
+        <div class="tape" aria-hidden="true"></div>
+        <div class="listbar" role="toolbar" aria-label="Editing tools">
+          <input id="noteTitle" class="note-title" type="text" maxlength="120" placeholder="Title" aria-label="Note title" autocomplete="off" spellcheck="true">
+          <span class="spacer"></span>
+          <div class="theme-wrap" style="display:none">
+            <button id="fontBtn" class="chip font-chip" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="fontPanel" title="Choose a font for this note"><svg class="ic" aria-hidden="true"><use href="#i-nib"/></svg><span id="fontLabel">Font</span></button>
+            <div id="fontPanel" class="theme-panel edit-panel font-panel" role="group" aria-label="Fonts" hidden></div>
+          </div>
+          <span class="tool-sep" aria-hidden="true" style="display:none"></span>
+          <div class="theme-wrap">
+            <button id="pointsBtn" class="tool" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="pointsPanel" title="Points: bullet, numbered or checklist"><svg class="ic" aria-hidden="true"><use href="#i-bullet"/></svg><span class="lbl"> Points</span></button>
+            <div id="pointsPanel" class="theme-panel edit-panel" role="group" aria-label="Points" hidden></div>
+          </div>
+          <button id="outdentBtn" class="tool icon" type="button" aria-label="Outdent" title="Outdent (Shift+Tab)"><svg class="ic" aria-hidden="true"><use href="#i-outdent"/></svg></button>
+          <button id="foldBtn" class="tool icon" type="button" aria-label="Collapse indented lines" title="Collapse the indented lines under this line. Press again to open (Ctrl+Shift+[ )"><span aria-hidden="true">&#x25BE;</span></button>
+          <button id="indentBtn" class="tool icon" type="button" aria-label="Indent" title="Indent (Tab)"><svg class="ic" aria-hidden="true"><use href="#i-indent"/></svg></button>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <div class="theme-wrap">
+            <button id="emojiBtn" class="tool icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="emojiPanel" aria-label="Emoji" title="Emoji. You can also type :smile: or @"><span aria-hidden="true">&#x1F60A;</span></button>
+            <div id="emojiPanel" class="theme-panel edit-panel emoji-panel" role="group" aria-label="Emoji" hidden></div>
+          </div>
+          <div class="theme-wrap">
+            <button id="linkTopBtn" class="tool icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="linkPanel" aria-label="Add a link" title="Add a link. Select text first to turn it into the link (Ctrl+K)"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg></button>
+            <div id="linkPanel" class="theme-panel edit-panel link-panel" role="group" aria-label="Add a link" hidden></div>
+          </div>
+          <div class="theme-wrap">
+            <button id="nlinkBtn" class="tool icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="nlinkPanel" aria-label="Link to another note" title="Link to another note: inserts [[Note title]]. Ctrl+click a link to open it (Ctrl+Shift+K)"><svg class="ic" aria-hidden="true"><use href="#i-nlink"/></svg></button>
+            <div id="nlinkPanel" class="theme-panel edit-panel nlink-panel" role="group" aria-label="Link to a note" hidden></div>
+          </div>
+          <div class="theme-wrap">
+            <button id="insertBtn" class="tool icon" aria-label="Insert: image, dictate, sketch, mind map" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="insertPanel" title="Insert: image, dictate, sketch, mind map"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span class="lbl"> Insert</span></button>
+            <div id="insertPanel" class="theme-panel menu-panel insert-panel" role="group" aria-label="Insert" hidden>
+          <button id="imageBtn"class="tool icon" type="button" aria-label="Add an image" title="Add an image. You can also paste a screenshot or drop a file into the note"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></button>
+          <input id="imageFile" aria-label="Choose pictures to add" type="file" accept="image/*" multiple hidden>
+          <button id="micBtn" class="tool icon" type="button" aria-pressed="false" aria-label="Dictate with microphone" title="Dictate: speak and your words are typed into the note (:mic)"><svg class="ic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+          <button id="mindBtn" class="tool" type="button" title="Mind map: turn this note's ideas into a map you can pan and zoom"><svg class="ic" aria-hidden="true"><use href="#i-mind"/></svg><span class="lbl"> Mind map</span></button>
+            </div>
+          </div>
+          <div class="theme-wrap">
+            <button id="askBtn" class="tool ask-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="askPanel" title="Ask an AI: opens ChatGPT, Claude, Gemini or Perplexity in your browser"><svg class="ic" aria-hidden="true"><use href="#i-wand"/></svg><span class="lbl"> Ask</span></button>
+            <div id="askPanel" class="theme-panel ask-panel" role="group" aria-label="Ask an AI" hidden></div>
+          </div>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <div class="theme-wrap">
+            <button id="editBtn" class="tool" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="editPanel" title="Edit options"><svg class="ic" aria-hidden="true"><use href="#i-tune"/></svg><span class="lbl"> Edit</span></button>
+            <div id="editPanel" class="theme-panel edit-panel" role="group" aria-label="Edit options" hidden></div>
+          </div>
+          <div class="theme-wrap">
+            <button id="moreBtn" class="tool icon" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="morePanel" aria-label="More: text size, copy, save, delete" title="More: text size, copy, save, delete"><span aria-hidden="true" style="font-size:1.2rem;line-height:1">&#x22EF;</span></button>
+            <div id="morePanel" class="theme-panel menu-panel more-panel" role="group" aria-label="More" hidden>
+          <div class="fs" role="group" aria-label="Text size">
+            <button id="fsDown" class="tool icon" type="button" aria-label="Smaller text" title="Smaller text (Ctrl+-)"><svg class="ic" aria-hidden="true"><use href="#i-zoomout"/></svg></button>
+            <span id="fsLabel" class="fs-val" aria-live="polite">100%</span>
+            <button id="fsUp" class="tool icon" type="button" aria-label="Bigger text" title="Bigger text (Ctrl+=)"><svg class="ic" aria-hidden="true"><use href="#i-zoomin"/></svg></button>
+          </div>
+          <button id="copyBtn" class="chip icon" type="button" aria-label="Copy text" title="Copy text (selection, or the whole note)"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg></button>
+          <button id="downloadBtn" class="chip icon" type="button" aria-label="Save as Markdown (.md)" title="Save as Markdown (.md), with images and links"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button>
+            </div>
+          </div>
+          <span class="tool-sep" aria-hidden="true"></span>
+          <button id="pinBtn" class="chip icon" type="button" aria-pressed="false" aria-label="Pin note" title="Pin note"><svg class="ic fillable" aria-hidden="true"><use href="#i-pin"/></svg></button>
+          <button id="stickyBtn" class="chip icon" type="button" aria-label="Open this note as a sticky (floats above other apps)" title="Open this note as a sticky that floats above other apps (Ctrl+Alt+N makes a new one)"><svg class="ic" aria-hidden="true"><use href="#i-sticky"/></svg></button>
+          <button id="deleteBtn" class="chip icon danger" type="button" aria-label="Delete note" title="Delete note"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+        </div>
+        <div id="shots" class="shots" role="list" aria-label="Pictures in this note" hidden></div>
+        <div id="links" class="links" role="list" aria-label="Links in this note" hidden></div>
+        <div id="nlinks" class="nlinks" aria-label="Linked notes" hidden></div>
+        <div id="doc" class="doc">
+          <textarea id="text" class="text seg" placeholder="Start writing…  Type @ for reminders, dates and emoji. Try: Call Asha tomorrow 5pm" aria-label="Note text" spellcheck="true"></textarea>
+        </div>
+        <div id="md" class="text md" tabindex="0" aria-label="Formatted preview" hidden></div>
+        <div id="pad" class="pad empty" hidden>
+          <canvas id="padCanvas" tabindex="0" width="1000" height="560" aria-label="Sketch area. Draw with the mouse, pen or finger."></canvas>
+          <p class="pad-hint" aria-hidden="true">Draw here. Use the magic pen or shapes to build a flow.</p>
+          <div id="padTools" class="pad-tools" role="toolbar" aria-label="Drawing tools">
+            <button id="padBack" class="btn pad-done" type="button" title="Go back to the note (your sketch is kept in it)">← Back to note</button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <button class="tool icon" type="button" data-tool="select" aria-pressed="false" aria-label="Select and move shapes" title="Select: click a shape to move, resize or recolor it. Double-click to rename. Delete removes it."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-3 6z"/></svg></button>
+            <button class="tool icon" type="button" data-tool="pen" aria-pressed="true" aria-label="Pen" title="Pen"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></button>
+            <button class="tool icon" type="button" data-tool="marker" aria-pressed="false" aria-label="Highlighter" title="Highlighter"><svg class="ic" aria-hidden="true"><use href="#i-marker"/></svg></button>
+            <button class="tool icon" type="button" data-tool="eraser" aria-pressed="false" aria-label="Eraser" title="Eraser"><svg class="ic" aria-hidden="true"><use href="#i-eraser"/></svg></button>
+            <button class="tool icon" type="button" data-tool="magic" aria-pressed="false" aria-label="Magic pen: draw a rough shape and it becomes neat" title="Magic pen: draw a rough box, diamond, circle or straight line and it snaps into a clean shape"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L15 9M14 4v3M19 9h-3M18 3l.8 1.7L20.5 5.5l-1.7.8L18 8l-.8-1.7L15.5 5.5l1.7-.8z"/></svg></button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <button class="tool icon" type="button" data-tool="rect" aria-pressed="false" aria-label="Box (process step)" title="Box (process step)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/></svg></button>
+            <button class="tool icon" type="button" data-tool="round" aria-pressed="false" aria-label="Rounded box (start or end)" title="Rounded box (start or end)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="10" rx="5"/></svg></button>
+            <button class="tool icon" type="button" data-tool="diamond" aria-pressed="false" aria-label="Diamond (decision)" title="Diamond (decision)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 9-9 9-9-9z"/></svg></button>
+            <button class="tool icon" type="button" data-tool="ellipse" aria-pressed="false" aria-label="Circle or oval" title="Circle or oval"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="6"/></svg></button>
+            <button class="tool icon" type="button" data-tool="line" aria-pressed="false" aria-label="Line" title="Line"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L20 4"/></svg></button>
+            <button class="tool icon" type="button" data-tool="arrow" aria-pressed="false" aria-label="Arrow (connect steps)" title="Arrow (connect steps)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M10 5h9v9"/></svg></button>
+            <button class="tool icon" type="button" data-tool="text" aria-pressed="false" aria-label="Text label" title="Text label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></button>
+            <span class="tool-sep" aria-hidden="true"></span>
+            <span id="padColors" class="pad-colors" role="group" aria-label="Color"></span>
+            <input id="padSize" class="pad-size" type="range" min="1" max="24" value="4" aria-label="Brush size" title="Brush size">
+            <span class="tool-sep" aria-hidden="true"></span>
+            <span id="padGridWrap" class="pad-grid-wrap">
+              <button id="padGridBtn" class="tool icon" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Page background" title="Page background: squares, dots, rules or none"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/></svg></button>
+              <div id="padGridPanel" class="pad-grid-panel" role="menu" aria-label="Page background" hidden></div>
+            </span>
+            <button id="padUndo" class="tool icon" type="button" aria-label="Undo" title="Undo (Ctrl+Z)"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button>
+            <button id="padRedo" class="tool icon" type="button" aria-label="Redo" title="Redo (Ctrl+Y)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-undo"/></svg></button>
+            <button id="padClear" class="tool icon" type="button" aria-label="Clear sketch" title="Clear sketch"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+            <span class="pad-spacer" aria-hidden="true"></span>
+            <button id="padDone" class="btn hot pad-done" type="button" title="Put the sketch into the note (Esc)">Add to note</button>
+            <button id="padSave" class="btn pad-done" type="button" title="Save the sketch as a PNG picture">Save PNG</button>
+            <button id="padClose" class="btn pad-done" type="button" title="Close the sketch without adding it to the note">Close</button>
+          </div>
+        </div>
+        <div class="sheet-foot">
+          <span id="counts" class="counts">0 words</span>
+          <span id="updated" class="hand"></span>
+          <span id="saveState" class="stamp" aria-live="polite">SAVED</span>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="calDlg" class="dlg" aria-labelledby="calTitle">
+    <div class="dlg-head">
+      <h2 id="calTitle">Calendar</h2>
+      <span class="spacer"></span>
+      <button id="calClose" class="chip icon" type="button" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="calBody" class="cal"></div>
+  </dialog>
+
+  <dialog id="graphDlg" class="dlg dlg-graph" aria-labelledby="graphTitle">
+    <div class="dlg-head">
+      <h2 id="graphTitle">Graph view</h2>
+      <span id="graphInfo" class="graph-info"></span>
+      <span class="spacer"></span>
+      <button id="graphConnect" class="chip" type="button" aria-pressed="false" title="Link two notes: drag from one dot to another and a [[link]] is written into the note you drag from. You can also hold Alt and drag."><svg class="ic" aria-hidden="true"><use href="#i-merge"/></svg> Connect notes</button>
+      <button id="graphClose" class="chip icon" type="button" aria-label="Close graph"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <canvas id="graphCv" class="graph-cv" tabindex="0" aria-label="Graph of notes and the links between them. Click a note to open it."></canvas>
+    <p class="graph-tip">Click a note to open it · Shift+click for a new pane · drag to move · scroll to zoom · Connect notes (or hold Alt) and drag from one dot to another to link them · hollow dots are notes that do not exist yet</p>
+  </dialog>
+
+  <dialog id="settingsDlg" class="dlg dlg-settings" aria-labelledby="settingsTitle">
+    <div class="dlg-head">
+      <h2 id="settingsTitle">Settings</h2>
+      <span class="spacer"></span>
+      <button id="settingsClose" class="chip icon" type="button" aria-label="Close settings"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div id="settingsBody" class="settings"></div>
+  </dialog>
+  <input id="importFile" aria-label="Choose notes to import" type="file" accept=".md,.markdown,.txt,.text,.log,.json,.csv,.tsv,.html,.htm,.rtf,.docx,.odt,.js,.ts,.py,.java,.c,.cpp,.cs,.go,.rs,.sql,.css,.xml,.yml,.yaml,image/*,text/*,application/json" multiple hidden>
+
+
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <button id="exitFocus" class="btn exit-focus" type="button" title="Leave focus mode (Esc)"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> Exit focus</button>
+  <div id="ask" class="ask" role="alertdialog" aria-live="assertive" hidden></div>
+  <div id="banner" class="banner" role="alert" hidden></div>
+  <div id="dock" class="dock" role="toolbar" aria-label="Notes and app buttons">
+    <button id="dockNotes" class="dock-notes" type="button" aria-expanded="false" aria-controls="railDrawer" title="Open your notes"><svg class="ic" aria-hidden="true"><use href="#i-notes"/></svg><span>Notes</span></button>
+    <span class="act-sep" aria-hidden="true"></span>
+    <span id="dockSlot" class="dock-slot"></span>
+  </div>
+  <div id="fmtBar" class="fmt-bar" role="toolbar" aria-label="Format the selected text" hidden>
+    <button id="headBtn" class="tool icon" type="button" aria-label="Heading" title="Make this line a heading. Press again for a smaller one (:h)"><span class="fs-l" aria-hidden="true">H</span></button>
+    <button id="boldBtn" class="tool icon" type="button" aria-label="Bold" title="Bold (Ctrl+B)"><span class="fmt-b" aria-hidden="true">B</span></button>
+    <button id="italicBtn" class="tool icon" type="button" aria-label="Italic" title="Italic (Ctrl+I)"><span class="fmt-i" aria-hidden="true">I</span></button>
+    <button id="underlineBtn" class="tool icon" type="button" aria-label="Underline" title="Underline (Ctrl+U)"><span class="fmt-u" aria-hidden="true">U</span></button>
+    <button id="strikeBtn" class="tool icon" type="button" aria-label="Strike-through" title="Strike-through (Ctrl+Shift+X)"><span class="fmt-s" aria-hidden="true">S</span></button>
+    <button id="highlightBtn" class="tool icon" type="button" aria-label="Highlight" title="Highlight the selected text. Press again to remove (Ctrl+Shift+H)"><svg class="ic" aria-hidden="true"><use href="#i-marker"/></svg></button>
+    <button id="aiSelBtn" class="tool icon ai-sel" type="button" aria-label="Ask AI about this text" title="Ask AI about this text: polish, formalize, summarize or ask your own question"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M10 3l1.7 4.6L16.3 9.3l-4.6 1.7L10 15.6l-1.7-4.6L3.7 9.3l4.6-1.7z"/><path d="M17.5 13l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9z"/></svg></button>
+  </div>
+  <script src="fx.js"></script>
+  <script src="hero.js"></script>
+  <script src="cast.js"></script>
+  <script src="boo.js"></script>
+  <script src="crazy.js"></script>
+  <script src="mascot.js"></script>
+  <script src="study.js"></script>
+  <script src="mindmap.js"></script>
+  <script src="merge.js"></script>
+  <script src="app.js"></script>
+  <script src="share.js"></script>
+  <script src="tooldrawer.js"></script>
+</body>
+</html>

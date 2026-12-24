@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Peekaboo sticky</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<style>
+  :root { --paper: #ffe14d; --ink: #2b2410; --line: rgba(43, 36, 16, 0.18); }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 15px/1.7 "Figtree", "Segoe UI", system-ui, sans-serif; display: flex; flex-direction: column; border: 1px solid rgba(43, 36, 16, 0.35); overflow: hidden; }
+  header { height: 38px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 10px; border-bottom: 1px solid var(--line); background: rgba(43, 36, 16, 0.07); -webkit-app-region: drag; user-select: none; }
+  header img { width: 20px; height: 20px; flex: none; }
+  #title { flex: 1; min-width: 0; font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .btns { display: flex; gap: 2px; -webkit-app-region: no-drag; }
+  .btns button { width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; padding: 0; }
+  .btns button:hover { background: rgba(43, 36, 16, 0.14); }
+  .btns button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .btns button[aria-pressed="true"] { background: rgba(43, 36, 16, 0.2); }
+  svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #pin[aria-pressed="false"] svg { transform: rotate(35deg); opacity: 0.7; }
+  main { flex: 1; min-height: 0; position: relative; display: flex; }
+  .fmt { height: 32px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 8px; border-bottom: 1px solid var(--line); user-select: none; }
+  .fmt button { width: 28px; height: 26px; display: grid; place-items: center; border: 0; border-radius: 6px; background: transparent; color: var(--ink); cursor: pointer; padding: 0; font: 600 14px/1 "Figtree", "Segoe UI", system-ui, sans-serif; }
+  .fmt button:hover { background: rgba(43, 36, 16, 0.14); }
+  .fmt button[aria-pressed="true"] { background: rgba(43, 36, 16, 0.22); }
+  .fmt button:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .fmt .hl { background: #ffe66d; padding: 1px 4px; border-radius: 3px; }
+  .ed { flex: 1; width: 100%; position: relative; padding: 12px 14px; outline: 0; white-space: pre-wrap; overflow-wrap: break-word; overflow: auto; caret-color: var(--ink); }
+  .ed > div { min-height: 1.7em; }
+  .ed .h1 { font-size: 1.45em; font-weight: 600; line-height: 1.35; margin: 0.15em 0; }
+  .ed .h2 { font-size: 1.2em; font-weight: 600; line-height: 1.4; margin: 0.1em 0; }
+  .ed .ul { position: relative; padding-left: 1.4em; }
+  .ed .ul::before { content: "\2022"; position: absolute; left: 0.4em; }
+  .ed b, .ed strong { font-weight: 700; }
+  .ed s, .ed strike, .ed del { text-decoration-thickness: 2px; color: rgba(43, 36, 16, 0.6); }
+  .ed ::selection { background: rgba(43, 36, 16, 0.25); }
+  .ed.empty::before { content: attr(data-placeholder); position: absolute; left: 14px; top: 12px; color: rgba(43, 36, 16, 0.5); pointer-events: none; }
+  #swatches { position: absolute; top: 6px; right: 8px; display: none; flex-wrap: wrap; gap: 6px; width: 188px; padding: 10px; background: #fffdf5; border: 1px solid var(--line); border-radius: 10px; z-index: 2; }
+  #swatches.open { display: flex; }
+  #swatches button { width: 20px; height: 20px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  #swatches button[aria-checked="true"] { border-color: #2b2410; }
+  footer { height: 26px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 6px 0 12px; border-top: 1px solid var(--line); font-size: 12px; color: rgba(43, 36, 16, 0.75); user-select: none; }
+  .grip { width: 14px; height: 14px; opacity: 0.55; }
+  #sugg { flex: none; display: none; padding: 7px 12px 8px; border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.55); font-size: 13px; line-height: 1.5; max-height: 38%; overflow: auto; }
+  #sugg.open { display: block; }
+  #sugg .sg-h { font-size: 11px; font-weight: 600; letter-spacing: 0.02em; color: rgba(43, 36, 16, 0.7); margin-bottom: 2px; }
+  #sugg .sg-b { white-space: pre-wrap; overflow-wrap: break-word; }
+  #sugg .sg-b .chg { background: rgba(43, 36, 16, 0.14); border-radius: 3px; font-weight: 600; }
+  #sugg kbd { font-weight: 600; font-size: 10px; font-family: inherit; padding: 2px 5px; margin-left: 4px; border: 1px solid var(--line); border-radius: 4px; background: rgba(255, 255, 255, 0.7); }
+  #sugg .sg-a { margin-top: 5px; display: flex; gap: 6px; }
+  #sugg .sg-a button, #rem button { height: 24px; padding: 0 10px; border: 1px solid var(--line); border-radius: 6px; background: rgba(255, 255, 255, 0.7); color: var(--ink); font-weight: 600; font-size: 12px; font-family: inherit; cursor: pointer; }
+  #sugg .sg-a button:hover, #rem button:hover { background: #fff; }
+  #rem { position: absolute; top: 6px; left: 8px; right: 8px; display: none; flex-direction: column; gap: 6px; padding: 10px; background: #fffdf5; border: 1px solid var(--line); border-radius: 10px; z-index: 3; font-size: 12px; }
+  #rem.open { display: flex; }
+  #rem label { display: flex; flex-direction: column; gap: 2px; color: rgba(43, 36, 16, 0.75); font-weight: 600; }
+  #rem input { height: 28px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font-size: 13px; font-family: inherit; }
+  #rem .row { display: flex; gap: 6px; justify-content: flex-end; }
+  #remMsg { min-height: 1em; color: #a32d2d; font-weight: 600; }
+  body.collapsed .fmt, body.collapsed main, body.collapsed footer, body.collapsed #bullet, body.collapsed #color, body.collapsed #remBtn, body.collapsed #sugg { display: none; }
+  body.collapsed header { border-bottom: 0; height: 100%; }
+  #min .up { display: none; } body.collapsed #min .dn { display: none; } body.collapsed #min .up { display: inline; }
+</style>
+</head>
+<body>
+  <header>
+    <img src="icon.png" alt="">
+    <span id="title">Sticky</span>
+    <div class="btns">
+      <button id="pin" type="button" aria-pressed="true" aria-label="Pinned on top of other apps. Press to unpin" title="Pinned on top. Click to unpin">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v6l-2 4h10l-2-4V4"/><path d="M12 14v7"/><path d="M8 4h8"/></svg>
+      </button>
+      <button id="min" type="button" aria-pressed="false" aria-label="Minimize sticky to its title bar" title="Minimize to a title bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="dn" d="M6 17h12"/><path class="up" d="M6 15l6-6 6 6"/></svg>
+      </button>
+      <button id="bullet" type="button" aria-label="Bullet points (Ctrl+Shift+8)" title="Bullet points on the selected lines or the current line (Ctrl+Shift+8)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+      </button>
+      <button id="remBtn" type="button" aria-label="Add a reminder" title="Add a reminder for this sticky">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+      </button>
+      <button id="color" type="button" aria-label="Change color" title="Change color">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 1 9-9c0 2.2-1.8 3-3.5 3H15a2 2 0 0 0-1.4 3.4c.4.4.4 1.1 0 1.6-.4.5-1 .9-1.6 1Z"/><circle cx="7.5" cy="11" r="1" /><circle cx="11" cy="7" r="1" /><circle cx="16" cy="8" r="1" /></svg>
+      </button>
+      <button id="close" type="button" aria-label="Close sticky" title="Close sticky (the note stays in Peekaboo)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </header>
+  <div class="fmt" role="toolbar" aria-label="Format text">
+    <button type="button" data-f="heading" aria-pressed="false" aria-label="Heading. Press again for a smaller one, again to remove" title="Heading (press again: smaller, then none). Or type # and a space">H</button>
+    <button type="button" data-f="bold" aria-pressed="false" aria-label="Bold (Ctrl+B)" title="Bold (Ctrl+B)"><b>B</b></button>
+    <button type="button" data-f="italic" aria-pressed="false" aria-label="Italic (Ctrl+I)" title="Italic (Ctrl+I)"><i>I</i></button>
+    <button type="button" data-f="underline" aria-pressed="false" aria-label="Underline (Ctrl+U)" title="Underline (Ctrl+U)"><u>U</u></button>
+    <button type="button" data-f="strike" aria-pressed="false" aria-label="Strike through (Ctrl+Shift+X)" title="Strike through (Ctrl+Shift+X)"><s>S</s></button>
+    <button type="button" data-f="highlight" aria-pressed="false" aria-label="Highlight (Ctrl+Shift+H)" title="Highlight (Ctrl+Shift+H)"><span class="hl">A</span></button>
+  </div>
+  <main>
+    <div id="text" class="ed empty" contenteditable="true" spellcheck="true" role="textbox" aria-multiline="true" aria-label="Sticky note text" data-placeholder="Write something..."><div><br></div></div>
+    <div id="swatches" role="radiogroup" aria-label="Sticky color"></div>
+    <div id="rem" role="dialog" aria-label="Add a reminder">
+      <label>Remind me about<input id="remText" type="text" maxlength="200"></label>
+      <label>Date and time<input id="remAt" type="datetime-local"></label>
+      <div id="remMsg" role="alert"></div>
+      <div class="row"><button id="remNo" type="button">Cancel</button><button id="remYes" type="button">Add reminder</button></div>
+    </div>
+  </main>
+  <div id="sugg" role="region" aria-label="Writing suggestion">
+    <div class="sg-h">&#10024; Suggestion: grammar, wording, shorter</div>
+    <div class="sg-b" id="suggBody"></div>
+    <div class="sg-a"><button id="suggYes" type="button">Accept<kbd>Tab</kbd></button><button id="suggNo" type="button">Dismiss<kbd>Esc</kbd></button></div>
+  </div>
+  <footer>
+    <span id="state">Saved to Peekaboo</span>
+    <svg class="grip" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10L10 20M20 16l-4 4"/></svg>
+  </footer>
+  <script src="sticky.js"></script>
+</body>
+</html>
